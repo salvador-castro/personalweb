@@ -2,27 +2,28 @@
 
 import { usePathname } from "next/navigation";
 import { routes } from "@/app/resources";
-import NotFound from "@/app/not-found";
+import { resolvePublicPath } from "@/i18n/paths";
+import NotFound from "@/app/[locale]/not-found";
 
 interface RouteGuardProps {
-	children: React.ReactNode;
+  children: React.ReactNode;
 }
 
+// Pages can be switched off in resources/config.js (`routes`, keyed by Spanish path).
+// Unknown paths are left to the pages, whose notFound() answers with a real 404 status.
 const checkRouteEnabled = (pathname: string | null) => {
-  if (!pathname) return false;
+  if (!pathname) return true;
 
-  if (pathname in routes) {
-    return routes[pathname as keyof typeof routes];
+  // "/en/services/websites" -> "/servicios/websites"
+  const internal = resolvePublicPath(pathname).internal.replace(/^\/[^/]+/, "") || "/";
+
+  if (internal in routes) {
+    return routes[internal as keyof typeof routes];
   }
 
-  const dynamicRoutes = ["/blog", "/trabajos", "/servicios"] as const;
-  for (const route of dynamicRoutes) {
-    if (pathname.startsWith(route) && routes[route]) {
-      return true;
-    }
-  }
-
-  return false;
+  const sections = ["/blog", "/trabajos", "/servicios", "/sobre-mi"] as const;
+  const section = sections.find((route) => internal.startsWith(`${route}/`));
+  return section ? routes[section] : true;
 };
 
 const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
@@ -31,8 +32,8 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const isRouteEnabled = checkRouteEnabled(pathname);
 
   if (!isRouteEnabled) {
-		return <NotFound />;
-	}
+    return <NotFound />;
+  }
 
   return <>{children}</>;
 };

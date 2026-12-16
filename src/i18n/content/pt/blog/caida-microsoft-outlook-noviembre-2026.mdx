@@ -1,0 +1,156 @@
+---
+slug: queda-microsoft-outlook-novembro-2026
+title: "O Outlook caiu (e meio Microsoft 365): o que aconteceu, o que se sabe até agora e o que fazer enquanto isso"
+seoTitle: "Outlook e Microsoft 365 caíram: o que aconteceu e o que fazer"
+summary: "Outlook, Teams, OneDrive e Copilot falharam no mundo todo a partir de 12 de novembro. A Microsoft explicou a causa e restabeleceu o serviço. O que vale a pena fazer."
+---
+
+![](/images/blog/caida-microsoft-outlook-noviembre-2026/caida-microsoft-outlook-noviembre-2026-1.webp)
+
+> **Matéria atualizada na segunda-feira, 16 de novembro.** A Microsoft deu o serviço por restabelecido na madrugada de sábado, 14, e no domingo, 15, publicou um relatório preliminar com a causa da queda. Acrescentamos o encerramento do incidente, a explicação oficial e o impacto estimado. A versão original foi publicada na sexta-feira, 13, com o serviço ainda em recuperação.
+
+Se na quinta-feira à tarde os seus e-mails não chegavam, o Teams não conectava ou o Outlook do escritório ficava em "Tentando conectar...", não era a sua internet nem o seu computador. Na quinta-feira, 12 de novembro, pouco antes das 15h (horário da Argentina), a Microsoft começou a passar por uma das maiores quedas da sua história: Outlook, Teams, Exchange Online, SharePoint, OneDrive e Copilot falharam no mundo todo. A recuperação levou boa parte da sexta-feira, e a Microsoft só deu o incidente por encerrado na madrugada de sábado, 14, cerca de 34 horas depois do primeiro aviso.
+
+Esta matéria reúne o que aconteceu, a causa que a Microsoft confirmou e o que você pode fazer se o seu trabalho depende dessas ferramentas.
+
+> **Esclarecimento:** a explicação da causa vem de um relatório *preliminar*. A Microsoft anunciou o relatório final para 20 de novembro, e alguns detalhes podem mudar.
+
+## O que aconteceu, hora a hora
+
+Os horários estão convertidos para o horário da Argentina (UTC-3) a partir do que publicaram a [NBC News](https://www.nbcnews.com/tech/tech-news/outlook-widespread-outage-hits-microsoft-apps-rcna609047), a [CNBC](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html), a [cobertura ao vivo da ABC7](https://abc7news.com/live-updates/microsoft-outage-live-updates-what-know-outlook-365-other-apps-remain-down/20036817/) e o [The Register](https://www.theregister.com/saas/2026/11/13/microsoft-services-restored-to-all-customers-company-says-its-deeply-sorry/5309609).
+
+| Hora (Argentina) | O que aconteceu |
+|---|---|
+| Quinta 12, ~14:50 | A Microsoft avisa que está "investigando relatos de usuários com problemas para acessar o Exchange Online", o serviço que sustenta o e-mail corporativo. O tráfego de e-mails para de repente |
+| Quinta, ~16:50 | A Microsoft diz que está "testando uma mudança de configuração" nos seus servidores e redistribuindo o tráfego |
+| Quinta, ~18:00 | Valida um "método alternativo de verificação de saúde do serviço" que devolve alguns servidores ao funcionamento, e começa a aplicá-lo de forma mais ampla |
+| Quinta, ~18:40 | Reinicia os servidores afetados. Minutos depois admite que os servidores que voltam "podem deixar de responder de novo assim que recebem tráfego" |
+| Sexta 13, ~01:36 | Relata uma "recuperação parcial" nas regiões onde aplicou os ajustes, mas ainda não sustentada. Durante a madrugada reconhece que algumas tentativas "não estão funcionando como esperado" |
+| Sexta, ~04:44 | Informa "resultados positivos na estabilidade do serviço" graças a novas ações de otimização do tráfego |
+| Sexta, ~09:09 | Fala de um "progresso animador": melhoram a disponibilidade e a entrega de e-mails, sobretudo na Europa, e também na América do Norte |
+| Sexta, ~10:00 | Melhorias "amplas" na América do Norte, "sustentadas" em boa parte da Europa e "sinais animadores" na Ásia-Pacífico. Alerta que pode haver "problemas intermitentes" enquanto a recuperação continua |
+| Sexta, ~11:17 | Segundo o registro do incidente, termina o período de impacto principal. As filas de e-mails estão "significativamente reduzidas e se aproximando de níveis normais" |
+| Sexta, ~13:10 | A Microsoft confirma que os serviços voltam a parecer saudáveis. Esclarece que o acesso pode se recuperar antes da entrega de e-mails, que ainda está se atualizando |
+| Sexta, tarde | A Microsoft pede desculpas publicamente: diz estar "profundamente lamentada pela interrupção que este incidente causou aos nossos clientes e parceiros" |
+| Sábado 14, ~01:15 | Último aviso: a Microsoft informa que concluiu o trabalho sobre o problema de fundo e restabeleceu o serviço para "os clientes e regiões que continuavam afetados". Incidente encerrado |
+| Domingo 15 | Publica um relatório preliminar com a causa raiz (veja abaixo) |
+
+No total, cerca de 34 horas entre o primeiro aviso da Microsoft e o encerramento do incidente. Foi a queda mais longa do Microsoft 365 em anos.
+
+## Quais serviços caíram
+
+Não foi "só o Outlook". Segundo a página de status da Microsoft e o que levantaram a NBC e a ABC7, os serviços com problemas foram:
+
+- **E-mail:** Exchange Online (o e-mail de empresas e organizações) e o Outlook em todas as suas versões: desktop, web e celular. Também o Outlook.com, o e-mail pessoal (os antigos Hotmail e Live).
+- **Trabalho em equipe:** Microsoft Teams, SharePoint Online e OneDrive.
+- **Produtividade:** Microsoft 365 na web, Planner, To Do e OneNote.
+- **IA:** Copilot para Microsoft 365.
+- **Segurança e administração:** Microsoft Defender XDR, Defender para Office 365, Intune (o gerenciamento de celulares e computadores corporativos) e Windows 365.
+- **Outros:** serviços de impressão na nuvem e aplicativos externos que se conectam ao calendário do Outlook.
+
+O que **não** caiu, segundo a NBC: o **Azure**, a nuvem da Microsoft que as empresas usam para hospedar seus próprios sistemas, "continuou online sem problemas adicionais". Também não há relatos de que o Windows, o Xbox ou os próprios equipamentos tenham deixado de funcionar: o problema esteve nos servidores do Microsoft 365, não nos computadores dos usuários.
+
+## Por que caiu: a causa confirmada
+
+*Atualizado em 16 de novembro.* No domingo, 15, a Microsoft [anunciou](https://x.com/MSFT365Status/status/2122205066157257160) que publicou o relatório preliminar do incidente no Centro de administração do Microsoft 365 (incidentes MO1550821 e EX1550543). Charles Lamanna, um de seus vice-presidentes executivos, compartilhou uma [versão resumida](https://x.com/clamanna/status/2122209697226948729) e voltou a pedir desculpas: "Lamentamos profundamente o impacto para todos os nossos clientes e reconhecemos o impacto que isso tem em seus negócios e operações". A explicação combina três coisas que aconteceram ao mesmo tempo:
+
+1. **Um defeito que estava escondido havia meses.** Em julho de 2026, a Microsoft aplicou uma atualização aos servidores do seu *gateway* de rede, a porta de entrada pela qual passam as conexões ao Microsoft 365. Essa atualização tinha um erro que provocava um bloqueio interno em um processo do Windows: sob muita carga, o servidor travava e ficava sem CPU nem memória. Passou nos testes de carga e funcionou sem problemas durante meses porque, segundo a Microsoft, "nossos testes de carga costumavam se concentrar em hardware mais fraco, com menos núcleos", e o problema "piora em máquinas com mais núcleos e hardware mais novo".
+2. **Capacidade reduzida por manutenção.** Naquele dia, quase 14% dos servidores do gateway estavam fora de serviço por tarefas programadas. A Microsoft diz que mesmo assim tinha margem suficiente.
+3. **Um pico de tráfego normal.** Na noite de quarta-feira, 11 (horário da Argentina), o Teams passou seu tráfego para o gateway principal, o mesmo que o Exchange Online usa. Não era uma carga incomum, mas somada ao anterior foi suficiente para ativar o defeito.
+
+O que veio depois foi o efeito dominó: os servidores travados saíam de circulação, os que restavam recebiam mais carga e travavam também. No pior momento, **mais de 80% dos servidores deixaram de responder**. Serviços como Teams, OneDrive e SharePoint puderam ser desviados para outra infraestrutura, mas o Exchange Online, pela sua escala, não, e por isso o e-mail foi o mais atingido e o último a voltar.
+
+**Por que demorou tanto.** Segundo a Microsoft, seus processos de recuperação automática "não foram projetados para restaurar o serviço a partir de um estado de falta de resposta tão amplo". Também não era possível simplesmente desfazer a mudança, porque o defeito tinha meses e não estava ligado a nenhuma modificação recente. E cada servidor reiniciado voltava a cair assim que recebia tráfego. A solução final foi uma atualização que devolveu esse código do Windows ao estado anterior, aplicada por grupos de servidores. Enquanto isso, a Microsoft congelou todas as implantações e mudanças de configuração que tinha em andamento.
+
+### O que se disse durante a queda
+
+Enquanto o incidente estava aberto, a explicação foi mudando, algo comum nessas situações. Vale a pena revisá-la, porque ajuda a entender o que se via de fora.
+
+**Primeira explicação (quinta à tarde):** a Microsoft falou de "carga elevada em várias regiões", provocada por "uma quantidade de servidores que ficaram inesperadamente fora de serviço, sobrecarregando o resto da infraestrutura". Acrescentou que "alguns servidores estavam falhando nas verificações automáticas de saúde" ([CNBC](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html)).
+
+Para entender: os grandes serviços em nuvem têm sistemas automáticos que verificam o tempo todo se cada servidor está saudável. Se um não responde bem, eles o tiram de circulação e distribuem seu trabalho entre os demais. O problema aparece quando muitos servidores falham nessa verificação ao mesmo tempo: os que restam recebem de repente mais tráfego do que conseguem suportar, começam a falhar também e o problema se espalha. É um **efeito dominó**, e explica por que a correção demorou tanto: não bastava reiniciar.
+
+**Segunda explicação (quinta à noite):** a Microsoft foi mais precisa e disse que "um processo nos servidores afetados, responsável por estabelecer conexões seguras, fica sobrecarregado e faz com que os servidores deixem de processar solicitações" ([ABC7](https://abc7news.com/live-updates/microsoft-outage-live-updates-what-know-outlook-365-other-apps-remain-down/20036817/)). Por isso os servidores que ela reiniciava voltavam a cair assim que recebiam tráfego: o gargalo continuava ali.
+
+**O que fez para recuperar:** mudou o método com que verifica se um servidor está saudável, colocou sistemas automáticos para detectar e reiniciar os servidores que deixam de responder, redistribuiu o tráfego entre regiões, tirou equipamentos de serviço para consertá-los e foi devolvendo-os por etapas. Também priorizou as filas de e-mails pendentes e **estendeu para 48 horas o tempo em que retém os e-mails atrasados** antes de rejeitá-los, para que não se percam ([CNBC](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html)).
+
+## Foi um ciberataque?
+
+Segundo a Microsoft, não. A empresa disse que **não detectou atividade maliciosa** como causa da queda ([CNBC](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html)).
+
+Durante a queda, o ministro de Cibersegurança da Austrália, Tony Burke, disse que a Microsoft acreditava estar diante de algo "em alguns aspectos parecido com o que vimos com a CrowdStrike, em que há uma atualização que deu errado" (Reuters, citada pela CNBC). O relatório preliminar lhe deu razão no essencial: foi uma atualização defeituosa própria, embora instalada meses antes e não no mesmo dia. A Microsoft também descartou que a causa tivesse a ver com agentes de IA.
+
+## A Amazon ou o Google também caíram?
+
+Não. Na quinta-feira houve relatos de usuários que diziam ter problemas com a Amazon Web Services e com o Google, e alguns veículos misturaram isso com a queda da Microsoft. A AWS respondeu no X que estava "funcionando normalmente" e que "uma interrupção não relacionada em outra parte da internet está provocando algumas notícias imprecisas" ([CNBC](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html)). Acontece com frequência: quando um serviço grande cai, as pessoas começam a relatar falhas em tudo o que usam.
+
+## Quem foi afetado
+
+A Microsoft tem cerca de 450 milhões de usuários nesses serviços, segundo a NBC, e boa parte são empresas, governos, escolas e hospitais. Alguns dos casos que vieram a público:
+
+- **Saúde:** o NHS, o sistema público de saúde do Reino Unido, informou que tinha serviços afetados. Um grupo de hospitais do sul de Londres avisou que as ligações podiam ter "longas esperas" ([CNBC](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html)).
+- **Governos:** nos Estados Unidos houve agências federais e gabinetes do Congresso sem e-mail, além de órgãos do condado de Los Angeles. Em um condado do Colorado, as fianças passaram a ser pagas só presencialmente "até que o e-mail do Outlook seja restabelecido" ([NBC](https://www.nbcnews.com/tech/tech-news/outlook-widespread-outage-hits-microsoft-apps-rcna609047)).
+- **Empresas:** a montadora Workhorse adiou a apresentação de seus resultados trimestrais pelas "interrupções causadas pelas quedas globais da Microsoft". A suíça Richemont (dona da Cartier) atrasou a sua. A Air India teve que redirecionar seus e-mails, embora tenha esclarecido que os voos não foram afetados ([CNBC](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html)).
+- **Mercado:** a ação da Microsoft caía cerca de 2% antes da abertura de sexta-feira.
+- **Custo:** a consultoria americana Anderson Economic Group estimou que a produtividade perdida poderia chegar perto de **7 bilhões de dólares**, e antecipou que a cifra pode crescer ([webhosting.today](https://webhosting.today/2026/11/16/microsoft-points-to-a-latent-bug-behind-its-day-long-outlook-outage/)). É uma estimativa privada, não um dado da Microsoft.
+
+Na Argentina, a queda atingiu em cheio o horário de trabalho de quinta-feira: muitas empresas, órgãos públicos e universidades usam o Outlook e o Teams como ferramenta principal, e a tarde passou entre reuniões que não conectavam e e-mails que não saíam.
+
+## Não é a primeira (nem deste ano)
+
+A Microsoft já teve várias interrupções do Microsoft 365 em 2026, como a de [janeiro](https://www.techradar.com/news/live/microsoft-outlook-365-outage-january-22-2026), embora nenhuma com essa duração e esse alcance. E nos últimos dois anos as grandes quedas de provedores de nuvem viraram um tema recorrente: a da CrowdStrike em julho de 2024, que deixou milhões de computadores com Windows na tela azul, e as da AWS e da Cloudflare no fim de 2025, que revisamos na [matéria sobre por que a nuvem cai](/blog/caida-de-la-nube).
+
+O padrão se repete: uma falha interna, sem ataque no meio, em uma empresa da qual milhões de organizações dependem. Quanto mais o trabalho se concentra em poucos fornecedores, maior o impacto quando algo dá errado.
+
+## O que fazer se você foi afetado
+
+**1. Confirme que é a Microsoft e não você.** Antes de reinstalar o Outlook ou chamar o suporte de TI, consulte a página oficial de status ([status.cloud.microsoft](https://status.cloud.microsoft)) ou a conta @MSFT365Status no X. Se você é administrador da conta da sua empresa, o Centro de administração do Microsoft 365 mostra o detalhe de cada incidente.
+
+**2. Não reenvie tudo.** A Microsoft estendeu para 48 horas a retenção de e-mails atrasados: o que você mandou provavelmente está na fila e vai chegar. Se você reenviar cinco vezes, depois chegam cinco cópias. Para algo urgente, use outro canal (telefone, WhatsApp) e avise.
+
+**3. Revise a caixa de saída e as devoluções.** Com o serviço já restabelecido, veja se ficou algo travado na "Caixa de saída" ou se voltou algum e-mail com erro de entrega. Reenvie só esses: o que ficou na fila durante a queda foi sendo entregue à medida que o serviço se normalizou, e não houve relatos de e-mails perdidos.
+
+**Se você administra a conta de uma empresa:** o incidente aparece como **MO1550821** no Centro de administração do Microsoft 365. Os contratos do Microsoft 365 preveem créditos por descumprimento do nível de serviço (SLA), proporcionais à duração da queda e só para os serviços afetados. A Microsoft não anunciou uma compensação automática, então é preciso pedi-los, em geral por meio do fornecedor ou parceiro com quem a licença foi contratada.
+
+**4. Cuidado com o phishing da queda.** Cada queda grande traz e-mails e mensagens falsas que aproveitam a confusão: "verifique sua conta da Microsoft para recuperar seus e-mails", "sua caixa de correio foi suspensa por causa da falha, clique aqui". A Microsoft não vai pedir sua senha por e-mail para resolver uma queda dela. Se receber algo assim, aplique o que está em [como detectar um e-mail de phishing](/blog/phishing-email-como-detectar).
+
+**5. Se você trabalha com arquivos do OneDrive ou do SharePoint**, a versão sincronizada no seu computador provavelmente continua disponível para trabalhar offline. As mudanças são enviadas quando o serviço volta. Por isso vale manter sincronizado o que você mais usa, e uma cópia própria do que é crítico, como explicamos na [regra 3-2-1 de backups](/blog/backups-regla-3-2-1).
+
+## O que fica para as empresas
+
+Para uma pequena empresa ou um escritório que trabalha tudo no Microsoft 365, esta queda é um bom momento para fazer três perguntas:
+
+- **Temos um canal alternativo?** Um grupo de WhatsApp da equipe, uma lista de telefones atualizada, outra ferramenta de videochamada. Que nem tudo dependa do mesmo fornecedor.
+- **Quem avisa os clientes, e como?** Se o e-mail é o canal principal com os clientes, é preciso um plano B para avisá-los de que há atrasos.
+- **O que é crítico e onde está?** Contratos, planilhas de faturamento, informações de clientes. Se só existe na nuvem de um fornecedor, uma queda de um dia é um dia sem poder trabalhar.
+
+Não se trata de deixar de usar o Microsoft 365 nem a nuvem: para a maioria das organizações continua sendo mais confiável do que manter servidores próprios. Trata-se de assumir que, de vez em quando, vai cair, e ter pensado no que fazer quando acontecer.
+
+Se o seu negócio depende de um sistema próprio, vale definir desde o início onde os backups são guardados e o que acontece se um fornecedor cair; é uma das primeiras coisas que eu proponho ao desenvolver [sistemas sob medida](/servicios/sistemas-a-medida).
+
+## Resumindo
+
+- A queda começou na quinta-feira, 12 de novembro, por volta das 14:50 (horário da Argentina) e afetou Outlook, Teams, Exchange Online, SharePoint, OneDrive, Copilot e mais serviços do Microsoft 365 no mundo todo.
+- A Microsoft restabeleceu o serviço na sexta, 13, e encerrou o incidente na madrugada de sábado, 14: cerca de 34 horas no total. Pediu desculpas publicamente.
+- A causa, segundo o relatório preliminar: um defeito em uma atualização de julho para seus servidores de rede, que foi ativado pela combinação de capacidade reduzida por manutenção e um pico de tráfego. Mais de 80% desses servidores deixaram de responder.
+- Não houve ciberataque, segundo a Microsoft. O relatório final está previsto para 20 de novembro.
+- Se algum e-mail voltou, reenvie só esse: o que ficou na fila foi sendo entregue.
+- Cuidado com os e-mails falsos que usam a queda como desculpa para roubar senhas.
+
+## Fontes
+
+**Oficiais da Microsoft:**
+
+- [Microsoft 365 Status no X: publicação do relatório preliminar do incidente](https://x.com/MSFT365Status/status/2122205066157257160)
+- [Charles Lamanna (Microsoft) no X: resumo do relatório preliminar](https://x.com/clamanna/status/2122209697226948729)
+- [Status dos serviços do Microsoft 365](https://status.cloud.microsoft)
+
+**Mídia:**
+
+- [The Register: Microsoft blames monster email outage on software defect introduced in July fix](https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026)
+- [The Register: Microsoft services restored to all customers, company says it's "deeply sorry"](https://www.theregister.com/saas/2026/11/13/microsoft-services-restored-to-all-customers-company-says-its-deeply-sorry/5309609)
+- [webhosting.today: Microsoft points to a latent bug behind its day-long Outlook outage](https://webhosting.today/2026/11/16/microsoft-points-to-a-latent-bug-behind-its-day-long-outlook-outage/)
+- [CNBC: Outlook outage continues as Microsoft flags "encouraging recovery signals"](https://www.cnbc.com/2026/11/12/microsoft-outage-outlook-aws-google.html)
+- [NBC News: Microsoft services hit by major outage across the world](https://www.nbcnews.com/tech/tech-news/outlook-widespread-outage-hits-microsoft-apps-rcna609047)
+- [ABC7: Microsoft outage live updates](https://abc7news.com/live-updates/microsoft-outage-live-updates-what-know-outlook-365-other-apps-remain-down/20036817/)
+- [Variety: Outlook Outage: Microsoft's Email Service Goes Down Nationwide](https://variety.com/2026/digital/news/outlook-outage-microsoft-email-down-1236946411/)

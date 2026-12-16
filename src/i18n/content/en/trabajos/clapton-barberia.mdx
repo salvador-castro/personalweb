@@ -1,0 +1,44 @@
+---
+slug: clapton-barbershop
+title: "Clapton Barbershop: premium landing page and booking for a professional barbershop"
+seoTitle: "Clapton Barbershop: landing page and booking for a barbershop"
+summary: "Premium landing page for a barbershop in Villa María, Córdoba: dark aesthetic with gold accents, gallery, price list, barber profiles and WhatsApp booking."
+industry: "Barbershop"
+location: "Villa María, Córdoba, Argentina"
+---
+
+## Overview
+
+Clapton Barbershop is a premium barbershop with more than a decade in business in Villa María, Córdoba. The goal of the project was a modern, visually striking landing page that reflects the brand's rock-and-industrial identity, puts its list of services online and adds a direct booking channel that streamlines communication with customers through WhatsApp.
+
+## Key features
+
+### User experience (frontend — React + Tailwind CSS v4)
+
+- **Premium design & dark-mode aesthetic**: A minimalist, high-contrast interface in dark tones (`#0A0A0A`, `#111111`) with the `Bebas Neue` typeface for the main headings.
+- **Glassmorphism effects**: Translucent, blurred backgrounds (`backdrop-filter: blur(12px)`) and subtle gold borders on navigation bars, service cards and the price list.
+- **Shimmer effects**: An interactive light-sweep (*shimmer*) animation when hovering over the service cards.
+- **Scroll-driven carousel**: An interactive gallery of past work that uses the native CSS API (`@supports
+(animation-timeline: view())`) to smoothly scale images as they move in and out of focus on the screen.
+- **Built-in lightbox**: Full-screen photo viewing with full keyboard support (arrow keys and the `Escape` key), clicks and mobile gestures.
+- **Staff profiles & hours**: Introduces the team of professional barbers with their descriptions, individual hours and dedicated contact buttons.
+- **Direct appointment booking (CTA)**: Integration with the WhatsApp API through links with a personalized message for each barber (e.g. *"Hola Clapton! Quisiera sacar un turno con Leo Merindol"*, "Hi Clapton! I'd like to book an appointment with Leo Merindol"), making booking easy for customers.
+- **Location & night-mode Google Maps**: A responsive interactive map with a custom CSS filter so it blends naturally into the dark design.
+- **Advanced SEO**: Canonical URLs, Open Graph, Twitter Cards and JSON-LD structured data (`Schema.org LocalBusiness`) describing the address, opening hours and social media.
+- **Floating action button (FAB)**: A WhatsApp button with an infinite pulse animation (`wa-pulse`) that appears after scrolling down 300px.
+
+## Technologies used
+
+### Frontend
+
+- ⚛️ **React** (v19) for modular components.
+- 🎨 **Tailwind CSS** (v4) for a flexible design system, through Vite's new native compiler `@tailwindcss/vite` and theme configuration in the `@theme` directive.
+- ⚡ **Vite** (v8) for a high-performance development environment and optimized production bundles.
+- 🏷️ **TypeScript** for robust, type-safe code.
+- 📦 **Lucide React** for clean, scalable vector icons.
+- 🧪 **Playwright** set up for automated E2E tests.
+- 🛠️ **ESLint** (v10) to enforce code standards and quality.
+
+## Result
+
+The result is a premium website that lives up to Clapton Barbershop's reputation and track record. The landing page not only gives the brand a polished, modern online presence, it also speeds up booking by connecting customers directly with their preferred barber on WhatsApp. All of it optimized with performance best practices and SEO structure for local searches.

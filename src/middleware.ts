@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { tagSlug } from "@/app/utils/tags";
 import { LEGACY_PROJECT_SLUGS } from "@/app/trabajos/legacySlugs";
+import { defaultLocale } from "@/i18n/config";
+import { resolvePublicPath } from "@/i18n/paths";
 
 const CANONICAL_ORIGIN = "https://www.salvacastro.com.ar";
 
@@ -19,6 +21,12 @@ const PROJECT_PATH = /^\/trabajos\/([^/]+)\/?$/;
 
 // Junk URLs Google discovered from broken links: /&, /&amp;..., /%26...
 const AMPERSAND_PATH = /^\/(?:&|%26)/i;
+
+// Root files that are not pages: served as they are, never rewritten to a locale
+const ROOT_FILES = new Set(["/sitemap.xml", "/robots.txt", "/llms.txt", "/og"]);
+
+// The Spanish site has no prefix: /es/... is an alias of /...
+const SPANISH_PREFIX = new RegExp(`^/${defaultLocale}(?=/|$)`);
 
 // Merged tags: old slug -> the tag that replaced it
 const TAG_ALIASES: Record<string, string> = {
@@ -76,7 +84,20 @@ export function middleware(request: NextRequest) {
     if (slug && slug !== tagMatch[1]) return redirect(`/blog/tag/${slug}`, search);
   }
 
-  return NextResponse.next();
+  if (ROOT_FILES.has(pathname)) return NextResponse.next();
+
+  if (SPANISH_PREFIX.test(pathname)) {
+    return redirect(pathname.replace(SPANISH_PREFIX, "") || "/", search);
+  }
+
+  // Public URL (/en/services/websites) -> internal route (/en/servicios/websites)
+  const { internal, canonical } = resolvePublicPath(pathname);
+  // A section name from another language (/en/servicios): send it to the right one
+  if (canonical) return redirect(canonical, search);
+
+  const url = request.nextUrl.clone();
+  url.pathname = internal;
+  return NextResponse.rewrite(url);
 }
 
 export const config = {

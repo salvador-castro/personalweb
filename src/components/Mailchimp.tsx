@@ -13,6 +13,7 @@ import {
 import { opacity, SpacingToken } from '@/once-ui/types'
 import { useState } from 'react'
 import { Portal } from './Portal'
+import { useI18n } from '@/i18n/client'
 
 function debounce<T extends (...args: any[]) => void>(
   func: T,
@@ -32,6 +33,7 @@ type NewsletterProps = {
 }
 
 export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
+  const { ui } = useI18n()
   const [email, setEmail] = useState<string>('')
   const [error, setError] = useState<string>('')
   const [touched, setTouched] = useState<boolean>(false)
@@ -50,7 +52,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
     setEmail(value)
 
     if (!validateEmail(value)) {
-      setError('Please enter a valid email address.')
+      setError(ui.newsletter.invalidEmail)
     } else {
       setError('')
     }
@@ -61,7 +63,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
   const handleBlur = () => {
     setTouched(true)
     if (!validateEmail(email)) {
-      setError('Please enter a valid email address.')
+      setError(ui.newsletter.invalidEmail)
     }
   }
   const [showPopup, setShowPopup] = useState(false)
@@ -190,7 +192,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
               id='mce-FNAME'
               name='FNAME'
               type='text'
-              label='Nombre'
+              label={ui.newsletter.firstName}
               required
               style={{ width: '100%' }}
             />
@@ -200,7 +202,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
               id='mce-LNAME'
               name='LNAME'
               type='text'
-              label='Apellidos'
+              label={ui.newsletter.lastName}
               required
               style={{ width: '100%' }}
             />
@@ -213,7 +215,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
             id='mce-PHONE'
             name='PHONE'
             type='number'
-            label='Número de teléfono'
+            label={ui.newsletter.phone}
             style={{ width: '100%' }}
           />
 
@@ -262,7 +264,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
               id='mce-EMAIL'
               name='EMAIL'
               type='email'
-              label='Email'
+              label={ui.newsletter.email}
               required
               onChange={e => {
                 if (error) {
@@ -284,7 +286,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
                 fillWidth
                 type='submit'
               >
-                Suscribirme
+                {ui.newsletter.subscribe}
               </Button>
             </Flex>
           </div>
@@ -316,11 +318,8 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
                 border: '1px solid var(--neutral-alpha-weak)'
               }}
             >
-              <h2 style={{ marginBottom: '1rem' }}>¡Suscripción exitosa! 🎉</h2>
-              <p style={{ marginBottom: '1.5rem' }}>
-                Gracias por sumarte al newsletter. Te acabo de agregar a mi
-                lista ✨
-              </p>
+              <h2 style={{ marginBottom: '1rem' }}>{ui.newsletter.successTitle}</h2>
+              <p style={{ marginBottom: '1.5rem' }}>{ui.newsletter.successText}</p>
               <Button
                 size='m'
                 onClick={() => {
@@ -328,7 +327,7 @@ export const Mailchimp = ({ newsletter }: { newsletter: NewsletterProps }) => {
                   window.location.reload()
                 }}
               >
-                Cerrar
+                {ui.newsletter.close}
               </Button>
             </div>
           </div>

@@ -1,15 +1,18 @@
-// C:\Users\salvaCastro\Documents\proyectos\personalweb\src\components\Header.tsx
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import { Fade, Flex, Line, ToggleButton } from "@/once-ui/components";
 import styles from "@/components/Header.module.scss";
 
 import { routes, display } from "@/app/resources";
-import { person, sobremi, blog, trabajos, servicios } from "@/app/resources/content";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useI18n } from "@/i18n/client";
+import { localePrefix } from "@/i18n/config";
+import { sectionSegments } from "@/i18n/config";
+import { person } from "@/app/resources/content";
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -58,6 +61,16 @@ export default TimeDisplay;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  const { locale, ui, navLabels } = useI18n();
+  const home = localePrefix(locale) || "/";
+
+  // Labels come from the content of each language; paths are the public ones of this locale
+  const sections = [
+    { key: "/servicios", segment: "servicios", icon: "clipboard", label: navLabels.servicios },
+    { key: "/sobre-mi", segment: "sobre-mi", icon: "person", label: navLabels["sobre-mi"] },
+    { key: "/trabajos", segment: "trabajos", icon: "grid", label: navLabels.trabajos },
+    { key: "/blog", segment: "blog", icon: "book", label: navLabels.blog },
+  ] as const;
 
   return (
     <>
@@ -97,86 +110,34 @@ export const Header = () => {
           >
             <Flex gap="4" vertical="center" textVariant="body-default-s">
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" aria-label="Inicio" selected={pathname === "/"} />
+                <ToggleButton prefixIcon="home" href={home} aria-label={ui.nav.home} selected={pathname === home} />
               )}
 
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
 
-              {routes["/servicios"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="clipboard"
-                    href="/servicios"
-                    label={servicios.label}
-                    selected={pathname.startsWith("/servicios")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="clipboard"
-                    href="/servicios"
-                    aria-label="Servicios"
-                    selected={pathname.startsWith("/servicios")}
-                  />
-                </>
-              )}
-
-              {routes["/sobre-mi"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="person"
-                    href="/sobre-mi"
-                    label={sobremi.label}
-                    selected={pathname === "/sobre-mi"}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="person"
-                    href="/sobre-mi"
-                    aria-label="Sobre mí"
-                    selected={pathname === "/sobre-mi"}
-                  />
-                </>
-              )}
-
-              {routes["/trabajos"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="grid"
-                    href="/trabajos"
-                    label={trabajos.label}
-                    selected={pathname.startsWith("/trabajos")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="grid"
-                    href="/trabajos"
-                    aria-label="Trabajos"
-                    selected={pathname.startsWith("/trabajos")}
-                  />
-                </>
-              )}
-
-              {routes["/blog"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="book"
-                    href="/blog"
-                    label={blog.label}
-                    selected={pathname.startsWith("/blog")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="book"
-                    href="/blog"
-                    aria-label="Blog"
-                    selected={pathname.startsWith("/blog")}
-                  />
-                </>
-              )}
+              {sections.map((section) => {
+                if (!routes[section.key]) return null;
+                const href = `${localePrefix(locale)}/${sectionSegments[section.segment][locale]}`;
+                const selected = pathname === href || pathname.startsWith(`${href}/`);
+                return (
+                  <Fragment key={section.key}>
+                    <ToggleButton
+                      className="s-flex-hide"
+                      prefixIcon={section.icon}
+                      href={href}
+                      label={section.label}
+                      selected={selected}
+                    />
+                    <ToggleButton
+                      className="s-flex-show"
+                      prefixIcon={section.icon}
+                      href={href}
+                      aria-label={section.label}
+                      selected={selected}
+                    />
+                  </Fragment>
+                );
+              })}
 
               {display.themeSwitcher && (
                 <>
@@ -184,6 +145,9 @@ export const Header = () => {
                   <ThemeToggle />
                 </>
               )}
+
+              <Line background="neutral-alpha-medium" vert maxHeight="24" />
+              <LanguageSwitcher />
             </Flex>
           </Flex>
         </Flex>

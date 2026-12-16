@@ -1,0 +1,71 @@
+---
+slug: measure-if-ai-saves-time
+title: "Does AI make you faster or just make you feel faster? How to measure it in your work"
+seoTitle: "Does AI make you faster? How to measure it in your work"
+summary: "What the METR and DORA studies say about productivity with AI, why the feeling of going faster is misleading and a two-week method to measure it."
+---
+
+![](/images/blog/medir-si-la-ia-ahorra-tiempo/medir-si-la-ia-ahorra-tiempo-1.webp)
+
+If you use AI to code or write, you probably feel like you're going faster. It's what almost everyone says: according to Google's 2025 DORA report, 90% of people working in tech already use AI and more than 80% believe it increased their productivity. But one study put that feeling to the test with a controlled experiment, and the result was uncomfortable: developers using AI took longer, even though they were convinced they had gone faster. It's worth understanding why, and how to measure it in your own work.
+
+## Does AI really increase productivity?
+
+It depends on the task, the person and how you measure it. Studies with narrow tasks show clear gains, but a METR experiment with experienced developers working on their own projects found they took 19% longer with AI, while believing they were going 20% faster. The 2025 DORA report found that AI increases the number of changes a team ships, but also instability: more failures and more rework. The practical conclusion is that the feeling isn't enough: you have to measure.
+
+## The experiment that took apart the intuition
+
+In early 2025, [METR](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf), an organization that researches AI capabilities, ran an experiment with 16 experienced open source developers, working on repositories they knew very well. They took 246 real tasks (bugs, improvements) and, at random, AI was allowed on some and not on others.
+
+| | Result |
+|---|---|
+| What they expected before starting | To go 24% faster with AI |
+| What they believed when they finished | That they had gone 20% faster |
+| What the study measured | They took 19% **longer** with AI |
+
+The gap between what they felt and what happened is the most important finding. Writing code with AI feels lighter: there's less effort typing and remembering syntax. But that effort is replaced by another kind that isn't perceived the same way: writing the request, waiting, reading what came back, spotting what's wrong and fixing it.
+
+It should be read with nuance. There were few developers, very expert ones, on large projects they knew by heart: exactly the scenario where AI contributes least. And models have improved since then. In February 2026 METR published an update with more than 50 developers and more than 800 tasks: this time it couldn't confirm either a slowdown or a clear speedup, and the researchers themselves estimate that AI today probably does speed things up more than in early 2025 ([Ingenire](https://ingenire.com/blog/metr-2026-developer-productivity-study)). A revealing detail from that second study: between 30% and 50% of participants said they avoided logging some tasks because they didn't want to do them without AI.
+
+## Faster isn't the same as better
+
+The [2025 DORA report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report), which surveys thousands of professionals every year, adds another layer. It found that more AI adoption is associated with **more deliveries** and better product performance, but also with **more instability**: more changes that fail in production and more rework. Its explanation is that AI works as an amplifier: in teams with good automated tests, tidy version control and fast reviews, the extra volume gets absorbed; in teams without those foundations, more code means more problems.
+
+It's the same idea we went over in [the post about programming with AI without losing your judgment](/blog/ia-para-programar): speed at generating code isn't worth much if you then have to spend twice as long reviewing or fixing it.
+
+## Where it usually saves time and where it usually costs time
+
+| Usually saves time | Usually costs time |
+|---|---|
+| Repetitive code (forms, types, basic tests, configurations) | Changes to large code with a lot of context the AI can't see |
+| Technologies or languages you don't know well | Tasks you already know how to do by heart |
+| First drafts of documentation or emails | Subtle bugs, where the AI proposes plausible but wrong fixes |
+| Explaining someone else's code or an error message | Going back and forth with the prompt when the first answer doesn't work |
+| Throwaway scripts and prototypes | Reviewing generated code that "looks" right |
+
+## How to measure it yourself in two weeks
+
+You don't need a scientific experiment. You need to record, even in a simple way, what you're only sensing today.
+
+1. **Choose comparable tasks.** Your typical tasks for the week: small tickets, long emails, reports, tests. Write down an estimate before starting each one.
+2. **Alternate with and without AI.** It doesn't have to be perfectly random: alternate by day or by task, making sure you have both kinds.
+3. **Measure total time, not just writing time.** From when you start the task until it's truly done: reviewed, tested and approved. A timer or a log in a spreadsheet is enough.
+4. **Write down the rework.** Did it come back from review with changes? Did a bug show up later? That's also time spent on the task.
+5. **At the end, compare by type of task.** Most likely you won't get an overall "yes" or "no", but a map: on these tasks it saves me time, on these it costs me.
+
+With that map, the decision is much easier: you use AI where it pays off, and for everything else you keep it for occasional questions. If you lead a team, the same logic applies at scale: look at cycle time, change failure rate and rework, not the number of lines generated or the team's feeling.
+
+If your business has repetitive tasks that are done by hand or in spreadsheets today, a [custom system with automations](/servicios/sistemas-a-medida) can handle them without depending on generic tools.
+
+## In short
+
+The feeling of going faster with AI is real, but it's not a measurement: in the METR experiment, expert developers took 19% longer with AI while believing they had gone 20% faster, and the DORA report found that more AI brings more deliveries but also more instability. Models have improved since then and on many tasks they do save time, but not on all of them. The way to know is to measure your own work for two weeks, with each task's total time and rework included, and come away with a map of where it makes sense to use it.
+
+## Sources
+
+- **METR** — [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf). The original controlled experiment.
+- **Ingenire** — [METR 2026: AI Made Developers 19% Slower. Is That Still True?](https://ingenire.com/blog/metr-2026-developer-productivity-study). Summary of the February 2026 update.
+- **Google Cloud** — [Announcing the 2025 DORA Report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report). State of AI-assisted Software Development report.
+- **DORA** — [Balancing AI tensions](https://dora.dev/insights/balancing-ai-tensions/). Analysis of the relationship between AI adoption, speed and stability.
+
+<ShareIcons />

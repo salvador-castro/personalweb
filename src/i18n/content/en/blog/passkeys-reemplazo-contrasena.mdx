@@ -1,0 +1,67 @@
+---
+slug: passkeys-replace-your-password
+title: 'Passkeys: Why They Will Replace Your Password (and How to Turn Them On Today)'
+seoTitle: 'Passkeys: What They Are and How to Enable Them to Ditch Your Password'
+summary: >-
+  There are already 5 billion passkeys in use. Here's how they work, why they
+  resist attacks that SMS two-factor authentication can't, and how to enable
+  them on your accounts step by step.
+---
+
+![](/images/blog/passkeys-reemplazo-contrasena/passkeys-reemplazo-contrasena-1.webp)
+
+In May 2026, to mark World Passkey Day, the [FIDO Alliance](https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/) —the consortium that brings together Google, Apple, Microsoft and most of the world's big banks and platforms— reported that there are already 5 billion active passkeys worldwide. Based on a sample of 11,000 consumers and 1,400 business decision-makers in ten countries, the same report found that 90% of people are already familiar with the concept, 75% have enabled at least one passkey on some account, and 49% use one regularly when the option is available. The password, as we know it, has begun its retreat, although it still lives alongside us.
+
+## What exactly is a passkey
+
+A passkey is not a longer or stranger password: it's a completely different mechanism. Instead of a piece of text that you choose, memorize and type again every time, a passkey is a pair of cryptographic keys generated automatically when you create the account: a private one, which never leaves your device, and a public one, which is stored on the site's or app's server. To log in, the server sends a challenge to your device, and your device answers it using the private key, something that can only be done if you have the device unlocked with your fingerprint, your face or your PIN. That biometric "unlock" doesn't travel anywhere: it only confirms, locally, that you are the one holding the device.
+
+The practical consequence is that there is no shared secret that an attacker can steal from a hacked server, intercept in transit, or pull out of you with a well-crafted phishing message. The private key is never transmitted, not even when you log in.
+
+## Why it's more resistant than a password with two-factor authentication
+
+This is the point that's hardest to grasp, because for years SMS two-factor authentication was the standard recommendation: an extra code on top of the password. The problem is that this code can be intercepted, or extracted from the victim through social engineering, and passkeys were designed specifically to close that door.
+
+A Google study carried out together with researchers from New York University and the University of California San Diego, based on real account-hijacking attempts at large scale, found that adding an extra layer of security blocked 100% of automated bot attacks and 99% of bulk phishing, but only 66% of attacks targeted specifically at an individual, as reported by [TechTarget](https://www.techtarget.com/searchsecurity/news/252445474/Physical-security-keys-eliminate-phishing-at-Google). The gap was closed completely by physical security keys —the direct predecessor of passkeys—, which in that same study blocked 100% of all three types of attack, including targeted ones.
+
+The technical reason is that a passkey is cryptographically bound to the exact domain that created it: a fake site, no matter how identical it looks, can't request a valid signature because it isn't the real domain. An SMS code, on the other hand, can't tell whether you're typing it into the real bank or into a replica set up by an attacker with a real-time proxy.
+
+## SIM swap explains why SMS fell behind
+
+SMS two-factor authentication itself has a blind spot that has grown sharply in recent years: "SIM swap", where someone tricks or bribes an employee of the phone carrier into transferring your number to a SIM card controlled by the attacker, and thereby directly intercepts your SMS codes. In the United Kingdom, the fraud-prevention agency Cifas recorded a 1,055% jump in unauthorized SIM swaps between 2023 and 2024 —from 289 to almost 3,000 cases—, with a further 38% increase during 2025, according to figures compiled by [Efani](https://www.efani.com/blog/sim-swap-fraud-statistics-2026). In Australia, the organization IDCARE reported a 240% increase in inquiries about fraudulent number porting in 2024 compared to the previous year, and noted that in 90% of cases the victim had no involvement and couldn't notice anything unusual before losing control of their line. That is precisely the scenario in which a passkey offers no attack surface: it doesn't depend on your phone number or on a code traveling over the cellular network.
+
+## Real-world adoption: it still coexists with the password and hasn't fully replaced it
+
+The FIDO Alliance report itself shows that 48% of the world's 100 most visited websites already offer passkeys as a login option, more than double the figure in 2022. Among companies, 68% have already implemented or are implementing passkeys for their employees' sign-in. These are numbers for a technology in the middle of being adopted, not one that is already widespread: it's still common to visit a site and find that it only offers a password, or a password plus a code from an app or SMS.
+
+As for practical performance, an analysis compiled by [Tech Insider](https://tech-insider.org/passkeys-vs-passwords-vs-2fa-2026/) on real-world implementations found a login success rate of 93% with passkeys, compared to 63% for older methods, with an average sign-in time of 8.5 seconds versus 31.2 seconds, and an 81% reduction in help desk tickets about access problems. These are signs that, besides being more secure, the user experience improves in a measurable way.
+
+## How to start using them, in the most convenient order
+
+You don't need to migrate all your accounts on the same day. The order recommended by security specialists prioritizes the accounts where unauthorized access causes the most cascading damage:
+
+1. **Main email account.** It's the recovery gateway for almost all your other accounts: if someone controls it, they can reset the rest.
+2. **Password manager.** If you still store the passwords of sites that don't offer passkeys there, that account deserves the strongest protection available.
+3. **Banking and digital wallets.** Google, Apple, Microsoft and most major banks already let you enable a passkey from the account's security settings, usually in the "sign-in" or "advanced security" section.
+4. **Social networks and everyday services**, once the above is taken care of.
+
+In practice, enabling one usually takes less than a minute: the account asks you to confirm your identity once (with your current password, for now), and from there it offers to save a passkey using the biometric unlock of your phone or computer.
+
+## What it still doesn't fully solve
+
+Passkeys are not free of real friction. If you lose the only device where the private key lives and you haven't set up a way to sync it (such as iCloud Keychain or Google Password Manager, which replicate the passkey across your own devices), account recovery can become more awkward than with a traditional password. Not all sites support them yet either, which forces you to keep living with passwords for part of your daily use. And moving from one ecosystem to another (for example, from Android to iPhone) doesn't always transfer passkeys automatically, although the standards are moving in that direction.
+
+If you run a small or mid-sized business, the same logic applies to your internal tools: in the [custom management systems](/servicios/sistemas-a-medida) I build, every user logs in with their own account, role and permissions, so nobody has access to more information than they need.
+
+## In short
+
+With 5 billion active passkeys, 75% adoption of at least one among the users surveyed, and studies showing a resistance to phishing that neither the password nor SMS two-factor authentication can match, passkeys are no longer a technical promise and are now a real option available on most major accounts. SIM swap, which is growing fast in several countries, is concrete proof of why relying only on the phone as a second factor has its limits. Enabling passkeys first on your email and your banking, and letting the rest follow over time, is the simplest way to join this change without having to do everything at once.
+
+## Sources
+
+- **FIDO Alliance** — [FIDO Alliance Reports Accelerating Global Passkey Adoption on World Passkey Day 2026](https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/). Global passkey adoption data, from a survey of 11,000 consumers and 1,400 companies in ten countries.
+- **TechTarget** — [Physical security keys eliminate phishing at Google](https://www.techtarget.com/searchsecurity/news/252445474/Physical-security-keys-eliminate-phishing-at-Google). Google study with NYU and UC San Diego on the real-world effectiveness of different authentication methods against automated attacks, bulk phishing and targeted attacks.
+- **Efani** — [SIM Swap Fraud Statistics 2026](https://www.efani.com/blog/sim-swap-fraud-statistics-2026). Growth statistics for SIM swap fraud in the United Kingdom, Australia and the United States.
+- **Tech Insider** — [Passkeys vs Passwords vs 2FA: 93% Success Rate](https://tech-insider.org/passkeys-vs-passwords-vs-2fa-2026/). Comparison of success rates, sign-in times and technical support tickets between passkeys and traditional methods.
+
+<ShareIcons />

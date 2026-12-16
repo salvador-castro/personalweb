@@ -2,6 +2,7 @@ import React from "react";
 import { joinUrl, ogImagePath } from "@/app/utils/url";
 import { schemaIds } from "@/app/utils/structuredData";
 import { JsonLd } from "./JsonLd";
+import { defaultLocale, htmlLang, type Locale } from "@/i18n/config";
 
 export interface BreadcrumbItem {
   name: string;
@@ -37,6 +38,8 @@ export interface SchemaProps {
   extra?: Record<string, unknown>;
   /** Extra nodes (e.g. FAQPage) emitted with the main node in a single @graph */
   graph?: Record<string, unknown>[];
+  /** Language of the page (inLanguage) */
+  locale?: Locale;
 }
 
 const schemaTypeMap = {
@@ -68,6 +71,7 @@ export function Schema({
   breadcrumb,
   extra,
   graph,
+  locale = defaultLocale,
 }: SchemaProps) {
   // joinUrl keeps absolute images as-is, so callers may pass either a path or a full URL
   const imageUrl = joinUrl(baseURL, image || ogImagePath(title));
@@ -79,7 +83,7 @@ export function Schema({
     "@type": schemaTypeMap[as],
     "@id": url,
     url,
-    inLanguage: "es-AR",
+    inLanguage: htmlLang[locale],
     isPartOf: { "@id": schemaIds.website },
     image: imageUrl,
     description,

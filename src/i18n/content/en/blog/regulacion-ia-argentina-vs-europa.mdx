@@ -1,0 +1,75 @@
+---
+slug: ai-regulation-argentina-vs-europe
+title: "To regulate AI or not: Argentina and Europe chose opposite paths, and both have problems"
+summary: "What the Argentine government proposes with the 'non-human corporation' and AI without prior regulation, what the European AI Act requires and what changed with the 2026 Digital Omnibus, compared side by side, and what it means for people building software from Argentina."
+---
+
+![](/images/blog/regulacion-ia-argentina-vs-europa/regulacion-ia-argentina-vs-europa-1.webp)
+
+On December 2, new prohibitions under the European Union's Artificial Intelligence Act came into force: AI designed to generate child sexual abuse material and non-consensual intimate images is now banned. Meanwhile, in Argentina, a bill that goes in the opposite direction is still before Congress: keep AI free of prior regulation and create a legal entity for companies run by AI agents, with no need for humans. They're two opposite bets on the same technology, and understanding them matters, especially if you build software from here for clients abroad.
+
+## How is artificial intelligence regulated in Argentina?
+
+Argentina has no specific artificial intelligence law. The general laws apply: personal data protection (Law 25,326), consumer protection, intellectual property and the Civil Code for liability for damages. In June 2026 the government sent Congress a bill that amends the Companies Law to create the "non-human corporation", a company that can be run by AI agents, and that rests on a commitment not to regulate AI in advance. The European Union, on the other hand, has had a specific law since 2024 that classifies AI systems by risk and imposes obligations on them.
+
+## The Argentine proposal
+
+In a column in the Financial Times co-signed with Federico Sturzenegger, Javier Milei defended developing AI "without the deadly hand of premature regulation" ([Infobae](https://www.infobae.com/politica/2026/06/04/milei-defendio-en-el-financial-times-el-desarrollo-de-la-ia-sin-la-mano-mortal-de-una-regulacion-prematura/)). The proposal has three legs:
+
+1. **Not regulating AI in advance**, so that innovation moves forward and problems are solved with general laws when they come up.
+2. **The "non-human corporation"**: a company that can be managed by AI agents or robots, with legal personality and limited liability, where human shareholders are optional. The bill also recognizes decentralized autonomous organizations that run on code on a blockchain ([El Cronista](https://www.cronista.com/economia-politica/milei-propone-en-el-financial-times-crear-la-corporacion-no-humana-para-que-la-ia-opere-sin-regulacion/)).
+3. **Incentives for infrastructure**, such as the "Super RIGI" investment regime for [AI data centers](/blog/data-centers-ia-argentina).
+
+The only strong condition is disclosing the ultimate beneficial owners of those entities, to prevent money laundering. [Chequeado](https://chequeado.com/el-explicador/cuales-son-los-proyectos-pro-silicon-valley-que-impulsa-el-gobierno-de-javier-milei/) reviewed the whole set of "pro Silicon Valley" bills and their status.
+
+## The European AI Act
+
+The European Union chose the opposite path: the AI Act, passed in 2024, classifies systems by risk. Some uses are **prohibited** (such as social scoring of citizens or manipulating vulnerable people), others are **high-risk** and require assessments, documentation and human oversight (AI for hiring, credit, education, biometrics), and for the rest there are **transparency** obligations, such as disclosing that you're talking to a chatbot or labeling deepfakes.
+
+In 2026, however, Europe also hit the brakes. The package known as the Digital Omnibus, published in July as Regulation 2026/1744, postponed the heaviest obligations ([Cooley](https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/), [Orrick](https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes)):
+
+| AI Act obligation | Original date | Current date |
+|---|---|---|
+| Rules for general-purpose models (GPT, Gemini, Claude) | August 2025 | Unchanged, already in force |
+| Transparency: disclosing chatbots, labeling deepfakes | August 2, 2026 | Unchanged, already in force |
+| New prohibitions (child abuse material, non-consensual intimate images) | — | December 2, 2026 |
+| Annex III high-risk systems (employment, education, credit, biometrics) | August 2, 2026 | December 2, 2027 |
+| AI in regulated products (medical devices, machinery, toys) | August 2, 2027 | August 2, 2028 |
+
+## The two paths, side by side
+
+| | Argentina (proposal) | European Union |
+|---|---|---|
+| Approach | Freedom by default; corrected with general laws | Prior rules based on risk level |
+| Specific AI law | No | Yes, the AI Act |
+| Innovation | Lower compliance costs, more attractive for investment | Higher costs, especially for small companies, which led to postponed deadlines |
+| Protection of people | Relies on laws written before AI | Explicit prohibitions and controls |
+| Liability when something goes wrong | Unclear, especially with companies without humans | Defined for providers and users of each system |
+
+Neither one is free of problems. The Argentine approach leaves open questions: if an AI-run corporation causes harm, who is liable? Yuval Noah Harari, among others, questioned the idea of giving AI legal personality ([Infobae](https://www.infobae.com/economia/2026/06/08/sociedades-ia-que-son-y-como-funcionan-las-empresas-automatizadas-y-sin-empleados-que-desataron-un-debate-entre-milei-y-harari/)). The European one turned out to be so complex that the Union itself had to postpone it before it fully came into force, and many companies complain that the uncertainty holds them back more than the rules do.
+
+## What matters if you build software from Argentina
+
+Even if Argentina doesn't regulate, **if your software is used in Europe, the AI Act applies to you**, just as Europe's data protection regulation (GDPR) applies to anyone who processes Europeans' data. In practice:
+
+- If you build a chatbot for a European client, it has to disclose that it's an AI. That already applies.
+- If you work on a hiring, educational assessment or credit system for Europe, get ready for documentation, registration and human oversight requirements from December 2027.
+- And in Argentina, even without an AI law, there is a personal data law: what we covered in [the post about what not to paste into an AI](/blog/datos-que-no-pegar-en-la-ia) still applies.
+
+For local companies, the lack of a specific law isn't the same as the lack of rules. That's why [an internal AI use policy](/blog/politica-uso-ia-empresa) is, today, the most concrete regulation most small and medium businesses have at hand.
+
+## In short
+
+Argentina has no specific AI law, and the government proposes keeping it that way, with a bill that creates the "non-human corporation" run by AI agents. The European Union has the AI Act, with prohibitions, controls for high-risk uses and transparency, although in 2026 it postponed the heaviest obligations to 2027 and 2028. The Argentine approach attracts investment but leaves open the question of who is liable when something goes wrong; the European one protects more but proved hard to apply. And if you build for European clients from here, the European law applies to you anyway.
+
+## Sources
+
+- **Infobae** — [Milei defendió en el Financial Times el desarrollo de la IA "sin la mano mortal de una regulación prematura"](https://www.infobae.com/politica/2026/06/04/milei-defendio-en-el-financial-times-el-desarrollo-de-la-ia-sin-la-mano-mortal-de-una-regulacion-prematura/).
+- **El Cronista** — [Milei propone crear la "corporación no humana" para que la IA opere sin regulación](https://www.cronista.com/economia-politica/milei-propone-en-el-financial-times-crear-la-corporacion-no-humana-para-que-la-ia-opere-sin-regulacion/).
+- **Chequeado** — [Cuáles son los proyectos "pro Silicon Valley" que impulsa el gobierno de Javier Milei](https://chequeado.com/el-explicador/cuales-son-los-proyectos-pro-silicon-valley-que-impulsa-el-gobierno-de-javier-milei/).
+- **Infobae** — [Sociedades IA: qué son y cómo funcionan las empresas automatizadas y sin empleados](https://www.infobae.com/economia/2026/06/08/sociedades-ia-que-son-y-como-funcionan-las-empresas-automatizadas-y-sin-empleados-que-desataron-un-debate-entre-milei-y-harari/).
+- **Cooley** — [Digital AI Omnibus Delays Key Deadlines, Introduces New Rules](https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/).
+- **Orrick** — [EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes](https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes).
+- **Technology.org** — [EU AI Act Deadlines After the Digital Omnibus](https://www.technology.org/2026/10/13/eu-ai-act-deadlines-after-the-digital-omnibus-what-applies-from-december-2026-to-august-2028/).
+
+<ShareIcons />

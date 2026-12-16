@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seo:audit": "node scripts/seo-audit.mjs"
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "translate": "node scripts/translate.mjs",
+    "translate:cli": "node scripts/translate.mjs --cli"
   },
   "dependencies": {
     "classnames": "^2.5.1",
@@ -26,6 +28,7 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@csstools/postcss-global-data": "^2.1.1",
     "@types/node": "^20.17.30",
     "@types/react": "^19.3.0",

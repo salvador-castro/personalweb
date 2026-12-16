@@ -1,0 +1,177 @@
+---
+slug: optimizely-cyberattack-178-websites-november-2026
+title: "A cyberattack infected the websites of CNN, Zoom, IKEA, HSBC and 174 other organizations to steal crypto and cards and infect iPhones"
+seoTitle: "Optimizely cyberattack: CNN, Zoom and IKEA infected"
+summary: "Malicious code in Optimizely reached the websites of 178 organizations such as CNN, Zoom, IKEA and HSBC to steal crypto and cards. What happened and what to do."
+---
+
+![](/images/blog/ciberataque-optimizely-178-sitios-noviembre-2026/ciberataque-optimizely-178-sitios-noviembre-2026-1.webp)
+
+If on Monday, November 16, you visited the website of CNN, the BBC, Zoom, IKEA, HSBC or Starbucks Canada, your browser may have run code planted there by an attacker. Not because those companies were hacked directly, but because they all use the same tool: **Optimizely**, a platform for running A/B tests and personalizing websites.
+
+According to researcher **Scott Helme**, founder of the security company **Report URI**, the attacker managed to write their own code into the Optimizely projects of **178 organizations** around the world. That code attempted three things: swapping cryptocurrency wallet addresses for the attacker's own, copying the credit card details people entered in forms and, on iPhones and iPads with old versions of iOS, installing an *exploit* to take control of the device.
+
+Optimizely confirmed the incident and said it has already fixed the vulnerability. By Monday night the code had been removed from every site.
+
+> **Note:** this post is based on [Report URI's technical analysis](https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/), [Optimizely's statement](https://status.optimizely.com/incidents/ftw0fh9wx43z), what the companies told Reuters and coverage by [Infobae](https://www.infobae.com/tecno/2026/11/17/un-ataque-infecto-a-178-sitios-para-robar-criptomonedas-y-atacar-iphones/), [La Nación](https://www.lanacion.com.ar/tecnologia/alerta-por-un-ciberataque-mundial-que-uso-los-sitios-de-la-bbc-cnn-zoom-e-ikea-para-distribuir-nid17112026/) and [Ámbito](https://www.ambito.com/tecnologia/ciberataque-masivo-178-empresas-fueron-victimas-un-intento-robo-datos-y-criptomonedas-n6346275). A site being on the list means it **served the malicious code to its visitors**, not that the company suffered a breach of its systems or that its customers were robbed. As Helme put it, these are "potentially affected sites, not 178 confirmed corporate breaches".
+
+## What Optimizely is and why this is so serious
+
+Optimizely is a tool large companies use to test variants of their website: a different button color, a different headline, a different offer, and measure which works best. To do this, the site loads on every page a small JavaScript file (a *snippet*) downloaded from Optimizely's servers.
+
+That snippet has a field called **Project JavaScript**: custom code each client writes in the Optimizely dashboard that runs on every page of their site. That's where the attacker put their code.
+
+The problem is that, to the browser, that file was completely legitimate. As [Infobae](https://www.infobae.com/tecno/2026/11/17/un-ataque-infecto-a-178-sitios-para-robar-criptomonedas-y-atacar-iphones/) summed it up, "since the script came from Optimizely's server, the sites treated it as trustworthy". And Helme added: "The file was still being served from cdn.optimizely.com, with Optimizely's certificate". Optimizely's server "delivered exactly what it was given". There was no need to hack CNN or IKEA: it was enough to modify something at a provider everyone trusted.
+
+It's what's known as a **supply chain attack**: instead of attacking each victim, you attack a shared provider. It's the same pattern we saw in 2024 with [Polyfill.io](https://report-uri.com/case-studies/polyfill-io), a library that ended up serving malicious code to thousands of sites.
+
+## What happened, hour by hour
+
+Times are converted to Argentina time (UTC-3) from [Report URI's timeline](https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/), [Scott Helme's blog](https://scotthelme.co.uk/reflecting-on-the-optimizely-incident-and-why-we-keep-failing/), [Optimizely's status page](https://status.optimizely.com/incidents/ftw0fh9wx43z) and the reconstruction published by [Infobae](https://www.infobae.com/tecno/2026/11/17/un-ataque-infecto-a-178-sitios-para-robar-criptomonedas-y-atacar-iphones/).
+
+| Time (Argentina) | What happened |
+|---|---|
+| Monday 16, ~01:21 | First injection detected: the **BBC**'s Optimizely snippet starts loading the attacker's code |
+| ~05:28 | The `track.js` file, which swaps crypto wallet addresses, appears on bbc.com |
+| ~08:20 | **Zoom**'s snippet is modified |
+| ~10:03 | The attacker moves the first stolen cryptocurrency to exchanges |
+| ~10:43 | A **card skimmer** is added to the code |
+| ~12:06 | Report URI's system flags the first malicious activity on one of its clients' sites |
+| ~14:13 to 14:57 | The attacker adds a second server to attack iPhones and starts injecting the *exploit* kit on every visit from iOS 18.6 or earlier |
+| ~16:24 | Report URI reviews 1,611 Optimizely snippets and finds 186 infected. The attacker's wallets have already received about **USD 7,040** |
+| ~17:40 to 18:10 | Mass cleanup begins: Ledger, Smartsheet and the BBC, among others, are clean |
+| ~18:52 | Only one infected snippet out of 188 remains (TalkTalk) |
+| ~20:11 | Report URI confirms that **all files are clean** |
+| ~22:02 | Optimizely posts the incident on its status page |
+| Tuesday 17, ~01:11 to 02:39 | The attacker empties their Litecoin, USDT and Bitcoin wallets |
+| Tuesday 17, morning | Report URI publishes the full analysis. Infobae (07:01), Los Andes (10:15), La Nación (10:52) and Ámbito (16:26) cover it in Argentina, and Reuters internationally |
+
+In total, the code was active for **about 19 hours**, and during the day the attacker rewrote their program **26 times**.
+
+## What the code did
+
+According to Report URI's analysis, the malicious code did four things:
+
+**1. It swapped crypto wallet addresses.** It looked for Bitcoin, Ethereum, Solana, TRON, TON, Litecoin, Dogecoin and other network addresses in the page text, in forms, in links and even in the **clipboard**, and replaced them with the attacker's. As Helme summed it up: "Copy an address from any affected page and you may paste the attacker's". If you sent crypto, the money ended up with them.
+
+**2. It stole credit cards.** From 10:43 (Argentina time), the code watched forms and copied the card number, expiration date and security code. An important detail: **it couldn't read cards entered in external payment windows**, like those from Stripe or Adyen. Only those typed into the site's own fields.
+
+**3. It stole cookies and screenshots.** When it found a crypto address near words like "wallet" or "payment", it sent the attacker the URL, the browser's accessible cookies and a screenshot of the page.
+
+**4. It tried to infect iPhones and iPads.** On Apple devices, the code detected the iOS version and loaded an *exploit* kit in an invisible frame: programs that take advantage of system flaws to take control of the device. As [La Nación](https://www.lanacion.com.ar/tecnologia/alerta-por-un-ciberataque-mundial-que-uso-los-sitios-de-la-bbc-cnn-zoom-e-ikea-para-distribuir-nid17112026/) detailed based on Report URI:
+
+- **iOS 13 to 17:** a kit called **Coruna**.
+- **iOS 18:** a kit called **DarkSword**.
+- **iOS 26:** a third kit that, according to Report URI, for now "only fingerprints the device".
+
+On iPhones with iOS 18.6 or earlier, the page reloaded itself every 60 seconds to retry the attack. According to the kit's own comments, **iOS 18.7.3 or later and iOS 26.3 or later are already protected**. Apple told Reuters that the vulnerabilities the attacker was trying to exploit "were fixed last year" and that users with up-to-date software were protected.
+
+Did it manage to infect any iPhone? There's no evidence of that. According to the MATT Research analysis cited by [Infobae](https://www.infobae.com/tecno/2026/11/17/un-ataque-infecto-a-178-sitios-para-robar-criptomonedas-y-atacar-iphones/), the kits were confirmed to have been delivered, "but not a successful infection of a real device".
+
+## Which sites were affected
+
+Report URI published the [full list](https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/): 188 snippets from 178 organizations, grouped by sector. Some of the best-known names:
+
+- **Banking and finance (32):** HSBC (in the United States, Mexico, Hong Kong, Singapore, Australia and other countries), Equifax, Paychex, ABN AMRO, TaxAct, Hang Seng.
+- **Technology (23):** Zoom, Salesforce, GitLab, Bitly, Tableau, Mixpanel, Typeform, Hootsuite, Smartsheet and Optimizely itself.
+- **Retail and fashion (20):** IKEA, ASOS, Mattel, American Eagle, Crocs India and Levi's in several countries in Asia and Oceania.
+- **Media (10):** CNN, BBC, Fox News, NPR, Fox Sports, BNN Bloomberg and Top Gear.
+- **Streaming and entertainment (12):** Peacock, Starz, NOW TV, SkyShowtime, Wizards of the Coast, SeaWorld.
+- **Airlines and travel (9):** Alaska Airlines, Hawaiian Airlines, Air France-KLM, Transavia.
+- **Telecommunications (7):** Virgin Media, O2, Vodafone Australia, Mint Mobile, TalkTalk.
+- **Crypto and trading (6):** Ledger, IG, OANDA, interactive investor.
+- **Others:** Starbucks Canada, Heineken, PokerStars, Change.org, UNICEF USA, Invisalign, Takeda, Lucid Motors.
+
+Helme warned that "the real number is probably higher", because he could only check the files he found in time. In addition, days earlier there was a previous wave by the same attacker through other tools (Kissmetrics, StorifyMe and Minute Media) that isn't included in the 178.
+
+## How much was stolen
+
+According to Report URI, which tracked the attacker's wallets, about **USD 7,040** in cryptocurrency arrived during Monday, most of it in Bitcoin. Note the nuance: that's what the attacker's wallets *received*. As [Ámbito](https://www.ambito.com/tecnologia/ciberataque-masivo-178-empresas-fueron-victimas-un-intento-robo-datos-y-criptomonedas-n6346275) clarified, researchers "have not yet been able to establish how much the criminals managed to steal". In a Tuesday update, the breakdown by network came to a bit more: about USD 5,500 in Bitcoin, USD 760 in Litecoin, USD 720 in USDT and TRX on TRON, and smaller amounts on Ethereum and BNB Chain.
+
+What isn't known is the most worrying part. As Helme said: "We have no way of seeing how many cards were skimmed, how many cookies or screenshots were stolen, or how many iOS devices were infected". Reuters couldn't determine either whether the code worked in each case or the real extent of the damage.
+
+One fact: the attacker isn't new. According to Report URI, one of their TRON wallets has been in use **since at least March 2026**, and the same actor had been injecting code into Turkish sites since September.
+
+## What each party said
+
+**Optimizely:** on its [status page](https://status.optimizely.com/incidents/ftw0fh9wx43z) it said it identified "a security incident in which an unauthorized third party exploited a vulnerability in Experimentation [its testing product] and used it to add malicious JavaScript to some customer projects". It added: "We fixed the vulnerability and removed the injected code from the affected projects. We also took steps to protect affected user accounts and added additional protections to prevent unauthorized code from being delivered". It didn't explain what the vulnerability was.
+
+**Apple:** told [Reuters](https://www.bnnbloomberg.ca/markets/crypto/2026/11/17/popular-websites-compromised-in-bid-to-steal-crypto-target-iphone-users/) by email that the vulnerabilities the attacker was after were fixed last year and that those with up-to-date software were protected.
+
+**Zoom:** said it was aware of the incident, that it **disabled Optimizely in all its production environments** as a precaution and that, for now, it hasn't identified any impact on customer data (Reuters).
+
+**Salesforce:** said it's investigating unauthorized changes to Optimizely scripts and disabled them as a precaution (Reuters).
+
+**Equifax:** "We have not identified evidence of any compromise of our systems" (Reuters). According to Infobae and Ámbito, it also stopped using the platform.
+
+**HSBC:** said the unauthorized scripts weren't active on its sites (Reuters). According to [Los Andes](https://www.losandes.com.ar/mundo/ciberataque-masivo-178-empresas-como-hsbc-zoom-ikea-y-salesforce-querian-desviar-cripto-y-atacar-los-iphones-n6014520), the code had been identified on the bank's pages in the United States, Hong Kong, Mexico, Australia and Singapore.
+
+**IKEA:** said it's investigating the incident and, according to Infobae, that it's assessing "the possible impact on its services and customers".
+
+**CNN:** didn't respond to Reuters' inquiry.
+
+## How did the attacker get in?
+
+It's still not known for sure. Optimizely refers to "a vulnerability in Experimentation", but gave no details. [Ámbito](https://www.ambito.com/tecnologia/ciberataque-masivo-178-empresas-fueron-victimas-un-intento-robo-datos-y-criptomonedas-n6346275) and [Los Andes](https://www.losandes.com.ar/mundo/ciberataque-masivo-178-empresas-como-hsbc-zoom-ikea-y-salesforce-querian-desviar-cripto-y-atacar-los-iphones-n6014520) reported that the flaw was in the platform's user registration system, but without citing a source, and neither Optimizely nor Report URI confirmed it. Helme put it this way: "We don't know how the attacker got write access to so many unrelated customer projects: a compromised Optimizely system, a credential with access to multiple customers, or something else. That's for Optimizely to explain".
+
+It's not the company's first security problem this year: in February, Optimizely [confirmed an incident](https://www.securityweek.com/ad-tech-company-optimizely-confirms-cyberattack/) in which an attacker, through a *phishing* phone call (*vishing*), accessed customer contact data. For now nothing links the two cases.
+
+## What to do if you visited any of these sites
+
+For the vast majority, who just read a news story or visited a page, the risk is low. In Helme's words: "For most people who simply read a page, the risk is low". Still, it's worth checking the following:
+
+1. **Update your iPhone or iPad.** Go to Settings > General > Software Update. You need to be on iOS 18.7.3 or later, or iOS 26.3 or later. It's the most important step and also protects you against any other attack.
+2. **If you sent crypto on November 16**, check that the destination address was the one you intended. If you copied an address from one of these sites, it may have been replaced.
+3. **If you paid by card on one of these sites that day**, check your statement and tell your bank about any transaction you don't recognize. If it gives you peace of mind, ask them to cancel it and send you a new one.
+4. **Be wary of emails or messages** that use this attack to ask for your details or to "verify your account". It's a classic after every well-known incident.
+5. **As a general rule**, when you copy a crypto address, compare the first and last characters after pasting it. It's the simplest defense against this type of attack.
+
+## What companies should do
+
+Report URI also left recommendations for sites that use Optimizely:
+
+- Review each project's **Project JavaScript** and each experiment's custom code, looking for the `1688360.cc` domain, calls to `atob(` or any script they didn't write.
+- Review who has write access to the account (users, API tokens, integrations) and rotate credentials.
+- Treat as exposed the cards entered on November 16 in the site's own forms and the sessions stored in cookies accessible from JavaScript.
+- Implement a **Content Security Policy (CSP)**, a configuration that tells the browser which domains it can load from and send data to. According to Report URI, of 256 servers belonging to the affected sites, only **24** blocked the malicious code thanks to a well-configured CSP, and 68 had none at all.
+
+## Why it matters
+
+This attack shows something uncomfortable: a large company's website isn't just the code it writes. It's also the code of dozens of providers (analytics, advertising, chat, A/B testing) loaded on every page with the same permissions. If one of them fails, the attacker reaches millions of people with CNN's or HSBC's logo as a front.
+
+After [the Outlook outage](/blog/caida-microsoft-outlook-noviembre-2026) and [the US banks outage](/blog/caida-bancos-eeuu-noviembre-2026), this time it wasn't an internal failure but an attack. But the lesson is similar: when many depend on the same system, a single problem multiplies.
+
+The fewer third-party scripts a site loads, the smaller its attack surface: that's why the [websites for small businesses](/servicios/paginas-web) I build load only what the site needs.
+
+## In short
+
+- On Monday, November 16, an attacker planted malicious code in Optimizely, a web testing tool, and from there reached the websites of 178 organizations, including CNN, BBC, Zoom, IKEA, HSBC, Salesforce and Equifax.
+- The code swapped crypto wallet addresses for the attacker's, copied card details entered in the sites' own forms, stole cookies and screenshots, and tried to infect iPhones and iPads with old versions of iOS.
+- It was active for about 19 hours. By Monday night all files were clean. The attacker's wallets received about USD 7,000 in crypto; it's not known how many cards or devices were compromised.
+- Optimizely confirmed that a vulnerability in its product was exploited and said it has already fixed it, but didn't explain what it was. Apple said updated iPhones were protected.
+- If you visited any of these sites: update your iPhone, check your crypto transfers and card statements, and be wary of messages that use the attack as an excuse.
+
+## Sources
+
+**Official:**
+
+- [Report URI: World's largest brands infected with malware via Optimizely](https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/)
+- [Scott Helme: Reflecting on the Optimizely incident and why we keep failing](https://scotthelme.co.uk/reflecting-on-the-optimizely-incident-and-why-we-keep-failing/)
+- [Optimizely Status: statement on the security incident](https://status.optimizely.com/incidents/ftw0fh9wx43z)
+
+**Argentine media:**
+
+- [Infobae: Un ciberataque alcanzó a 178 sitios de todo el mundo, incluidos BBC, CNN, Zoom e IKEA, para robar criptomonedas e infectar iPhones](https://www.infobae.com/tecno/2026/11/17/un-ataque-infecto-a-178-sitios-para-robar-criptomonedas-y-atacar-iphones/)
+- [La Nación: Alerta por un ciberataque mundial que usó los sitios de la BBC, CNN, Zoom e Ikea para robar datos bancarios](https://www.lanacion.com.ar/tecnologia/alerta-por-un-ciberataque-mundial-que-uso-los-sitios-de-la-bbc-cnn-zoom-e-ikea-para-distribuir-nid17112026/)
+- [Ámbito: Ciberataque masivo: 178 empresas fueron víctimas de un intento de robo de datos y criptomonedas](https://www.ambito.com/tecnologia/ciberataque-masivo-178-empresas-fueron-victimas-un-intento-robo-datos-y-criptomonedas-n6346275)
+- [Los Andes: Ciberataque masivo a 178 empresas como HSBC, Zoom, IKEA y Salesforce: querían desviar cripto y atacar a los iPhones](https://www.losandes.com.ar/mundo/ciberataque-masivo-178-empresas-como-hsbc-zoom-ikea-y-salesforce-querian-desviar-cripto-y-atacar-los-iphones-n6014520)
+
+**International media:**
+
+- [Reuters (via BNN Bloomberg): Popular websites compromised in bid to steal crypto, target iPhone users](https://www.bnnbloomberg.ca/markets/crypto/2026/11/17/popular-websites-compromised-in-bid-to-steal-crypto-target-iphone-users/)
+- [9to5Mac: Major websites compromised to steal crypto from iPhone users](https://9to5mac.com/2026/11/17/major-websites-compromised-to-steal-crypto-from-iphone-users/)
+- [Newsweek: Cyber attack hits 178 major websites: full list of organizations](https://www.newsweek.com/cyber-attack-websites-affected-12725863)
+- [Entrepreneur: 'Malicious' cyberattack on 178 major websites tried to steal credit cards and crypto](https://entrepreneur.com/business-news/malicious-cyberattack-on-178-major-websites-tried-to-steal-credit-cards-and-crypto-heres-what-you-should-do-immediately)
+- [Daily Caller: Hackers rigged 178 popular websites into booby traps for your iPhone, cards, crypto](https://dailycaller.com/2026/11/17/hackers-optimizely-web-data-cnn-zoom-paychex-ikea-change/)
+- [Anadolu Agency: Cyberattack hits 178 major global brands, exposing visitors to data theft](https://aa.com.tr/en/world/cyberattack-hits-178-major-global-brands-exposing-visitors-to-data-theft/4127456)
+- [SecurityWeek: Ad tech company Optimizely confirms cyberattack (February 2026)](https://www.securityweek.com/ad-tech-company-optimizely-confirms-cyberattack/)

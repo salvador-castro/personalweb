@@ -1,0 +1,90 @@
+---
+slug: sistema-de-agendamento-clapton
+title: "Turnos Clapton: sistema de gestão de agendamentos para barbearia premium"
+seoTitle: "Turnos Clapton: sistema de gestão de agendamentos para barbearia"
+summary: "Sistema de gestão de agendamentos para a Clapton Barbershop: papéis e permissões, comissões automáticas, estatísticas, avisos por e-mail e carteirinha digital do cliente."
+industry: "Barbearia"
+location: "Villa María, Córdoba, Argentina"
+---
+
+## Visão geral
+
+**Turnos Clapton** é um sistema interno de gestão de agendamentos desenvolvido sob medida para a [Clapton Barbershop](https://clapton.com.ar/), uma barbearia premium com mais de uma década de história em Villa María, Córdoba. O sistema não é de acesso público: funciona como um painel administrativo privado para a equipe da barbearia, centralizando agendamentos, barbeiros, serviços, comissões e clientes. Em algumas etapas opcionais, ele se integra ao site público da barbearia — por exemplo, as avaliações aprovadas são sincronizadas e publicadas no site em tempo real.
+
+![Calendário de agendamentos](/images/projects/turnos-clapton/demo2-Clapton.webp)
+
+![Painel de comissões e pagamentos](/images/projects/turnos-clapton/demo3-Clapton.webp)
+
+![Carteirinha digital do cliente](/images/projects/turnos-clapton/demo4-Clapton.webp)
+
+![Configuração do negócio](/images/projects/turnos-clapton/demo5-Clapton.webp)
+
+## Principais funcionalidades
+
+### Controle de acesso baseado em papéis (RBAC)
+
+- **Superadmin:** Controle total do sistema. Pode criar e excluir contas de Admin, redefinir senhas, fazer exclusões permanentes, exportar dados para CSV, auditar a atividade de todos os usuários e ativar ou desativar as etapas opcionais do sistema.
+- **Admin:** Gestão completa de agendamentos, serviços, clientes, barbeiros, comissões e configuração do negócio.
+- **Barbeiro:** Acesso exclusivo aos seus próprios agendamentos.
+- **Cliente:** Consulta dos seus agendamentos e do histórico pessoal. Quando a reserva online está ativa, pode agendar escolhendo barbeiro, serviço, data e horário.
+
+### Gestão de agendamentos
+
+- Criar, visualizar, confirmar, remarcar, cancelar e excluir agendamentos (exclusão lógica para o Admin; exclusão permanente apenas para o Superadmin).
+- Histórico completo de agendamentos com filtros por data, status e barbeiro.
+
+### Configuração do negócio
+
+- Dados da barbearia (nome, endereço, telefone, redes sociais, logo).
+- Catálogo de serviços com nome, preço e duração estimada.
+- Horários de atendimento por dia e faixa horária.
+- Dias sem expediente: feriados e exceções pontuais.
+
+### Comissões e pagamentos
+
+- Configuração flexível com duas modalidades: **por serviço** (percentual ou valor fixo conforme o tipo de serviço) ou **por barbeiro** (percentual ou valor fixo individual). As duas podem coexistir; em caso de conflito, a regra por barbeiro tem prioridade.
+- Cálculo automático das comissões para cada agendamento confirmado.
+- Painel de pagamentos para Admin e Superadmin com o valor a pagar a cada barbeiro.
+
+### Carteirinha digital do cliente
+
+Cada cliente tem uma carteirinha digital acessível pelo seu painel, pensada para ser apresentada no caixa. Inclui número de cliente, nome, documento (DNI), avatar e (quando o programa de pontos está ativo) o saldo de pontos acumulados.
+
+### Notificações por e-mail
+
+- Confirmação automática do agendamento para o cliente.
+- Aviso de remarcação ou cancelamento.
+- Lembrete automático antes do horário.
+
+## Etapas opcionais
+
+O sistema inclui funcionalidades opcionais que o Superadmin pode ativar ou desativar a qualquer momento pela configuração.
+
+### Etapa 1 — Reserva online pelo cliente
+
+Os clientes podem agendar pelo seu painel, escolhendo barbeiro, serviço, data e um horário disponível conforme a configuração do negócio.
+
+### Etapa 2 — Avaliações
+
+Só clientes com agendamentos confirmados podem deixar avaliações (nota de 1 a 5 estrelas e uma breve descrição). Elas ficam pendentes de moderação até o Admin aprová-las. As avaliações aprovadas são sincronizadas e publicadas em tempo real no [site da Clapton Barbershop](https://clapton.com.ar/), que consome os dados diretamente do Supabase.
+
+### Etapa 3 — Programa de pontos (fidelidade)
+
+Os clientes acumulam pontos automaticamente a cada serviço. O valor dos pontos em pesos é configurável (ex.: 100 pontos = ARS 100). O resgate é feito no caixa: o Admin busca o cliente pelo documento, seleciona os pontos a descontar e confirma; o saldo é atualizado em tempo real no painel do cliente e na sua carteirinha digital.
+
+## Tecnologias utilizadas
+
+- ⚛️ **Framework principal:** Next.js 16 (App Router) com React 19 e TypeScript.
+- 🗄️ **Banco de dados e auth:** Supabase (PostgreSQL, Row Level Security) com gerenciamento de sessões no servidor via `@supabase/ssr`. OAuth com Google e Microsoft (Azure AD).
+- ⚡ **Gerenciamento de estado:** TanStack React Query v5 para cache e sincronização de dados.
+- 📋 **Formulários e validação:** React Hook Form + Zod.
+- 🎨 **Estilos:** Tailwind CSS v4 com paleta escura (`#0A0A0A`, `#C9A84C`, `#F5F0E8`) e tipografia Bebas Neue + Inter.
+- ✉️ **Notificações:** Envio de e-mails transacionais para confirmações e lembretes de agendamento.
+
+## Resultado
+
+Um sistema de gestão interno completo, que digitaliza e centraliza toda a operação da Clapton Barbershop: da agenda diária de horários ao pagamento das comissões de cada barbeiro. A arquitetura modular com etapas opcionais permite habilitar funcionalidades conforme o negócio precisar — começando pela administração interna e somando reservas online, avaliações e fidelidade quando fizer sentido.
+
+## Links
+
+🔗 **Site:** [https://clapton.com.ar/](https://clapton.com.ar/)

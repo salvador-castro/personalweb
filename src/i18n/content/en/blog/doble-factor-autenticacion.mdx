@@ -1,0 +1,53 @@
+---
+slug: two-factor-authentication-why-turn-it-on
+title: 'Two-factor authentication: why you should turn it on everywhere you can'
+seoTitle: 'Two-factor authentication: why to turn it on now'
+summary: >-
+  A leaked password is no longer enough to get into your account if you have
+  two-factor authentication turned on. How it works, which method to choose, and
+  where to enable it first.
+---
+
+![](/images/blog/doble-factor-autenticacion/doble-factor-autenticacion-1.webp)
+
+Every year, billions of username and password combinations are leaked, spread across the databases of all kinds of services. And the problem doesn't end there: many people reuse the same password across several accounts, so a single breach can end up opening doors that have nothing to do with the service that was originally hacked.
+
+Two-factor authentication, or 2FA, exists for exactly that scenario. The idea is simple: even if someone gets hold of your password, they can't get in without that second step.
+
+## The problem: a password alone is no longer enough
+
+For years, the password was the only barrier between an account and anyone who wanted to get into it. The problem is that passwords get leaked, reused and guessed far more easily than most users realize. Entire databases of credentials circulate on dark web forums and marketplaces, and automated attacks try those combinations against thousands of different services within minutes, a technique known as *credential stuffing*.
+
+Microsoft looked into how effective adding a second factor is against this scenario, analyzing patterns of suspicious activity on Azure Active Directory accounts. The conclusion was clear-cut: [two-factor authentication blocks more than 99.2% of account compromise attempts](https://www.microsoft.com/en-us/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/), even in cases where the password had already been leaked. Microsoft took that evidence so seriously that it ended up making 2FA mandatory for all sign-ins to Azure.
+
+## How it works, in plain terms
+
+In addition to something you know (the password), the system asks for something you have, like your phone, an app or a physical key, or something you are, like a fingerprint or face recognition. When you sign in from a new device, that second factor shows up before you're let in. Without it, there's no access, not even with the correct password.
+
+## Not all methods protect equally
+
+SMS is the best known and also the weakest. There are "SIM swapping" attacks in which someone manages to port your number to another SIM card and starts receiving your codes in your place: it works, but it's barely the minimum. Microsoft's own study found that dedicated authenticator apps, such as Microsoft Authenticator, are more effective than SMS, although both methods are already an enormous improvement over using no second factor at all.
+
+Authenticator apps (Google Authenticator, Authy, Microsoft Authenticator) are a real step up in security, because they generate temporary codes without depending on the mobile network and cost nothing. Push notifications are even more convenient, though they require some attention: approving a login without looking closely can end up letting in an access attempt that wasn't yours. And at the other end are physical security keys, such as YubiKey, which require you to have the object in your hand and are therefore practically impossible to breach remotely.
+
+For most people, an authenticator app is the best balance between security and convenience.
+
+## Where to start
+
+You don't need to enable it everywhere on the same day. It's best to start with your main email, which works as a master key for recovering the rest of your accounts: whoever gets into your email can reset almost any other password. Next come social media and WhatsApp, because of the amount of personal data and contacts they hold, and online banking (home banking), where 2FA is usually enabled by default but it's worth checking which method you're actually using.
+
+Password managers deserve extra care: if you lose access there, you lose access to everything stored inside. And last come work accounts, especially company email and any tool with company data.
+
+## The detail almost nobody saves: backup codes
+
+When you enable 2FA, almost every service gives you a set of backup codes to use if your second factor becomes unavailable, whether because your phone broke, was lost or whatever else happened. Keeping them somewhere safe, and not in an unprotected note on the same phone, is what keeps you from being locked out of your own account on the very day you need it most.
+
+## Is it worth all that effort?
+
+Enabling 2FA on every service takes time, and it's true that not all of them deserve the same priority. The sensible approach is to start with email, social media and financial accounts, and add the rest little by little.
+
+In short: the evidence is clear and comes from one of the companies with the most visibility into real attacks on user accounts. A password alone is no longer enough as a barrier, massive leaks are part of the everyday landscape of the internet, and 2FA remains, with data to back it up, the simplest way to drastically reduce the risk of your account ending up in someone else's hands.
+
+If you run a small or medium-sized business, the same logic applies to your internal tools: in the [custom management systems](/servicios/sistemas-a-medida) I build, each user signs in with their own account, role and permissions, so nobody has access to more information than they need.
+
+<ShareIcons />

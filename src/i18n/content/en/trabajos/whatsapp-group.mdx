@@ -1,0 +1,44 @@
+---
+slug: whatsapp-group-creator-bot
+title: "WhatsApp Group Creator Bot: automation to create groups at scale"
+seoTitle: "WhatsApp Group Creator Bot: bulk group creation"
+summary: "A Python and Selenium bot that automates bulk creation of WhatsApp Web groups from a CSV file, simulating human interaction in Chrome."
+industry: "Automation"
+---
+
+## Overview
+
+WhatsApp Group Creator Bot is an automated tool built to create multiple WhatsApp Web groups efficiently and in a controlled way. Starting from a CSV file with group names, the bot opens WhatsApp Web, simulates real clicks with Selenium and creates each group, automatically adding a specific contact (for example, "Mio Uruguay").
+
+The goal is to speed up repetitive processes for organizations, tech support or teams that need to manage dozens or hundreds of groups without manual work.
+
+## Key features
+
+- **Bulk group creation:** Automatically creates groups from the list in a CSV file.
+- **Contact integration:** Each group automatically adds a predefined contact.
+- **Realistic automation:** Simulates a human user's interaction on WhatsApp Web.
+- **Proven compatibility:** Tested on macOS (M1/M2) with Chrome for Testing.
+- **Full flexibility:** Paths, browser profiles and XPaths can be adjusted to your needs.
+
+## Technologies used
+
+- 🐍 **Language:** Python 3.8+  
+- 🌐 **Web automation:** Selenium WebDriver  
+- 🧭 **Browser:** Google Chrome for Testing  
+- 🔧 **Driver:** ChromeDriver  
+- 📁 **Data input:** CSV file  
+
+## Challenges and lessons learned
+
+One of the main challenges was dealing with the constant changes in the WhatsApp Web interface, which means adjusting the XPath selectors to keep the bot stable. Handling Selenium's synchronization correctly was also crucial to avoid hangs or errors when interacting with dynamic elements.
+
+The project let me go deeper into browser automation, user profile handling and good practices for simulating human traffic without triggering blocks or alerts.
+
+## Result
+
+The bot creates groups quickly, consistently and with practically no user intervention.  
+It's ideal for internal tasks, organizing teams or repetitive large-scale administration, saving time and reducing manual errors.
+
+## Repository
+
+🔗 [View on GitHub](https://github.com/salvador-castro/whatsapp-group-creator-bot)

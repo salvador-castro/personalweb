@@ -1,0 +1,78 @@
+---
+slug: what-not-to-paste-into-ai-at-work
+title: "What not to paste into ChatGPT at work: a guide to using AI without leaking company data"
+seoTitle: "What not to paste into ChatGPT at work to avoid leaking data"
+summary: "What data never to paste into ChatGPT, Gemini or Claude at work, what Argentina's personal data law says and how to anonymize a text before using AI."
+---
+
+![](/images/blog/datos-que-no-pegar-en-la-ia/datos-que-no-pegar-en-la-ia-1.webp)
+
+In March 2023, just weeks after Samsung enabled ChatGPT in its semiconductor division, three engineers did what anyone would do: one pasted the source code of an internal program to find a bug, another pasted code to optimize it and a third uploaded a meeting transcript to have it write up the minutes. In May, the company restricted the use of generative AI across its teams ([Bloomberg](https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak)). Three years later, the problem hasn't been solved: it has multiplied.
+
+## What data should you not paste into ChatGPT at work?
+
+As a rule, never paste into an AI (especially from a personal account) passwords, API keys, tokens or `.env` files; personal data about customers or coworkers (names with DNI, Argentina's national ID number, emails, phone numbers, health or financial data); proprietary code that isn't public; contracts, unpublished financial information or business strategy; or transcripts of internal meetings. If you need help with something like that, anonymize it first or use the AI tool your company has contracted and approved.
+
+## The size of the problem
+
+According to LayerX's 2025 AI and SaaS security report, cited by [Escudo Digital](https://www.escudodigital.com/ciberseguridad/empleados-comparten-secretos-empresas-chatgpt.html), 45% of employees at large companies already use generative AI tools, and 77% of them copy and paste information into their prompts. The most worrying figure is another one: 82% of those pasted texts come from **personal accounts**, not corporate ones. Another survey, by TELUS Digital, found that 68% of people who use assistants like ChatGPT, Copilot or Gemini at work do so from their personal account ([El Tiempo](https://www.eltiempo.com/economia/shadow-ai-empleados-usan-inteligencia-artificial-con-datos-sensibles-y-las-empresas-no-siempre-saben-como-3586926)).
+
+This is called "shadow AI": AI use that the IT department doesn't know about or control. It isn't bad faith. It's that the corporate tool doesn't exist, is worse, or requires paperwork, and the personal one is a click away.
+
+## Why a personal account changes everything
+
+Not all AI accounts treat your data the same way. On the free and personal plans of most services, what you type can be used to train future models unless you turn it off, and the history is stored in an account the company can't audit or delete. On business plans (ChatGPT Business or Enterprise, Gemini for Workspace, Claude for Work, Copilot with a corporate account) the provider commits by contract not to train on your data, and the company controls who has access and how long everything is kept. OpenAI explains this in its [data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq).
+
+| | Personal account (free or paid) | Business account |
+|---|---|---|
+| Is it trained on your conversations? | It may be, unless you turn it off in settings | No, by contract |
+| Who controls the history? | You | The company (retention, auditing, deletion) |
+| If you leave the company? | The conversations go with you | They stay with the organization |
+| Does it comply with company policies? | Almost never | That's what it's for |
+
+Turning off training on your personal account helps, but it doesn't solve the underlying problem: company data is still going somewhere the company doesn't control.
+
+## What the law says in Argentina
+
+If what you paste includes personal data (of customers, patients, employees), Law 25,326 on Personal Data Protection comes into play. Its article 12 generally prohibits transferring data to countries that don't have an adequate level of protection, except for exceptions, consent or contracts with model clauses ([AAIP](https://argentina.gob.ar/aaip/datospersonales/transferencias-internacionales), Argentina's data protection authority). Sending the text of a prompt to a model hosted in another country can be exactly that: an international transfer. A company with a corporate contract with the AI provider has a way to frame it; a person pasting the customer database into their free account doesn't.
+
+## Traffic light: what you can paste and what you can't
+
+| Green: OK | Yellow: anonymize first | Red: never |
+|---|---|---|
+| Public documentation, open source code, generic errors | Your own code with internal class, table or domain names | Passwords, tokens, API keys, `.env`, certificates |
+| Texts that are already published (posts, the company website) | Emails or texts with names of customers or coworkers | Databases with personal data, DNI, CUIT (tax ID), health data |
+| Conceptual questions ("how does an index work in MySQL") | Error logs with IPs, paths or user IDs | Contracts, unpublished balance sheets, strategy, internal pricing |
+| Your own text to proofread, if it has no sensitive info | SQL queries with real table and column names | Transcripts of internal meetings and security incident data |
+
+## How to anonymize in 2 minutes
+
+Most of the time the AI doesn't need the real data to help you. It needs the structure of the problem.
+
+1. **Replace names with generic ones.** "Juan Pérez, DNI 30.123.456" becomes "CLIENT_1, ID_1". If there are several, number them so you don't lose the relationship between them.
+2. **In code, change whatever identifies the company:** the domain name, table names, internal endpoints. `facturacion_acme.clientes_vip` can be `db.table_a` without changing the answer.
+3. **Delete anything secret before pasting**, even if "it's just for development". Development keys leak too, and sometimes they're the same as the production ones.
+4. **Trim it down.** Paste the function that fails, not the whole repository.
+5. **In logs, mask IPs, emails and IDs.** A find and replace is enough.
+
+And if what you need is precisely to work with the real data (analyzing a customer spreadsheet, summarizing meetings), that work belongs in the tool the company approved, or in a [model that runs locally](/blog/ia-local-vs-nube), not in your personal account.
+
+## If you're a team lead
+
+Banning it doesn't work: the usage just becomes invisible. What does work is giving people an approved alternative that's just as convenient, a short and clear policy (this traffic light can be the starting point) and a channel to ask questions without fear. In [the post on AI automations](/blog/automatizaciones-ia-sin-codigo) there are more ideas for bringing AI into work in an orderly way.
+
+In a small business, technology usually pays off most not in the chat but in the processes: a [custom management system](/servicios/sistemas-a-medida) organizes data and automates tasks, with AI only where it really adds value.
+
+## In short
+
+The risk of using AI at work isn't AI: it's pasting company data into a personal account nobody controls, something that according to LayerX happens in 82% of cases. The practical rule is simple: no secrets, personal data, proprietary code or internal information without anonymizing, and for work with real data, the corporate tool. Anonymizing takes two minutes and almost never makes the answer worse. And if your company has no approved tool, that's the request to make, not a reason to use your own.
+
+## Sources
+
+- **Bloomberg** — [Samsung Bans ChatGPT, Google Bard, Other Generative AI Use by Staff After Leak](https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak).
+- **Escudo Digital** — [Ocho de cada diez empleados comparten secretos de sus empresas en prompts de ChatGPT](https://www.escudodigital.com/ciberseguridad/empleados-comparten-secretos-empresas-chatgpt.html). Data from the LayerX report.
+- **El Tiempo** — ['Shadow AI': empleados usan inteligencia artificial con datos sensibles](https://www.eltiempo.com/economia/shadow-ai-empleados-usan-inteligencia-artificial-con-datos-sensibles-y-las-empresas-no-siempre-saben-como-3586926). TELUS Digital survey.
+- **OpenAI** — [Data Controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq). How data is used depending on the account type.
+- **Agency for Access to Public Information (AAIP)** — [Transferencias internacionales de datos personales](https://argentina.gob.ar/aaip/datospersonales/transferencias-internacionales).
+
+<ShareIcons />

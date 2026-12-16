@@ -1,0 +1,64 @@
+---
+slug: la-vaca-roja
+title: "La Vaca Roja: e-commerce e painel administrativo para açougue online"
+seoTitle: "La Vaca Roja: loja virtual e painel para açougue"
+summary: "Loja virtual para um açougue de Palermo, em Buenos Aires: catálogo, carrinho, pagamentos com Mercado Pago e painel administrativo para produtos, pedidos e usuários."
+industry: "Açougue"
+location: "Palermo, Buenos Aires, Argentina"
+---
+
+## Visão geral
+
+La Vaca Roja é uma plataforma fullstack para um açougue com mais de 20 anos de história em Palermo, Buenos Aires. A solução integra uma loja virtual para os clientes, com catálogo de cortes premium, carrinho de compras e pagamentos online, e um painel administrativo completo para a gestão interna do negócio.
+
+## Principais funcionalidades
+
+### Loja (frontend — React + Vite)
+
+- **Hero com estatísticas** do negócio: 20+ anos, 15 mil clientes, 60+ cortes e nota 4.9★.
+- **Catálogo de produtos** com filtros por categoria e busca em tempo real, carregado do Supabase.
+- **Promoções em destaque** (combos) com selos dinâmicos (OFERTA / NOVO / PREMIUM).
+- **Descontos bancários** com cards visuais por banco (Cuenta DNI, BBVA, Ualá).
+- **Carrinho lateral** (CartDrawer) com controle de quantidades e persistência da sessão.
+- **Checkout com Mercado Pago**, com páginas de resultado para pagamento aprovado, pendente e recusado.
+- **Autenticação** com cadastro, login e redefinição de senha via Supabase Auth.
+- **Dashboard privado** para clientes autenticados.
+- **Exportação de relatórios** em PDF (jsPDF) e Excel (xlsx).
+- **Design responsivo** com animações de scroll reveal e microanimações.
+
+### Painel administrativo (backend — Next.js + Tailwind CSS v4)
+
+- **Dashboard com métricas** e gráficos (ApexCharts) com dados em tempo real do Supabase.
+- **Gestão de produtos**: cadastro, edição, exclusão e upload de imagens.
+- **Gestão de pedidos** com status e acompanhamento.
+- **Calendário de eventos** com FullCalendar (visualizações por dia, semana, mês e lista).
+- **Mapa de distribuição** de clientes com react-jvectormap.
+- **Drag & drop** para reordenar elementos (react-dnd).
+- **Autenticação SSR** com `@supabase/ssr` e middleware de proteção de rotas.
+- **Modo escuro** nativo.
+
+## Tecnologias utilizadas
+
+### Frontend
+
+- ⚛️ **React** (v19) + **Vite**
+- 🗃️ **Supabase** (banco de dados, storage e auth)
+- 🛣️ **React Router DOM** (v7)
+- 💳 **Mercado Pago** (pagamentos online)
+- 📄 **jsPDF + jspdf-autotable** (exportação em PDF)
+- 📊 **xlsx** (exportação em Excel)
+- 🎨 **CSS personalizado** (sistema de design próprio)
+
+### Backend / admin
+
+- ▲ **Next.js** (v16) com App Router
+- 🗃️ **Supabase** (`@supabase/ssr`)
+- 🎨 **Tailwind CSS** (v4)
+- 📅 **FullCalendar** (v6)
+- 📊 **ApexCharts** para React
+- 🗺️ **react-jvectormap**
+- 🖱️ **react-dnd** (drag & drop)
+
+## Resultado
+
+Uma solução fullstack completa que digitaliza o negócio da La Vaca Roja: da experiência de compra do cliente à operação interna da loja. A arquitetura desacoplada (frontend em Vite + backend em Next.js) permite escalar e manter cada camada de forma independente.

@@ -1,0 +1,70 @@
+---
+slug: alterar-armazenamento-reservado-windows-liberar-5-gb
+title: >-
+  Veja como alterar o armazenamento reservado no Windows para liberar mais de 5
+  GB do disco rígido
+seoTitle: 'Armazenamento reservado no Windows: libere mais de 5 GB'
+summary: >-
+  Como desativar o armazenamento reservado do Windows para liberar mais de 5 GB
+  do disco: passo a passo, de forma reversível e sem riscos imediatos.
+---
+
+# Veja como alterar o armazenamento reservado no Windows para liberar mais de 5 GB do disco rígido
+
+A falta de espaço no disco rígido é um problema comum para quem usa Windows, principalmente em computadores com armazenamento limitado. Além das soluções tradicionais, o sistema inclui um recurso pouco conhecido que pode ajudar a recuperar vários gigabytes de forma rápida e reversível: o armazenamento reservado.
+
+Esse recurso, disponível desde o Windows 10, pode ser desativado com comandos simples, o que o torna uma opção útil para quem precisa de espaço extra com urgência.
+
+O armazenamento reservado é uma parte do disco que o sistema separa para garantir o download e a instalação corretos das atualizações. Essa reserva, conhecida como Reserved Storage, foi criada para evitar erros durante o processo, reforçando a estabilidade e a segurança do computador.
+
+![](/images/blog/espacioWindows/espacioWindows2.webp)
+
+No entanto, o impacto na capacidade disponível é considerável. Ela pode ocupar entre 4 e 10 GB, que se somam aos mais de 20 GB que o Windows usa para seus próprios arquivos. Em dispositivos com discos pequenos, essa reserva pode se tornar uma limitação importante.
+
+Desativar o armazenamento reservado permite recuperar cerca de 5 GB, que podem ser usados para instalar aplicativos, guardar arquivos ou concluir tarefas específicas. Porém, esse espaço pode ser preenchido rapidamente e, se no futuro surgirem problemas com as atualizações, sempre é possível reativar o recurso.
+
+Antes de fazer isso, vale lembrar que a desativação não afeta o funcionamento geral do sistema, desde que se mantenha espaço livre suficiente. O processo é reversível e não implica riscos imediatos, mas recomenda-se aplicá-lo somente quando for realmente necessário.
+
+---
+
+## Como desativar o armazenamento reservado para ganhar espaço
+
+![](/images/blog/espacioWindows/espacioWindows3.webp)
+
+Para desativar o armazenamento reservado, é necessário usar o Prompt de Comando (CMD ou Command Prompt) com permissões de administrador.
+
+1. Pesquise “CMD” no menu Iniciar.
+2. Clique com o botão direito em “Prompt de Comando” e escolha “Executar como administrador”.
+   - Alternativa: pressione Windows + R, digite `cmd` e pressione CTRL + SHIFT + ENTER.
+
+Com o console aberto, você pode usar estes comandos:
+
+**Para verificar o estado do armazenamento reservado:**
+
+```bash
+DISM /Online /Get-ReservedStorageState
+```
+
+**Para ativar o armazenamento reservado:**
+
+```bash
+DISM /Online /Set-ReservedStorageState /State:Enabled
+```
+
+**Para desativar o armazenamento reservado:**
+
+```bash
+DISM /Online /Set-ReservedStorageState /State:Disabled
+```
+
+O primeiro comando indica se o recurso está ativo. Os outros dois permitem habilitá-lo ou desabilitá-lo conforme a necessidade. As mudanças são imediatas e não exigem reiniciar o computador.
+
+![](/images/blog/espacioWindows/espacioWindows4.webp)
+
+Além desse método, o Windows oferece outras ferramentas para liberar espaço: excluir arquivos temporários, desinstalar aplicativos que não são usados, ativar o sensor de armazenamento automático ou recorrer a discos externos.
+
+A possibilidade de ativar ou desativar o armazenamento reservado conforme o momento oferece flexibilidade, permitindo recuperar espaço em questão de minutos sem comprometer o funcionamento do sistema.
+
+Em um negócio, boa parte desse tempo se perde em planilhas e mensagens repetidas; um [sistema de gestão sob medida](/servicios/sistemas-a-medida) centraliza pedidos, clientes e tarefas em um só lugar.
+
+<ShareIcons />

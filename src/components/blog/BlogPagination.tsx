@@ -1,43 +1,47 @@
 import { Button, Flex } from '@/once-ui/components'
-import { getPosts } from '@/app/utils/utils'
+import { getResources } from '@/app/resources/i18n'
+import { getEntries, localizeHref } from '@/i18n/content'
+import type { Locale } from '@/i18n/config'
 import { Posts } from './Posts'
 
 // 1 featured + 2 with thumbnail + 10 in a 2-column grid
 export const POSTS_PER_PAGE = 13
 
-export function getTotalPages () {
-  const total = getPosts(['src', 'app', 'blog', 'posts']).length
+export function getTotalPages (locale: Locale) {
+  const total = getEntries('blog', locale).length
   return Math.max(1, Math.ceil(total / POSTS_PER_PAGE))
 }
 
-export function pageHref (page: number) {
-  return page <= 1 ? '/blog' : `/blog/page/${page}`
+export function pageHref (page: number, locale: Locale) {
+  const blogPath = localizeHref('/blog', locale)
+  return page <= 1 ? blogPath : `${blogPath}/page/${page}`
 }
 
-export function BlogPage ({ page }: { page: number }) {
+export function BlogPage ({ page, locale }: { page: number, locale: Locale }) {
   const start = (page - 1) * POSTS_PER_PAGE
   const end = start + POSTS_PER_PAGE
 
   return (
     <>
-      <Posts range={[start + 1, start + 1]} thumbnail direction='column' />
-      <Posts range={[start + 2, start + 3]} thumbnail />
-      <Posts range={[start + 4, end]} columns='2' />
-      <BlogPagination page={page} totalPages={getTotalPages()} />
+      <Posts locale={locale} range={[start + 1, start + 1]} thumbnail direction='column' />
+      <Posts locale={locale} range={[start + 2, start + 3]} thumbnail />
+      <Posts locale={locale} range={[start + 4, end]} columns='2' />
+      <BlogPagination page={page} totalPages={getTotalPages(locale)} locale={locale} />
     </>
   )
 }
 
 // Every page is linked from every page, so the deepest ones stay one click away
-function BlogPagination ({ page, totalPages }: { page: number, totalPages: number }) {
+function BlogPagination ({ page, totalPages, locale }: { page: number, totalPages: number, locale: Locale }) {
   if (totalPages <= 1) return null
 
+  const { ui } = getResources(locale)
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
 
   return (
     <Flex
       as='nav'
-      aria-label='Paginación del blog'
+      aria-label={ui.pagination.label}
       fillWidth
       horizontal='center'
       vertical='center'
@@ -48,23 +52,23 @@ function BlogPagination ({ page, totalPages }: { page: number, totalPages: numbe
       {page > 1 && (
         <Button
           data-border='rounded'
-          href={pageHref(page - 1)}
+          href={pageHref(page - 1, locale)}
           variant='tertiary'
           size='s'
           prefixIcon='chevronLeft'
-          aria-label='Página anterior'
+          aria-label={ui.pagination.previousAria}
         >
-          Anterior
+          {ui.pagination.previous}
         </Button>
       )}
       {pages.map((n) => (
         <Button
           key={n}
           data-border='rounded'
-          href={pageHref(n)}
+          href={pageHref(n, locale)}
           variant={n === page ? 'primary' : 'tertiary'}
           size='s'
-          aria-label={`Página ${n}`}
+          aria-label={ui.pagination.pageAria(n)}
           aria-current={n === page ? 'page' : undefined}
         >
           {n}
@@ -73,13 +77,13 @@ function BlogPagination ({ page, totalPages }: { page: number, totalPages: numbe
       {page < totalPages && (
         <Button
           data-border='rounded'
-          href={pageHref(page + 1)}
+          href={pageHref(page + 1, locale)}
           variant='tertiary'
           size='s'
           suffixIcon='chevronRight'
-          aria-label='Página siguiente'
+          aria-label={ui.pagination.nextAria}
         >
-          Siguiente
+          {ui.pagination.next}
         </Button>
       )}
     </Flex>

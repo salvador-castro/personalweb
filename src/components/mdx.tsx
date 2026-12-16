@@ -5,6 +5,9 @@ import React, { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import remarkGfm from 'remark-gfm'
 import { getPublishedBlogSlugs, localImageExists } from '@/app/utils/utils'
+import { localizeHref } from '@/i18n/content'
+import { defaultLocale, type Locale } from '@/i18n/config'
+import { getResources } from '@/app/resources/i18n'
 
 import {
   Column,
@@ -46,7 +49,7 @@ function getUnpublishedBlogSlug (href: string): string | null {
   return getPublishedBlogSlugs().has(slug) ? null : slug
 }
 
-function CustomLink ({ href, children, ...props }: CustomLinkProps) {
+function CustomLink ({ href, children, locale = defaultLocale, ...props }: CustomLinkProps & { locale?: Locale }) {
   // Links to posts that aren't published yet render as plain text and activate once the post exists
   const unpublishedSlug = getUnpublishedBlogSlug(href)
   if (unpublishedSlug) {
@@ -57,8 +60,9 @@ function CustomLink ({ href, children, ...props }: CustomLinkProps) {
   }
 
   if (href.startsWith('/')) {
+    // Content links use Spanish paths: point them to this language's version (or the original)
     return (
-      <SmartLink href={href} {...props}>
+      <SmartLink href={localizeHref(href, locale)} {...props}>
         {children}
       </SmartLink>
     )
@@ -274,12 +278,15 @@ type CustomMDXProps = MDXRemoteProps & {
   imageAlt?: string
   /** The first body image is the page hero: load it eagerly. False when the page has its own hero */
   prioritizeFirstImage?: boolean
+  /** Language of the content: internal links are rewritten to it */
+  locale?: Locale
 }
 
 // "![](...)" or "![imagen](...)" say nothing to screen readers or image search
 const GENERIC_ALT = /^\s*(imagen|image|img|foto|captura)?\s*\d*\s*$/i
 
-export function CustomMDX ({ imageAlt, prioritizeFirstImage = true, ...props }: CustomMDXProps) {
+export function CustomMDX ({ imageAlt, prioritizeFirstImage = true, locale = defaultLocale, ...props }: CustomMDXProps) {
+  const { ui } = getResources(locale)
   // Body images render in document order on the server: the first one is the hero (LCP), loaded
   // eagerly with priority; the rest stay lazy (next/image default)
   let imageIndex = 0
@@ -289,7 +296,7 @@ export function CustomMDX ({ imageAlt, prioritizeFirstImage = true, ...props }: 
       alt && !GENERIC_ALT.test(alt)
         ? alt
         : imageAlt
-          ? index === 0 ? imageAlt : `${imageAlt} (imagen ${index + 1})`
+          ? index === 0 ? imageAlt : ui.blog.imageAlt(imageAlt, index + 1)
           : alt
     return createImage({ ...imageProps, alt: descriptiveAlt, priority: prioritizeFirstImage && index === 0 })
   }
@@ -302,7 +309,12 @@ export function CustomMDX ({ imageAlt, prioritizeFirstImage = true, ...props }: 
           remarkPlugins: [remarkGfm],
         },
       }}
-      components={{ ...components, ...(props.components || {}), img: img as any }}
+      components={{
+        ...components,
+        ...(props.components || {}),
+        img: img as any,
+        a: ((linkProps: CustomLinkProps) => <CustomLink {...linkProps} locale={locale} />) as any
+      }}
     />
   )
 }

@@ -1,4 +1,6 @@
-export function formatDate(date: string, includeRelative = false) {
+import { defaultLocale, intlLocale, type Locale } from "@/i18n/config";
+
+export function formatDate(date: string, includeRelative = false, locale: Locale = defaultLocale) {
   const currentDate = new Date();
 
   if (!date.includes("T")) {
@@ -22,7 +24,7 @@ export function formatDate(date: string, includeRelative = false) {
     formattedDate = "Hoy";
   }
 
-  const fullDate = targetDate.toLocaleString("es-AR", {
+  const fullDate = targetDate.toLocaleString(intlLocale[locale], {
     month: "long",
     day: "numeric",
     year: "numeric",

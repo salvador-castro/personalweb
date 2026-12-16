@@ -5,11 +5,14 @@ import { usePathname } from "next/navigation";
 import { gaEvent } from "@/app/utils/gtag";
 import { IconButton } from "@/once-ui/components";
 import { person, waLink } from "@/app/resources/content";
+import { useI18n } from "@/i18n/client";
 
+// Pages with their own WhatsApp buttons (internal paths)
 const HIDDEN_ON = ["/servicios"];
 
 export const WhatsAppFAB = () => {
   const pathname = usePathname() ?? "";
+  const { ui, localize } = useI18n();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -19,7 +22,7 @@ export const WhatsAppFAB = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (HIDDEN_ON.some((route) => pathname.startsWith(route))) return null;
+  if (HIDDEN_ON.some((route) => pathname.startsWith(localize(route)))) return null;
 
   return (
     <div
@@ -35,11 +38,11 @@ export const WhatsAppFAB = () => {
       }}
     >
       <IconButton
-        href={waLink(`Hola ${person.firstName}! Vi tu web y quiero hacer una consulta sobre un proyecto para mi negocio.`)}
+        href={waLink(ui.whatsapp.message(person.firstName))}
         icon="whatsapp"
         size="l"
         variant="primary"
-        tooltip="Escribime por WhatsApp"
+        tooltip={ui.whatsapp.tooltip}
         tooltipPosition="left"
         onClick={() => gaEvent("whatsapp_click", { source: "fab" })}
       />

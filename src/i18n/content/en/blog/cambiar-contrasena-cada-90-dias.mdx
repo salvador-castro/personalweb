@@ -1,0 +1,79 @@
+---
+slug: changing-password-every-90-days-nist
+title: "Changing your password every 90 days makes you less secure: what NIST recommends today"
+seoTitle: "Changing your password every 90 days: why it no longer works"
+summary: "NIST stopped recommending periodic password changes and mandatory symbols. What the standard says, why those rules failed and what to do instead."
+faq:
+  - question: "Do you have to change your password every 90 days?"
+    answer: "No. NIST's SP 800-63B-4 guideline, published in August 2025, prohibits requiring periodic changes. A password should only be changed when there are signs it has been compromised, for example if it shows up in a data breach."
+  - question: "Does a strong password need uppercase letters, numbers and symbols?"
+    answer: "Not necessarily. NIST asks systems not to impose composition rules and to prioritize length: at least 15 characters if the password is the only factor. A long, unique passphrase is more secure than a short word with symbols."
+  - question: "What matters most to protect a password?"
+    answer: "That it's unique for each service, long, stored in a password manager and backed by two-factor authentication or, even better, replaced by a passkey when the site allows it."
+---
+
+![](/images/blog/cambiar-contrasena-cada-90-dias/cambiar-contrasena-cada-90-dias-1.webp)
+
+If you've worked at a company, it's surely happened to you: every three months the "your password has expired" message pops up and you end up going from `Winter2026!` to `Spring2026!`. For years that was sold as good security practice. Today the world's leading technical reference on the subject, the US **NIST**, says the opposite: its guideline prohibits forcing periodic password changes, just like requiring symbols and uppercase letters.
+
+## Do you have to change your password every 90 days?
+
+No. NIST's digital identity guideline (SP 800-63B-4, final version from August 2025) states that systems **must not** require periodic password changes and that a change should only be forced when there's evidence the password was compromised. Nor should they impose composition rules like "one uppercase letter, one number and one symbol". What they do require is length, passwords that don't appear on breach lists and compatibility with password managers.
+
+## What exactly the standard says
+
+[SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) uses requirements language ("SHALL", "SHALL NOT") written for US government agencies, but it has become the de facto standard for banks, companies and developers around the world. The key points on passwords:
+
+| Old rule | What NIST says now |
+|---|---|
+| Change your password every 30, 60 or 90 days | Requiring periodic changes is **prohibited**. A change is only forced if there are signs of compromise. |
+| Require uppercase letters, numbers and symbols | Imposing composition rules is **prohibited**. |
+| Minimum of 8 characters | Minimum of **15** if the password is the only factor; 8 if used together with another factor. Accepting at least 64 is recommended. |
+| Security questions ("name of your first pet?") | **Must not be used** when creating or recovering passwords. |
+| Blocking password pasting | Password managers and autofill **must be allowed**. |
+| No check on weak passwords | Passwords must be checked against lists of common, expected or breached passwords, and rejected. |
+
+It's not a new idea: Microsoft had already [removed periodic expiration from its Windows security recommendations in 2019](https://learn.microsoft.com/en-us/archive/blogs/secguide/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903), with a straightforward argument: if a password wasn't stolen, there's no need to change it; and if it was stolen, waiting up to 90 days to change it doesn't protect anyone.
+
+## Why periodic changes make things worse
+
+The problem is human, not technical. When someone is forced to come up with a new password every few months, they don't create a new password: they tweak the old one in a predictable way. They add a number, change the season, put an exclamation mark at the end.
+
+A University of North Carolina study ([Zhang, Monrose and Reiter, 2010](https://doi.org/10.1145/1866307.1866328)) analyzed more than 7,700 accounts with periodically expiring passwords. Knowing an old password, the researchers could deduce the new one for 41% of the accounts, and for 17% they did it in fewer than five attempts. In other words: for an attacker who already has a leaked password, rotation adds almost no difficulty.
+
+Composition rules have the same effect. "At least one symbol and one uppercase letter" almost always ends up as an uppercase letter at the start and a `!` or a `1` at the end, exactly what attack tools try first. And the friction has another cost: more passwords written on sticky notes, reused across services and more support calls to reset them.
+
+## What to do instead
+
+To protect your own accounts:
+
+1. **A different password for each service.** It's the most important rule. Most account takeovers come from reused passwords that leaked from another site.
+2. **Length over complexity.** A phrase of four or five random words (`mate-tram-rain-notebook`) is easier to remember and harder to guess than `P@ssw0rd!`.
+3. **Use a password manager.** It generates and remembers unique passwords for you. If you use Android or Chrome, you already have one: [this guide to Google's password manager](/blog/gestor-contrasenias-google) has the step-by-step.
+4. **Turn on two-factor authentication.** A stolen password alone isn't enough if there's a second step. In [the post about two-factor authentication](/blog/doble-factor-autenticacion) I explain which method to use.
+5. **Change your password when there's a reason:** if the service reports a breach, if your manager flags it as compromised or if you used it on a device that isn't yours.
+6. **Switch to passkeys wherever you can.** They take the password out of the picture and resist phishing. More details in [why passkeys will replace your password](/blog/passkeys-reemplazo-contrasena).
+
+<Callout title="If you manage systems or build a login">
+
+- Remove periodic expiration and composition rules.
+- Require a minimum of 15 characters if the password is the only factor, and accept at least 64.
+- Check every new password against lists of breached passwords (for example, with the Have I Been Pwned API, which lets you query without sending the full password).
+- Don't block pasting: breaking password managers pushes people toward shorter passwords.
+- Remove security questions and offer two-factor authentication or passkeys.
+- Watch out for internal or audit policies that still require rotation: review them citing SP 800-63B-4 before changing the configuration.
+
+</Callout>
+
+## In short
+
+Changing your password every 90 days and being forced to use symbols were well-intentioned rules that, in practice, produced more predictable passwords. Since 2025, NIST's SP 800-63B-4 guideline prohibits both and puts the focus elsewhere: long, unique passwords, checks against breach lists, password managers and two-factor authentication. You change a password when there's a reason, not when the calendar says so.
+
+## Sources
+
+- **NIST** — [SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html). Final version, August 2025.
+- **Microsoft** — [Security baseline (FINAL) for Windows 10 v1903 and Windows Server v1903](https://learn.microsoft.com/en-us/archive/blogs/secguide/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903). Explains why password expiration was removed.
+- **Zhang, Monrose and Reiter (UNC, 2010)** — [The Security of Modern Password Expiration: An Algorithmic Framework and Empirical Analysis](https://doi.org/10.1145/1866307.1866328).
+- **Have I Been Pwned** — [Pwned Passwords](https://haveibeenpwned.com/Passwords).
+
+<ShareIcons />

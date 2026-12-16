@@ -1,0 +1,44 @@
+---
+slug: clapton-barbearia
+title: "Clapton Barbershop: landing page premium e sistema de reservas para barbearia profissional"
+seoTitle: "Clapton Barbershop: landing page e reservas para barbearia"
+summary: "Landing page premium para uma barbearia de Villa María, Córdoba: estética escura com dourado, galeria, preços, perfis dos barbeiros e agendamento pelo WhatsApp."
+industry: "Barbearia"
+location: "Villa María, Córdoba, Argentina"
+---
+
+## Visão geral
+
+A Clapton Barbershop é uma barbearia premium com mais de uma década de história em Villa María, Córdoba. O objetivo do projeto foi desenvolver uma landing page moderna e de grande impacto visual que refletisse a identidade rock e industrial da marca, levasse a lista de serviços para o digital e integrasse um canal direto de reservas para otimizar a comunicação com os clientes pelo WhatsApp.
+
+## Principais funcionalidades
+
+### Experiência do usuário (frontend — React + Tailwind CSS v4)
+
+- **Design premium e estética dark mode**: Interface minimalista de alto contraste em tons escuros (`#0A0A0A`, `#111111`) com a tipografia `Bebas Neue` nos títulos principais.
+- **Efeitos glassmorphism**: Fundos translúcidos com desfoque (`backdrop-filter: blur(12px)`) e bordas douradas sutis nas barras de navegação, nos cards de serviços e na tabela de preços.
+- **Efeitos shimmer**: Animação interativa de brilho (*shimmer*) ao passar o cursor sobre os cards de serviços.
+- **Carrossel controlado pelo scroll**: Galeria de trabalhos interativa que aproveita a API nativa de CSS (`@supports
+(animation-timeline: view())`) para escalar as imagens com fluidez conforme entram e saem do foco da tela.
+- **Lightbox integrado**: Ampliação das fotos em tela cheia com suporte completo à navegação pelo teclado (setas e tecla `Escape`), cliques e gestos no celular.
+- **Perfil da equipe e horários**: Apresentação da equipe de barbeiros profissionais com suas descrições, horários individuais e botões de contato dedicados.
+- **Agendamento direto (CTA)**: Integração com a API do WhatsApp por meio de links com mensagens personalizadas para cada barbeiro (ex.: *"Hola Clapton! Quisiera sacar un turno con Leo Merindol"*, "Oi, Clapton! Quero agendar um horário com o Leo Merindol"), facilitando a reserva para o cliente final.
+- **Localização e Google Maps noturno**: Mapa interativo responsivo com um filtro CSS personalizado para se integrar organicamente ao design escuro.
+- **SEO avançado**: Implementação de URLs canônicas, Open Graph, Twitter Cards e dados estruturados em JSON-LD (`Schema.org LocalBusiness`) com endereço, horários e redes sociais.
+- **Botão flutuante (FAB)**: Botão de WhatsApp com animação de pulso infinito (`wa-pulse`) que aparece depois de rolar 300px na tela.
+
+## Tecnologias utilizadas
+
+### Frontend
+
+- ⚛️ **React** (v19) para a modularização dos componentes.
+- 🎨 **Tailwind CSS** (v4) para um sistema de design flexível, por meio do novo compilador nativo do Vite `@tailwindcss/vite` e da configuração do tema na diretiva `@theme`.
+- ⚡ **Vite** (v8) para um ambiente de desenvolvimento de alto desempenho e um empacotamento otimizado para produção.
+- 🏷️ **TypeScript** para a robustez e a segurança do código tipado.
+- 📦 **Lucide React** para ícones vetoriais limpos e escaláveis.
+- 🧪 **Playwright** configurado para testes automatizados E2E.
+- 🛠️ **ESLint** (v10) para garantir padrões e qualidade de código.
+
+## Resultado
+
+O resultado é um site premium à altura da reputação e da trajetória da Clapton Barbershop. A landing page não só posiciona a marca no digital com uma estética impecável e moderna, como também agiliza o agendamento ao conectar os clientes diretamente com o barbeiro de sua preferência pelo WhatsApp. Tudo otimizado com as melhores práticas de desempenho e estrutura de SEO para buscas locais.

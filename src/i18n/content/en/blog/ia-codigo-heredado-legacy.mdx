@@ -1,0 +1,57 @@
+---
+slug: ai-understand-legacy-code
+title: "Using AI to understand legacy code: the task where it shines most (and the traps to avoid)"
+summary: "Why understanding and documenting legacy code is one of the best uses of AI in development work, Morgan Stanley's case with 9 million lines, a step-by-step method for using it on an old system, and the mistakes to avoid before touching anything in production."
+---
+
+![](/images/blog/ia-codigo-heredado-legacy/ia-codigo-heredado-legacy-1.webp)
+
+If you work in software development in Argentina, chances are that at some point you'll inherit an old system: a fifteen-year-old PHP app with no framework, a backend nobody dares to touch, an 800-line stored procedure without a single comment. In government agencies, banks and large companies, that code holds up much of what works every day. And the problem is almost never that it's badly written: it's that the people who understood it are gone. In [the post about measuring whether AI saves time](/blog/medir-si-la-ia-ahorra-tiempo) we saw that AI doesn't perform equally well on every task. Understanding legacy code is one of the tasks where it performs best.
+
+## Is AI useful for working with legacy code?
+
+Yes, especially for **understanding** and **documenting**: explaining what a function does, reconstructing the flow of a process, finding where a table is used or translating code from an old language into a natural-language specification. It's much less reliable for **rewriting** or **modifying** the system without supervision, because it can break behaviors that aren't documented anywhere. The practical rule: use it to read fast, but verify everything important and don't change anything without tests that protect the current behavior.
+
+## Why it works so well for reading
+
+Reading someone else's code is slow for reasons that don't weigh on AI: cryptic variable names, languages or versions you no longer use, logic spread across many files, conventions nobody documented. A language model has seen huge amounts of code from every era, so it recognizes patterns in PHP 5, Visual Basic or COBOL just as well as in a modern project.
+
+The most cited case is Morgan Stanley's. In January 2025 it launched DevGen.AI internally, a tool built on OpenAI models that turns old code (COBOL, Perl and others) into English specifications that any developer can then use to rewrite it in a modern language. According to the bank, in five months it processed 9 million lines and saved about 280,000 hours of work ([Entrepreneur](https://www.entrepreneur.com/business-news/morgan-stanley-builds-ai-tool-that-fixes-major-coding-issue/492697)). These are the company's own estimates, but the most interesting detail is another one: the bank made clear that the tool can rewrite code, but that producing well-made modern code still requires human supervision. They use it to **understand**, not to replace.
+
+## A step-by-step method
+
+Before you start: if it's your company's code, use the AI tool your company approved, not your personal account. Everything we covered in [the post about what not to paste into ChatGPT](/blog/datos-que-no-pegar-en-la-ia) applies twice over to proprietary code.
+
+1. **Ask for the map before the details.** Start with the folder structure and the entry points: "What does this project do, what are its main modules and where does a request come in?". A wrong overall map is easy to spot; a correct one saves you days.
+2. **Follow one concrete flow end to end.** Pick something real ("when a user generates an invoice") and ask it to walk you through the path: which files, which functions, which tables.
+3. **Ask for explanations of specific functions**, pasting the function and the ones it calls. Also ask about edge cases: "what happens if this field comes in empty?".
+4. **Generate documentation and save it.** What you learned goes into a README or the team wiki, reviewed by you. It's the most valuable deliverable: the next person who arrives won't have to start from scratch.
+5. **Before changing anything, write characterization tests.** These are tests that record what the system does **today**, even if it looks odd. AI is very good at generating them: "write tests that verify the current behavior of this function with these cases". That way, if a change breaks something, you'll know.
+6. **Change things little by little.** One small refactor, tests green, commit. Then another. Never "rewrite this whole module".
+
+## The traps
+
+| Trap | Why it happens | How to avoid it |
+|---|---|---|
+| The AI confidently "explains" something that isn't so | It fills gaps with what would make sense, not with what the code does (the usual [hallucinations](/blog/alucinaciones-ia)) | Verify important claims in the code or by running it |
+| It lacks context | It only sees what you pasted, not the configuration, the data or the other systems | Give it the related files and tell it explicitly what you're not showing it |
+| It "fixes" what looks like a bug but is actually a requirement | Many old systems have odd business rules someone asked for years ago | Ask the people who use the system before "fixing" something that has worked this way for years |
+| It over-modernizes | It tends to suggest rewriting everything with the trendy framework | Ask for minimal, explicit changes and reject the ones you didn't ask for |
+| Everything stays in the chat | What you understood is lost when you close the conversation | Document in the repository, not in the AI's history |
+
+## A bonus for people just starting out
+
+If you're a junior and you got stuck with a legacy system, it may feel like a punishment. It isn't. Understanding old code is one of the most valued and least taught skills, and with AI you can cover in weeks what used to take months. The documentation you produce and the characterization tests you write are concrete, visible contributions to the team, and great examples to bring up in your [next salary negotiation](/blog/sueldos-it-argentina-negociar).
+
+## In short
+
+Understanding and documenting legacy code is one of the tasks where AI performs best: it reads old languages effortlessly and helps reconstruct flows nobody remembers, as Morgan Stanley showed by turning millions of lines of COBOL and Perl into specifications. But for modifying, the rule is different: verify what it says, write characterization tests before touching anything and change things little by little. Use AI to read fast, and your own judgment to decide what changes.
+
+## Sources
+
+- **Entrepreneur** — [Morgan Stanley created an AI tool to fix the most annoying part of coding](https://www.entrepreneur.com/business-news/morgan-stanley-builds-ai-tool-that-fixes-major-coding-issue/492697). The DevGen.AI case.
+- **Slashdot** — [Morgan Stanley says its AI tool processed 9 million lines of legacy code and saved 280,000 developer hours](https://developers.slashdot.org/story/25/06/04/1233253/morgan-stanley-says-its-ai-tool-processed-9-million-lines-of-legacy-code-this-year-and-saved-280000-developer-hours).
+- **arXiv** — [Legacy System Modernization with Coding Agents: A Case Study](https://arxiv.org/pdf/2608.28972). A study of a real ERP migration with a coding agent.
+- **arXiv** — [Agentic Method for Deterministic Validation of Legacy Code Migration](https://arxiv.org/pdf/2607.28271).
+
+<ShareIcons />

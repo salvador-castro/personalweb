@@ -1,11 +1,14 @@
+'use client';
+
 import Link from 'next/link';
 import { Column, Flex, Heading, SmartImage, SmartLink, Tag, Text } from '@/once-ui/components';
 import styles from './Posts.module.scss';
 import { formatDate } from '@/app/utils/formatDate';
-import { tagPath } from '@/app/utils/tags';
+import { useI18n } from '@/i18n/client';
+import type { PostCard } from '@/i18n/content';
 
 interface PostProps {
-    post: any;
+    post: PostCard;
     thumbnail: boolean;
     direction?: "row" | "column";
     headingAs?: "h2" | "h3";
@@ -15,6 +18,7 @@ interface PostProps {
 
 // The post link stretches over the whole card; the tag link is a sibling on top of it (no nested <a>)
 export default function Post({ post, thumbnail, direction, headingAs = "h2", priority = false }: PostProps) {
+    const { locale, ui } = useI18n();
     return (
         <Flex
             position="relative"
@@ -35,7 +39,7 @@ export default function Post({ post, thumbnail, direction, headingAs = "h2", pri
                     src={post.metadata.image}
                     // The generated OG fallback (/og?title=...) is already an optimized PNG
                     unoptimized={post.metadata.image.startsWith('/og')}
-                    alt={`Portada de la nota: ${post.metadata.title}`}
+                    alt={ui.blog.coverAlt(post.metadata.title)}
                     aspectRatio="16 / 9"
                 />
             )}
@@ -53,22 +57,22 @@ export default function Post({ post, thumbnail, direction, headingAs = "h2", pri
                     <SmartLink
                         unstyled
                         className={styles.stretchedLink}
-                        href={`/blog/${post.slug}`}>
+                        href={post.href}>
                         {post.metadata.title}
                     </SmartLink>
                 </Heading>
                 <Text
                     variant="label-default-s"
                     onBackground="neutral-weak">
-                    {formatDate(post.metadata.publishedAt, false)}
+                    {formatDate(post.metadata.publishedAt, false, locale)}
                 </Text>
-                {post.metadata.tag && (
+                {post.tagName && post.tagHref && (
                     <Link
                         className={styles.tagLink}
-                        href={tagPath(post.metadata.tag)}>
+                        href={post.tagHref}>
                         <Tag
                             className="mt-12"
-                            label={post.metadata.tag}
+                            label={post.tagName}
                             variant="neutral" />
                     </Link>
                 )}

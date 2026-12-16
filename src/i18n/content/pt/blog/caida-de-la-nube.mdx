@@ -1,0 +1,49 @@
+---
+slug: quando-a-nuvem-cai-por-que-um-provedor-pode-derrubar-metade-da-internet
+title: 'Quando a nuvem cai: por que um único provedor pode derrubar metade da internet'
+seoTitle: 'Quando a nuvem cai: por que um provedor derruba a internet'
+summary: >-
+  Um erro na Cloudflare derrubou o ChatGPT e o X, e uma falha de DNS na AWS
+  afetou centenas de serviços por 15 horas. Por que tão poucas empresas
+  sustentam a internet.
+---
+
+![](/images/blog/caida-de-la-nube/caida-de-la-nube-1.webp)
+
+Em 20 de outubro de 2025, um problema na região US-EAST-1 (Norte da Virgínia) da Amazon Web Services começou a provocar falhas em cascata por boa parte da internet. Segundo o [próprio relatório técnico posterior da AWS, resumido pelo InfoQ](https://www.infoq.com/news/2025/11/aws-dynamodb-outage-postmortem/), a causa foi "uma condição de corrida latente no sistema de gerenciamento de DNS do DynamoDB que resultou em um registro DNS vazio e incorreto para o endpoint regional do serviço". Esse erro, aparentemente pequeno, encadeou falhas no lançamento de instâncias de EC2, invocações de Lambda e tarefas do Fargate, e o impacto para os clientes se estendeu por até 15 horas em alguns casos, com Snapchat, Roblox, Venmo e dezenas de outros serviços afetados. Menos de um mês depois, em 18 de novembro de 2025, às 11h20 UTC, foi a vez da Cloudflare: uma mudança de permissões em um de seus sistemas de banco de dados fez com que um arquivo interno usado pelo sistema de gerenciamento de bots dobrasse de tamanho de forma inesperada e, ao se propagar por toda a rede, derrubou o acesso ao X (Twitter), ao ChatGPT e a uma longa lista de outros sites por pouco mais de duas horas, segundo o [próprio relatório técnico da Cloudflare](https://blog.cloudflare.com/18-november-2025-outage/).
+
+## Duas quedas, nenhum ataque
+
+Um detalhe que vale destacar nos dois casos: nenhum foi produto de um ciberataque. No caso da Cloudflare, a empresa deixou isso explícito em seu post mortem público: a causa foi uma mudança de configuração interna que gerou um efeito em cadeia não previsto, e não uma intrusão maliciosa. O da AWS teve uma origem igualmente interna, ligada a um problema de resolução de nomes de domínio dentro da própria infraestrutura. São, nos dois casos, falhas de um sistema muito grande e muito interconectado, e não ataques externos: a complexidade de operar a infraestrutura que sustenta grande parte da internet já basta para gerar interrupções massivas por conta própria.
+
+## Por que um problema em uma única empresa arrasta tantas outras
+
+A razão de fundo tem a ver com quanta infraestrutura da internet descansa hoje sobre um punhado de provedores. Segundo dados da [Synergy Research Group](https://commandlinux.com/statistics/aws-vs-azure-vs-gcp-market-share/) para o segundo trimestre de 2026, a AWS concentra 28% do gasto mundial em infraestrutura de nuvem, a Microsoft Azure 20% e o Google Cloud 15%: juntos, os três somam 63% de todo o mercado global de nuvem. A isso se soma uma camada adicional de concentração que nem sempre é percebida: boa parte do tráfego da internet, inclusive o que roda sobre diferentes provedores de nuvem, passa em algum ponto pela rede da Cloudflare, que oferece proteção contra ataques, resolução de DNS e entrega de conteúdo para milhões de sites de todos os tamanhos.
+
+O resultado é que um site ou um app não precisam usar o mesmo provedor de nuvem que outro serviço para serem afetados pelo mesmo incidente: basta que ambos dependam, em algum elo da cadeia técnica, do mesmo provedor de infraestrutura de base. Isso explica por que uma falha pontual em uma única companhia pode ser sentida, pelo usuário comum, como se "a internet inteira tivesse caído", quando, a rigor, o que falhou foi um componente compartilhado por uma parcela enorme dos serviços que esse usuário utiliza no dia a dia.
+
+## O custo real de uma queda
+
+Esses incidentes não são apenas um incômodo passageiro para quem não consegue ver as redes sociais por um tempo. Segundo estimativas da Gartner amplamente citadas no setor, o custo médio de downtime para uma empresa gira em torno de 5.600 dólares por minuto, cerca de 336.000 dólares por hora. Para negócios que dependem diretamente da presença online para vender ou cobrar, uma interrupção de várias horas em um provedor de nuvem compartilhado não é um inconveniente técnico menor: é uma perda de receita mensurável, além do custo de reputação diante dos próprios clientes.
+
+## O que isso significa para o usuário comum
+
+Não é preciso ser uma empresa para que isso importe. Algumas conclusões práticas desses episódios:
+
+- **Um app ou site "fora do ar" nem sempre significa um problema com aquela empresa em particular.** Antes de presumir que algo quebrou do lado de um serviço específico, vale verificar se há uma queda mais ampla em andamento, algo que sites como o Downdetector mostram em tempo real.
+- **Depender de um único canal para algo crítico tem um custo oculto.** Se uma tarefa importante (um pagamento, um trâmite com prazo) depende de um único serviço online, convém não deixá-la para a última hora, justamente porque esse serviço pode ser afetado por uma falha que não tem nada a ver com a sua própria qualidade.
+- **A concentração de infraestrutura é, em si mesma, um tema a acompanhar.** À medida que mais serviços de uso diário dependem da mesma base de um punhado de provedores, a probabilidade de que uma falha pontual tenha um efeito amplo não diminui: se alguma coisa, aumenta.
+
+Se o seu negócio depende de um sistema próprio, convém definir desde o início onde ficam os backups e o que acontece se um provedor cair; é uma das primeiras coisas que levanto ao desenvolver [sistemas sob medida](/servicios/sistemas-a-medida).
+
+## Resumindo
+
+Duas das maiores interrupções da internet no último ano e meio não foram ataques: foram falhas internas na infraestrutura de duas das empresas que sustentam boa parte da web atual. Com AWS, Azure e Google Cloud concentrando 63% do mercado mundial de infraestrutura em nuvem, e com a Cloudflare operando como uma camada compartilhada por milhões de sites adicionais, a pergunta relevante já não é se vai voltar a acontecer, mas quão preparados estão os serviços que usamos — e nós mesmos — para o momento em que algum desses poucos provedores voltar a falhar.
+
+## Fontes
+
+- **InfoQ** — [AWS DynamoDB Outage Postmortem](https://www.infoq.com/news/2025/11/aws-dynamodb-outage-postmortem/). Resumo do relatório técnico oficial da AWS sobre a causa raiz e o alcance da queda de outubro de 2025.
+- **Cloudflare** — [Cloudflare outage on November 18, 2025](https://blog.cloudflare.com/18-november-2025-outage/). Relatório técnico oficial da própria empresa sobre a causa, a duração e o impacto da queda.
+- **Synergy Research Group (via CommandLinux)** — [AWS vs Azure vs GCP Market Share Statistics 2026](https://commandlinux.com/statistics/aws-vs-azure-vs-gcp-market-share/). Dados de participação de mercado dos três principais provedores de nuvem no segundo trimestre de 2026.
+
+<ShareIcons />

@@ -1,0 +1,62 @@
+---
+slug: sistema-de-agendamento-salud-femenina-integral
+title: "Sistema de agendamento — Salud Femenina Integral"
+summary: "Sistema de agendamento online para a Salud Femenina Integral: reservas, papéis e permissões (RBAC) e lembretes automáticos por WhatsApp e e-mail com tarefas cron."
+industry: "Saúde / clínica médica"
+location: "Argentina"
+---
+
+## Visão geral
+
+Sistema completo para reserva, programação e administração de consultas e agendas médicas, desenvolvido para a **Salud Femenina Integral - Daniel Cesaris** (clínica de saúde da mulher). A aplicação permite administrar de forma centralizada unidades, serviços, profissionais, agendas de atendimento e fluxos de notificação automática da clínica, tudo sobre uma arquitetura moderna e ágil.
+
+O sistema está em produção e pode ser acessado em [turnos.saludfemeninaintegral.com.ar](https://turnos.saludfemeninaintegral.com.ar/).
+
+![Painel de agendamentos](/images/projects/turnos-sfi/demo2-SacoTurno.webp)
+
+![Gestão de agendas e profissionais](/images/projects/turnos-sfi/demo3-SacoTurno.webp)
+
+![Configuração da clínica](/images/projects/turnos-sfi/demo4-SacoTurno.webp)
+
+## Principais funcionalidades
+
+### Controle de acesso baseado em papéis (RBAC)
+
+- **Superadmin:** Configuração geral da clínica (limite de reservas por usuário, duração padrão das consultas, horários gerais) e administração dos administradores.
+- **Admin:** Gestão de unidades e serviços, atribuição de profissionais às agendas e administração centralizada das consultas.
+- **Paciente / usuário:** Interface intuitiva para buscar serviços e profissionais, agendar consultas, remarcar horários e consultar o histórico de reservas.
+
+### Gestão de agendas
+
+- Definição de horários padrão por profissional e unidade.
+- Possibilidade de bloquear dias específicos ou alterar a duração e as janelas de atendimento em datas específicas (`schedule_config`).
+
+### Motor de notificações (e-mail + WhatsApp)
+
+- Envio automático de confirmação imediata ao agendar.
+- Lembretes automáticos disparados por tarefas periódicas (24 horas e 2 horas antes de cada consulta).
+- Notificações automáticas de cancelamento, com mensagens adaptadas conforme quem cancela: o paciente ou a clínica.
+
+### Segurança
+
+- Encerramento automático da sessão após um longo período de inatividade, para proteger a privacidade dos dados médicos.
+- Políticas de Row Level Security (RLS) no PostgreSQL que garantem que cada usuário e médico acesse apenas os dados que lhe correspondem.
+
+## Tecnologias utilizadas
+
+- ⚛️ **Framework principal:** Next.js 16 (App Router) com React 19 e TypeScript.
+- 🗄️ **Banco de dados e auth:** Supabase (PostgreSQL, Row Level Security) e gerenciamento de sessões no servidor via `@supabase/ssr`.
+- ⚡ **Gerenciamento de estado:** TanStack React Query v5 para otimizar o cache e sincronizar dados em tempo real.
+- 📋 **Formulários e validação:** React Hook Form com esquemas de validação rigorosos em Zod.
+- 🎨 **Estilos:** Tailwind CSS v4, componentes acessíveis baseados em `@base-ui/react` e Lucide React.
+- ✉️ **E-mails:** Resend para envios transacionais.
+- 💬 **Mensagens:** API Cloud do WhatsApp Business da Meta para o envio automatizado de templates de WhatsApp.
+- ⏰ **Tarefas agendadas:** Vercel Crons para disparar os lembretes periodicamente.
+
+## Resultado
+
+Um sistema robusto, seguro e eficiente, que digitaliza por completo o fluxo de atendimento ao paciente na Salud Femenina Integral. A automação dos lembretes por WhatsApp e e-mail reduziu drasticamente as faltas nas consultas, melhorando a produtividade dos profissionais e a satisfação dos pacientes.
+
+## Links
+
+🔗 **Site:** [https://turnos.saludfemeninaintegral.com.ar/](https://turnos.saludfemeninaintegral.com.ar/)

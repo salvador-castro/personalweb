@@ -1,0 +1,71 @@
+---
+slug: medir-se-a-ia-economiza-tempo
+title: "A IA te deixa mais rápido ou só te faz sentir mais rápido? Como medir isso no seu trabalho"
+seoTitle: "A IA te deixa mais rápido? Como medir isso no seu trabalho"
+summary: "O que dizem os estudos do METR e do DORA sobre produtividade com IA, por que a sensação de ir mais rápido engana e um método de duas semanas para medir."
+---
+
+![](/images/blog/medir-si-la-ia-ahorra-tiempo/medir-si-la-ia-ahorra-tiempo-1.webp)
+
+Se você usa IA para programar ou escrever, provavelmente sente que está indo mais rápido. É o que quase todo mundo diz: segundo o relatório DORA do Google de 2025, 90% de quem trabalha com tecnologia já usa IA e mais de 80% acredita que sua produtividade aumentou. Mas um estudo pôs essa sensação à prova com um experimento controlado, e o resultado foi incômodo: os desenvolvedores com IA demoraram mais, embora estivessem convencidos de ter ido mais rápido. Vale a pena entender por quê, e como medir isso no seu próprio trabalho.
+
+## A IA realmente aumenta a produtividade?
+
+Depende da tarefa, da pessoa e de como se mede. Os estudos com tarefas delimitadas mostram ganhos claros, mas um experimento do METR com desenvolvedores experientes trabalhando nos próprios projetos descobriu que eles demoravam 19% a mais com IA, enquanto achavam que iam 20% mais rápido. O relatório DORA 2025 descobriu que a IA aumenta a quantidade de mudanças que uma equipe entrega, mas também a instabilidade: mais falhas e mais retrabalho. A conclusão prática é que a sensação não basta: é preciso medir.
+
+## O experimento que desmontou a intuição
+
+No início de 2025, o [METR](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf), uma organização que pesquisa capacidades da IA, fez um experimento com 16 desenvolvedores experientes de projetos open source, trabalhando em repositórios que conheciam muito bem. Pegaram 246 tarefas reais (bugs, melhorias) e, de forma aleatória, em algumas era permitido usar IA e em outras não.
+
+| | Resultado |
+|---|---|
+| O que esperavam antes de começar | Ir 24% mais rápido com IA |
+| O que achavam ao terminar | Ter ido 20% mais rápido |
+| O que o estudo mediu | Demoraram 19% **a mais** com IA |
+
+A distância entre o que sentiam e o que aconteceu é o dado mais importante. Escrever código com IA parece mais leve: há menos esforço de digitação e de lembrar sintaxe. Mas esse esforço é substituído por outro que não se percebe da mesma forma: escrever o pedido, esperar, ler o que voltou, detectar o que está errado e corrigir.
+
+É preciso ler com ressalvas. Foram poucos desenvolvedores, muito experientes, em projetos grandes que conheciam de cor: justamente o cenário em que a IA contribui menos. E os modelos melhoraram desde então. Em fevereiro de 2026 o METR publicou uma atualização com mais de 50 desenvolvedores e mais de 800 tarefas: desta vez não conseguiu confirmar nem uma desaceleração nem uma aceleração clara, e os próprios pesquisadores estimam que hoje a IA provavelmente acelera mais do que no início de 2025 ([Ingenire](https://ingenire.com/blog/metr-2026-developer-productivity-study)). Um detalhe revelador desse segundo estudo: entre 30% e 50% dos participantes disseram que evitavam registrar algumas tarefas porque não queriam fazê-las sem IA.
+
+## Mais rápido não é o mesmo que melhor
+
+O [relatório DORA 2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report), que pesquisa milhares de profissionais todo ano, acrescenta outra camada. Descobriu que mais adoção de IA está associada a **mais entregas** e melhor desempenho do produto, mas também a **mais instabilidade**: mais mudanças que falham em produção e mais retrabalho. Sua explicação é que a IA funciona como um amplificador: em equipes com bons testes automatizados, controle de versão organizado e revisões rápidas, o volume extra é absorvido; em equipes sem essas bases, mais código é mais problemas.
+
+É a mesma ideia que revisamos na [matéria sobre programar com IA sem perder o critério](/blog/ia-para-programar): a velocidade para gerar código não serve de muito se depois é preciso passar o dobro do tempo revisando ou consertando.
+
+## Onde costuma economizar tempo e onde costuma custar
+
+| Costuma economizar tempo | Costuma custar tempo |
+|---|---|
+| Código repetitivo (formulários, tipos, testes básicos, configurações) | Mudanças em código grande e com muito contexto que a IA não vê |
+| Tecnologias ou linguagens que você não conhece bem | Tarefas que você já sabe fazer de cor |
+| Primeiros rascunhos de documentação ou de e-mails | Bugs sutis, em que a IA propõe correções plausíveis mas erradas |
+| Explicar código alheio ou uma mensagem de erro | Ir e voltar com o prompt quando a primeira resposta não serve |
+| Scripts descartáveis e protótipos | Revisar código gerado que "parece" estar certo |
+
+## Como medir você mesmo em duas semanas
+
+Não é preciso um experimento científico. É preciso registrar, mesmo que de forma simples, o que hoje você só está intuindo.
+
+1. **Escolha tarefas comparáveis.** Suas tarefas típicas da semana: tickets pequenos, e-mails longos, relatórios, testes. Anote uma estimativa antes de começar cada uma.
+2. **Alterne com e sem IA.** Não precisa ser perfeitamente aleatório: alterne por dia ou por tarefa, garantindo que haja dos dois tipos.
+3. **Meça o tempo total, não só o de escrita.** Desde que você começa a tarefa até que ela esteja terminada de verdade: revisada, testada e aprovada. Um cronômetro ou um registro em uma planilha basta.
+4. **Anote o retrabalho.** Voltou da revisão com mudanças? Apareceu um bug depois? Isso também é tempo da tarefa.
+5. **No final, compare por tipo de tarefa.** O mais provável é que não saia um "sim" ou um "não" geral, e sim um mapa: nestas tarefas economizo, nestas perco.
+
+Com esse mapa, a decisão fica muito mais fácil: você usa IA onde rende e, no resto, a deixa para consultas pontuais. Se você lidera uma equipe, a mesma lógica vale em escala: olhar tempo de ciclo, taxa de mudanças com falha e retrabalho, não a quantidade de linhas geradas nem a sensação da equipe.
+
+Se no seu negócio há tarefas repetitivas que hoje são feitas à mão ou em planilhas, um [sistema sob medida com automações](/servicios/sistemas-a-medida) pode resolvê-las sem depender de ferramentas genéricas.
+
+## Resumindo
+
+A sensação de ir mais rápido com IA é real, mas não é uma medição: no experimento do METR, desenvolvedores experientes demoraram 19% a mais com IA enquanto achavam ter ido 20% mais rápido, e o relatório DORA descobriu que mais IA traz mais entregas, mas também mais instabilidade. Os modelos melhoraram desde então e em muitas tarefas economizam tempo, sim, mas não em todas. A forma de saber é medir o seu próprio trabalho durante duas semanas, com o tempo total de cada tarefa e o retrabalho incluídos, e ficar com um mapa de onde vale a pena usá-la.
+
+## Fontes
+
+- **METR** — [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf). O experimento controlado original.
+- **Ingenire** — [METR 2026: AI Made Developers 19% Slower. Is That Still True?](https://ingenire.com/blog/metr-2026-developer-productivity-study). Resumo da atualização de fevereiro de 2026.
+- **Google Cloud** — [Announcing the 2025 DORA Report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report). Relatório State of AI-assisted Software Development.
+- **DORA** — [Balancing AI tensions](https://dora.dev/insights/balancing-ai-tensions/). Análise da relação entre adoção de IA, velocidade e estabilidade.
+
+<ShareIcons />

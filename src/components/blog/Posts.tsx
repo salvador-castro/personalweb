@@ -1,8 +1,10 @@
-import { getPosts } from '@/app/utils/utils';
 import { Grid } from '@/once-ui/components';
+import { getSortedEntries, toPostCard } from '@/i18n/content';
+import type { Locale } from '@/i18n/config';
 import Post from './Post';
 
 interface PostsProps {
+    locale: Locale;
     range?: [number] | [number, number];
     columns?: '1' | '2' | '3';
     thumbnail?: boolean;
@@ -10,21 +12,18 @@ interface PostsProps {
 }
 
 export function Posts({
+    locale,
     range,
     columns = '1',
     thumbnail = false,
     direction
 }: PostsProps) {
-    let allBlogs = getPosts(['src', 'app', 'blog', 'posts']);
-
-    const sortedBlogs = allBlogs.sort((a, b) => {
-        return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
-    });
+    const sortedBlogs = getSortedEntries('blog', locale);
 
     const displayedBlogs = range
         ? sortedBlogs.slice(
               range[0] - 1,
-              range.length === 2 ? range[1] : sortedBlogs.length 
+              range.length === 2 ? range[1] : sortedBlogs.length
           )
         : sortedBlogs;
 
@@ -38,8 +37,8 @@ export function Posts({
                         <Post
                             key={post.slug}
                             priority={index === 0}
-                            // Post is a client component and doesn't render the body: skip it in the RSC payload
-                            post={{ ...post, content: '' }}
+                            // Only what the card shows: the body stays out of the RSC payload
+                            post={toPostCard(post, locale)}
                             thumbnail={thumbnail}
                             direction={direction}
                         />

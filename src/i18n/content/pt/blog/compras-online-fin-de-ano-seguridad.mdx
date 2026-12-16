@@ -1,0 +1,85 @@
+---
+slug: lojas-falsas-avisos-entrega-golpes-fim-de-ano
+title: "Lojas falsas e avisos de entrega fajutos: os golpes das compras de fim de ano"
+seoTitle: "Lojas falsas e avisos de entrega: golpes de fim de ano"
+summary: "Como funciona uma rede de 20.000 lojas online falsas, o golpe do pacote retido e uma checagem de 5 minutos para comprar com segurança no fim do ano."
+---
+
+![](/images/blog/compras-online-fin-de-ano-seguridad/compras-online-fin-de-ano-seguridad-1.webp)
+
+Na segunda-feira começa o CyberMonday (o grande evento de vendas online da Argentina) e, logo atrás, vem a temporada mais longa de compras online do ano: a Black Friday dos Estados Unidos em 27 de novembro, as festas e as férias de verão. No [guia do CyberMonday 2026](/blog/cybermonday-2026-comprar-seguro) revisei como distinguir um desconto real de um inflado, quando vale a pena parcelar e o que fazer se você cair num golpe. Este post olha duas coisas que esse guia toca de passagem: como as lojas falsas são montadas por dentro, e os golpes que chegam **depois** da compra, quando todo mundo está esperando um pacote.
+
+## Como saber se uma loja online é falsa?
+
+Não há um único sinal que confirme, mas há uma combinação que deveria te fazer parar: um domínio que não é o da marca ou que usa extensões como `.shop`, `.store` ou `.top`; preços muito abaixo do resto do mercado em produtos de marcas conhecidas; uma loja que não aparece na [lista oficial do CyberMonday](https://www.cybermonday.com.ar/) embora diga participar; nenhuma avaliação fora da sua própria página; e formas de pagamento que não permitem contestar, como transferências para contas pessoais. O cadeado do HTTPS não serve para decidir: só indica que a conexão é criptografada, e hoje quase qualquer site falso o tem.
+
+## O problema: as lojas falsas já são uma indústria
+
+A imagem do golpista solitário que monta uma página fajuta ficou velha. Em março de 2026, pesquisadores da [Malwarebytes](https://www.malwarebytes.com/blog/scams/2026/03/inside-a-network-of-20000-fake-shops) documentaram uma rede de mais de 20.000 domínios de lojas falsas que funciona como uma franquia: uma equipe central mantém a infraestrutura e diferentes operadores lançam suas próprias lojas em cima dela. O que encontraram explica por que é tão difícil distingui-las à primeira vista:
+
+| O que o usuário viu | O que havia por trás |
+|---|---|
+| Milhares de lojas diferentes, cada uma com sua marca e sua estética | Os mesmos dois templates-base com mudanças cosméticas (as "seis" variantes eram na verdade duas) |
+| Sites com aparência profissional e catálogo completo | WordPress sobre a Sellvia, uma plataforma legítima de dropshipping dos Estados Unidos |
+| Domínios variados, às vezes com o nome de uma marca | A maioria com extensão `.shop` |
+| Lojas aparentemente independentes | Mais de 20.000 domínios apontando para apenas 36 endereços IP |
+
+Esse último dado é o que mais diz: não são milhares de golpes isolados, mas uma única operação com muitas fachadas. Também explica por que uma loja falsa que você denuncia hoje reaparece amanhã com outro nome: trocar a fachada leva minutos. O outro lado, segundo os próprios pesquisadores, é que basta derrubar alguns poucos servidores para tirar do ar milhares de lojas de uma vez.
+
+## Como elas chegam até você
+
+Uma loja falsa precisa de tráfego, e quase nunca o consegue por busca orgânica. Chega por três caminhos:
+
+- **Publicidade nas redes.** Um anúncio no Instagram ou no Facebook com um produto de marca pela metade do preço e um contador regressivo. O anúncio é real e pago; a loja, não.
+- **Mensagens com link.** Um WhatsApp ou SMS com "só hoje" e um link encurtado, que é a variante de [phishing](/blog/phishing-email-como-detectar) mais comum em temporada de ofertas.
+- **QR codes** em cartazes, folhetos ou publicações, uma forma de esconder o endereço real que já revisamos ao falar de [quishing](/blog/quishing-estafa-qr).
+
+Nos três casos o truque é o mesmo: que você chegue à loja sem ter digitado o endereço.
+
+## O golpe que vem depois: "seu pacote está retido"
+
+É o que mais pega gente desprevenida, porque chega quando você de fato está esperando algo. Um SMS ou e-mail diz que sua entrega não pôde ser feita por um problema com o endereço, ou que é preciso pagar uma "taxa alfandegária" ou um "custo de reagendamento" para liberá-la, e te leva a um site quase idêntico ao do Correo Argentino (o correio nacional) ou de uma empresa de logística. Lá pedem os dados do cartão para um pagamento mínimo, às vezes uma foto do DNI (o documento de identidade argentino). O Correo Argentino vem alertando há anos que não envia mensagens de texto pedindo pagamentos ([Chequeado](https://chequeado.com/nota/no-este-mensaje-que-asegura-que-el-paquete-no-pudo-ser-entregado-no-es-del-correo-argentino-es-un-caso-de-phishing/)), e a Kaspersky incluiu a "entrega de pacote inexistente" entre as cinco fraudes em expansão de 2026, com a Argentina entre os países mais afetados por mensagens falsas de rastreamento ([iProUP](https://www.iproup.com/innovacion/64547-cinco-estafas-digitales-amenazan-tus-ahorros-en-2026-como-protegerte-hoy)).
+
+Há variantes com o mesmo objetivo:
+
+| Mensagem que você recebe | O que buscam | Como conferir |
+|---|---|---|
+| "Seu pacote está retido, pague ARS 1.500 para liberá-lo" | Dados completos do cartão | Entrar no app ou site da loja onde você comprou e ver o status real da entrega |
+| "Seu pagamento foi recusado, cadastre o cartão de novo" | Dados do cartão | Conferir o pedido pela sua conta, nunca pelo link |
+| "Há um reembolso a seu favor, confirme seus dados" | Senha bancária ou código de verificação | Nenhum reembolso real pede senhas nem códigos |
+| Ligação do "suporte" da loja ou do banco por um "problema com sua compra" | Que você diga um código que chega por SMS | Desligar e ligar você mesmo para o número oficial |
+| "Pesquisa de satisfação com prêmio" depois da compra | Dados pessoais e do cartão | As lojas não dão produtos de presente por responder pesquisas |
+
+## A solução: uma checagem de 5 minutos, antes e depois
+
+**Antes de pagar:**
+
+1. Entre na loja digitando o endereço ou pela lista oficial do evento, não por um anúncio ou uma mensagem.
+2. Se não conhece a loja, busque o nome dela junto com "golpe" ou "opiniões" fora do próprio site.
+3. Desconfie das extensões estranhas e dos domínios com letras ou hifens a mais.
+4. Pague com cartão de crédito ou com um meio que permita contestar. Se puder, use um cartão virtual de uso único ou com limite.
+5. Guarde captura de tela do produto, do preço e da confirmação do pedido.
+
+**Depois de comprar:**
+
+1. Acompanhe a entrega **só** pelo app ou pelo e-mail de confirmação da loja onde você comprou.
+2. Ignore qualquer pedido de pagamento extra que chegue por SMS, WhatsApp ou e-mail. Se tiver dúvida, entre você mesmo no site oficial da empresa de entregas.
+3. Não diga a ninguém, por nenhum meio, um código que chegue por SMS.
+4. Mantenha ativadas as notificações de compras do cartão para ver qualquer cobrança estranha na hora.
+
+Se mesmo assim você caiu, a ordem do que convém fazer (avisar o banco, contestar a cobrança dentro de 30 dias da fatura, guardar tudo e denunciar) está no [guia do CyberMonday](/blog/cybermonday-2026-comprar-seguro).
+
+Se você vende pela internet, uma [loja virtual própria](/servicios/tiendas-online), com seu domínio e pagamentos pelo Mercado Pago, dá aos seus clientes uma forma simples de conferir que estão comprando no site real e não numa cópia.
+
+## Resumindo
+
+As lojas falsas já não são casos isolados: uma única rede documentada pela Malwarebytes administra mais de 20.000 domínios com dois templates e 36 endereços IP, e por isso uma loja denunciada reaparece no dia seguinte com outro nome. A defesa mais eficaz não é aprender a detectar cada fachada, mas não chegar até elas: entrar nas lojas digitando o endereço, desconfiar de anúncios e mensagens com link, e pagar com um meio que permita contestar. E depois de comprar, quando o pacote ainda não chegou, lembrar que nenhuma empresa de entregas pede pagamentos nem dados de cartão por SMS: o status do pedido se confere na loja onde você comprou, não no link que te mandaram.
+
+## Fontes
+
+- **Malwarebytes** — [Inside a network of 20,000+ fake shops](https://www.malwarebytes.com/blog/scams/2026/03/inside-a-network-of-20000-fake-shops). Investigação sobre a infraestrutura de uma rede global de lojas falsas.
+- **iProUP** — [Cinco estafas digitales amenazan tus ahorros en 2026](https://www.iproup.com/innovacion/64547-cinco-estafas-digitales-amenazan-tus-ahorros-en-2026-como-protegerte-hoy). Relatório da Kaspersky sobre fraudes em expansão, incluindo a dos pacotes inexistentes.
+- **Chequeado** — [Este mensaje que asegura que el paquete no pudo ser entregado no es del Correo Argentino](https://chequeado.com/nota/no-este-mensaje-que-asegura-que-el-paquete-no-pudo-ser-entregado-no-es-del-correo-argentino-es-un-caso-de-phishing/). Como funciona o golpe da entrega retida.
+- **CyberMonday** — [Site oficial e lista de marcas participantes](https://www.cybermonday.com.ar/).
+
+<ShareIcons />

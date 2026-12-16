@@ -1,0 +1,79 @@
+---
+slug: trocar-senha-a-cada-90-dias-nist
+title: "Trocar a senha a cada 90 dias te deixa menos seguro: o que o NIST recomenda hoje"
+seoTitle: "Trocar a senha a cada 90 dias: por que não funciona mais"
+summary: "O NIST deixou de recomendar a troca periódica de senhas e os símbolos obrigatórios. O que diz a norma, por que essas regras falhavam e o que fazer no lugar."
+faq:
+  - question: "É preciso trocar a senha a cada 90 dias?"
+    answer: "Não. A diretriz SP 800-63B-4 do NIST, publicada em agosto de 2025, proíbe exigir trocas periódicas. A senha só deve ser trocada quando há indícios de que foi comprometida, por exemplo se aparecer em um vazamento."
+  - question: "Uma senha segura precisa de maiúsculas, números e símbolos?"
+    answer: "Não necessariamente. O NIST pede que não se imponham regras de composição e que se priorize o comprimento: pelo menos 15 caracteres se a senha for o único fator. Uma frase longa e única é mais segura do que uma palavra curta com símbolos."
+  - question: "O que é mais importante para proteger uma senha?"
+    answer: "Que ela seja única para cada serviço, longa, guardada em um gerenciador de senhas e acompanhada de autenticação em dois fatores ou, melhor ainda, substituída por uma passkey quando o site permitir."
+---
+
+![](/images/blog/cambiar-contrasena-cada-90-dias/cambiar-contrasena-cada-90-dias-1.webp)
+
+Se você já trabalhou em uma empresa, com certeza passou por isso: a cada três meses aparece o aviso de "sua senha expirou" e você acaba passando de `Inverno2026!` para `Primavera2026!`. Durante anos isso foi vendido como boa prática de segurança. Hoje a principal referência técnica do mundo no assunto, o **NIST** dos Estados Unidos, diz o contrário: obrigar a trocar senhas periodicamente é proibido na sua diretriz, assim como exigir símbolos e maiúsculas.
+
+## É preciso trocar a senha a cada 90 dias?
+
+Não. A diretriz de identidade digital do NIST (SP 800-63B-4, versão final de agosto de 2025) estabelece que os sistemas **não devem** exigir trocas periódicas de senha e que a troca só deve ser forçada quando houver evidência de que ela foi comprometida. Também não devem impor regras de composição como "uma maiúscula, um número e um símbolo". O que pedem, sim, é comprimento, senhas que não estejam em listas de vazamentos e compatibilidade com gerenciadores de senhas.
+
+## O que diz exatamente a norma
+
+A [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) usa uma linguagem de requisitos ("SHALL", "SHALL NOT") pensada para órgãos do governo dos Estados Unidos, mas se tornou o padrão de fato para bancos, empresas e desenvolvedores no mundo todo. Os pontos centrais sobre senhas:
+
+| Regra antiga | O que o NIST diz agora |
+|---|---|
+| Trocar a senha a cada 30, 60 ou 90 dias | É **proibido** exigir trocas periódicas. A troca só é forçada se houver indícios de comprometimento. |
+| Obrigar o uso de maiúsculas, números e símbolos | É **proibido** impor regras de composição. |
+| Mínimo de 8 caracteres | Mínimo de **15** se a senha for o único fator; 8 se for usada junto com outro fator. Recomenda-se aceitar até pelo menos 64. |
+| Perguntas de segurança ("nome do seu primeiro animal de estimação?") | **Não devem ser usadas** ao criar ou recuperar senhas. |
+| Bloquear o colar de senhas | Deve-se **permitir** o uso de gerenciadores de senhas e o preenchimento automático. |
+| Nenhum controle sobre senhas fracas | As senhas devem ser comparadas com listas de senhas comuns, previsíveis ou vazadas, e rejeitadas. |
+
+Não é uma ideia nova: a Microsoft já tinha [tirado a expiração periódica das suas recomendações de segurança para o Windows em 2019](https://learn.microsoft.com/en-us/archive/blogs/secguide/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903), com um argumento direto: se uma senha não foi roubada, não é preciso trocá-la; e se foi roubada, esperar até 90 dias para trocá-la não protege ninguém.
+
+## Por que a troca periódica piora as coisas
+
+O problema é humano, não técnico. Quando alguém é obrigado a inventar uma senha nova a cada poucos meses, não cria uma senha nova: modifica a anterior de forma previsível. Soma um número, muda a estação do ano, acrescenta um ponto de exclamação no final.
+
+Um estudo da Universidade da Carolina do Norte ([Zhang, Monrose e Reiter, 2010](https://doi.org/10.1145/1866307.1866328)) analisou mais de 7.700 contas com senhas que expiravam periodicamente. Conhecendo uma senha antiga, os pesquisadores conseguiram deduzir a nova em 41% das contas, e em 17% conseguiram em menos de cinco tentativas. Ou seja: para um atacante que já tem uma senha vazada, a rotação quase não acrescenta dificuldade.
+
+As regras de composição têm o mesmo efeito. "Pelo menos um símbolo e uma maiúscula" termina quase sempre em uma maiúscula no começo e um `!` ou um `1` no final, exatamente o que as ferramentas de ataque testam primeiro. E o atrito tem outro custo: mais senhas anotadas em post-its, repetidas entre serviços e mais chamados ao suporte para redefini-las.
+
+## O que fazer no lugar
+
+Para cuidar das suas próprias contas:
+
+1. **Uma senha diferente para cada serviço.** É a regra mais importante. A maioria dos roubos de contas vem de senhas reutilizadas que vazaram em outro site.
+2. **Comprimento antes de complexidade.** Uma frase de quatro ou cinco palavras aleatórias (`mate-bonde-chuva-caderno`) é mais fácil de lembrar e mais difícil de adivinhar do que `P@ssw0rd!`.
+3. **Use um gerenciador de senhas.** Ele gera e lembra senhas únicas por você. Se você usa Android ou Chrome, já tem um: neste [guia do gerenciador de senhas do Google](/blog/gestor-contrasenias-google) está o passo a passo.
+4. **Ative a autenticação em dois fatores.** Uma senha roubada sozinha não basta se houver um segundo passo. Na [matéria sobre autenticação em dois fatores](/blog/doble-factor-autenticacion) explico qual vale a pena usar.
+5. **Troque a senha quando houver motivo:** se o serviço avisar de um vazamento, se o seu gerenciador a marcar como comprometida ou se você a usou em um dispositivo que não é seu.
+6. **Passe para passkeys onde puder.** Elas tiram a senha do meio e resistem ao phishing. Mais detalhes em [por que as passkeys vão substituir a sua senha](/blog/passkeys-reemplazo-contrasena).
+
+<Callout title="Se você administra sistemas ou programa um login">
+
+- Remova a expiração periódica e as regras de composição.
+- Exija um mínimo de 15 caracteres se a senha for o único fator, e aceite pelo menos 64.
+- Compare cada senha nova com listas de senhas vazadas (por exemplo, com a API do Have I Been Pwned, que permite consultar sem enviar a senha completa).
+- Não bloqueie o colar: quebrar os gerenciadores de senhas leva as pessoas a usar senhas mais curtas.
+- Elimine as perguntas de segurança e ofereça dois fatores ou passkeys.
+- Atenção às normas internas ou de auditoria que ainda exigem rotação: vale revisá-las citando a SP 800-63B-4 antes de mudar a configuração.
+
+</Callout>
+
+## Resumindo
+
+Trocar a senha a cada 90 dias e obrigar o uso de símbolos foram regras bem-intencionadas que, na prática, geraram senhas mais previsíveis. Desde 2025, a diretriz SP 800-63B-4 do NIST proíbe as duas coisas e põe o foco em outro lugar: senhas longas e únicas, verificação contra listas de vazamentos, gerenciadores de senhas e dois fatores. A senha é trocada quando há um motivo, não quando o calendário manda.
+
+## Fontes
+
+- **NIST** — [SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html). Versão final, agosto de 2025.
+- **Microsoft** — [Security baseline (FINAL) for Windows 10 v1903 and Windows Server v1903](https://learn.microsoft.com/en-us/archive/blogs/secguide/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903). Explica por que a expiração de senhas foi removida.
+- **Zhang, Monrose e Reiter (UNC, 2010)** — [The Security of Modern Password Expiration: An Algorithmic Framework and Empirical Analysis](https://doi.org/10.1145/1866307.1866328).
+- **Have I Been Pwned** — [Pwned Passwords](https://haveibeenpwned.com/Passwords).
+
+<ShareIcons />

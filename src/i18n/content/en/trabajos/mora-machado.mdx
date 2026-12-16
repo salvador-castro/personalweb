@@ -1,0 +1,113 @@
+---
+slug: mora-machado-construction
+title: "Mora Machado Construcciones: a self-managed website for a construction company"
+seoTitle: "Mora Machado: self-managed website for a construction company"
+summary: "A website with its own admin panel for a construction company in Zárate, Argentina: projects with photos and videos, email and WhatsApp contact, editable content and daily backups."
+industry: "Construction"
+location: "Zárate, Buenos Aires, Argentina"
+---
+
+## Overview
+
+[Mora Machado Construcciones](https://moramachadoconstrucciones.com/) is a family-run construction company from Zárate, in Buenos Aires province, that does civil works, concrete slabs and floors, floor polishing, new builds, renovations, sports facilities and industrial projects all over Argentina.
+
+They had an old static site: a few HTML pages and 11 photos that could only be changed by editing the code. The goal of the project was to replace it with a **modern, fast site that's easy to find on Google**, showcasing their real projects and that could be updated **without depending on a developer** for every change.
+
+The site has been live since **November 2, 2026**.
+
+![Home page with the main message and the buttons to request a quote](/images/projects/mora-machado/demo1-MoraMachado.webp)
+
+## The challenge
+
+In construction, trust is earned by showing finished work. So the site had to:
+
+- **Show real projects, not renders**: photos and videos of every stage, from earthworks to finishing.
+- **Generate inquiries**: anyone who visits should be able to request a quote in a few seconds, by form or on WhatsApp.
+- **Be easy to maintain**: projects, text and photos can be added or changed from a panel, like editing a document.
+- **Load fast on phones**: most visits come from a phone, often on mobile data.
+
+## The public site
+
+![Completed projects section with photos of real work](/images/projects/mora-machado/demo2-MoraMachado.webp)
+
+### Completed projects
+
+Each project has its own page with a title, location, service, category, description and a gallery of photos and videos. The list of projects can be filtered by category (civil works, new build, sports facility, industrial, renovation) so every visitor finds work similar to what they need.
+
+![Project detail page: Industrial Park](/images/projects/mora-machado/demo5-MoraMachado.webp)
+
+### Services
+
+The company's eight services each have a card on the home page and their own page explaining what's included, with related projects and a button to get in touch directly.
+
+![Grid of the company's services](/images/projects/mora-machado/demo3-MoraMachado.webp)
+
+### Gallery, process and about us
+
+The home page also explains **how they work** (site survey, proposal and execution), what sets them apart as a family business, and a gallery with progress and finishing details. The "About us" section tells the company's story.
+
+![Gallery with photos of work in progress and finished projects](/images/projects/mora-machado/demo4-MoraMachado.webp)
+
+### Contact and inquiries
+
+![Contact section with company details and inquiry form](/images/projects/mora-machado/demo6-MoraMachado.webp)
+
+The form asks only for what's needed (name, phone and a comment about the project). When someone submits it:
+
+1. The inquiry is saved in the system.
+2. The company gets a **notification email** with a button to **reply on WhatsApp** with a greeting already written, or they can just reply to the email.
+3. The person who asked gets a **confirmation email**.
+4. On screen, they're offered to continue the conversation on WhatsApp.
+
+There's also a floating WhatsApp button on every page and a notice bar at the top ("Booking projects for 2027") that can be turned on or changed from the panel.
+
+The form is protected against spam and bots: an invisible field that only robots fill in, a per-person submission limit and automatic detection of suspicious messages.
+
+## The admin panel
+
+Everything on the site — text, photos, projects, services, contact details, opening hours, social media, logo — comes from a database and is edited from a **private panel** (`/admin`), without touching code. From there they can:
+
+- **Create, edit, hide and reorder projects and services**, dragging them to change the order they appear in.
+- **Upload photos and videos**. The system optimizes them automatically: photos are converted to WebP in several sizes (each device downloads the one it needs) and videos recorded on a phone are converted to a format that works in every browser.
+- **View and manage the inquiries** received, with search, status filters, internal notes and Excel (CSV) export.
+- **Edit the text of every section** of the site and the information for Google (each page's title and description).
+- **Manage users** with two roles: administrator (full access) and editor (content only).
+- **Preview** changes before publishing them.
+
+## Built for Google and for everyone
+
+- **SEO**: an automatic sitemap, structured data so Google understands it's a construction company, clear URLs for each project and service, and editable titles and descriptions.
+- **Accessibility**: the site passes automated accessibility checks (WCAG A/AA), so it can be navigated with a keyboard or a screen reader.
+- **Performance**: in Lighthouse (Google's tool for measuring page quality) it scores **100 in accessibility, best practices and SEO**, and between **92 and 99 in mobile performance**.
+- **Responsive design**: it looks good on phones, tablets and computers.
+
+## Security and reliability
+
+- Panel access with hashed passwords and revocable sessions (if a password is changed or a user is deactivated, their open sessions are closed).
+- Security headers and an encrypted connection (HTTPS) across the whole site.
+- **Automatic backups every day**, also stored off the server (on Google Drive) for 90 days.
+- **Monitoring every 5 minutes**: if the site goes down, an alert is sent.
+- Every update is published through an automated process that **rolls back to the previous version on its own** if something fails.
+- Automated tests that go through the site and the panel the way a person would before every release.
+
+## Technologies used
+
+For those interested in the technical details:
+
+- ⚛️ **Framework:** Next.js 16 (App Router, Cache Components) with React 19 and TypeScript.
+- 🗄️ **Database:** PostgreSQL 16 with Prisma 7 as the ORM.
+- 🔐 **Custom authentication:** argon2 password hashing and JWT sessions in an httpOnly cookie, backed by a table of revocable sessions. Role-based access control (Admin / Editor).
+- ✅ **Validation:** zod v4, with the same schemas for the panel forms and the server actions.
+- 🎨 **Styles:** Tailwind CSS v4 with a custom design system, and shadcn/ui components in the panel.
+- 🖼️ **Media:** sharp to generate WebP variants (480 / 960 / 1600 / 2400 px) and ffmpeg to convert videos to H.264 with an automatic poster.
+- ✉️ **Email:** Resend + React Email for inquiry notifications and confirmations.
+- 🧪 **Testing:** Playwright (desktop, mobile and panel), with accessibility (axe) and SEO checks, in CI with GitHub Actions.
+- 🖥️ **Infrastructure:** a dedicated VPS with Ubuntu 24.04, Nginx, PM2, HTTPS certificates, backups with rclone and monitoring with UptimeRobot.
+
+## Result
+
+Mora Machado Construcciones went from a static site that couldn't be updated to a **complete, self-managed platform**: it showcases their real projects, receives inquiries that go straight to email and WhatsApp, shows up properly on Google and keeps itself running with backups and monitoring. Adding a new project is as simple as uploading the photos and writing a couple of lines in the panel.
+
+## Links
+
+🔗 **Website:** [https://moramachadoconstrucciones.com/](https://moramachadoconstrucciones.com/)

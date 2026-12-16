@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { CSSProperties, MouseEvent } from "react";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/i18n/client";
 
 type ShareIconsProps = {
   url?: string;
@@ -17,8 +18,9 @@ type ShareIconsProps = {
 
 export default function ShareIcons({
   url,
-  text = "Mirá este artículo"
+  text
 }: ShareIconsProps) {
+  const { ui } = useI18n();
   const [shareUrl, setShareUrl] = useState<string>(url ?? "");
   const [copied, setCopied] = useState(false);
 
@@ -32,7 +34,7 @@ export default function ShareIcons({
   }, [url]);
 
   const encodedURL = encodeURIComponent(shareUrl);
-  const encodedText = encodeURIComponent(text);
+  const encodedText = encodeURIComponent(text ?? ui.share.defaultText);
 
   const links = {
     twitter: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedURL}`,
@@ -87,7 +89,7 @@ export default function ShareIcons({
           opacity: 0.8
         }}
       >
-        Compartir en:
+        {ui.share.label}
       </span>
 
       <div style={{ display: "flex", gap: "10px" }}>
@@ -132,8 +134,8 @@ export default function ShareIcons({
                 ? "2px solid rgba(34,197,94,0.9)"
                 : "1px solid rgba(15,23,42,0.18)"
           }}
-          aria-label="Copiar enlace para Instagram"
-          title={copied ? "Link copiado" : "Copiar enlace"}
+          aria-label={ui.share.copyAria}
+          title={copied ? ui.share.copied : ui.share.copy}
         >
           <Instagram style={iconStyle} />
         </button>
@@ -146,7 +148,7 @@ export default function ShareIcons({
             opacity: 0.8
           }}
         >
-          Link copiado ✨
+          {ui.share.copiedToast}
         </span>
       )}
     </div>

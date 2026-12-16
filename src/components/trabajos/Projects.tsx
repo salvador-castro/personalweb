@@ -1,18 +1,19 @@
 // src/components/trabajos/Projects.tsx
 import { Column } from "@/once-ui/components";
 import { ProjectCard } from "@/components";
-import { Project } from "@/types/project"; // 👈 Importamos el tipo nuevo
-//import { Projects } from "@/components/trabajos/Projects";
+import { entryPath, type Entry } from "@/i18n/content";
+import type { Locale } from "@/i18n/config";
 
 interface ProjectsProps {
+  locale: Locale;
   range?: [number, number?];
-  projects?: Project[];
+  projects?: Entry[];
   // Set to false when the list is below the fold (e.g. on the home page)
   priority?: boolean;
 }
 
-export function Projects({ range, projects = [], priority = true }: ProjectsProps) {
-  const sortedProjects = projects.sort((a, b) => {
+export function Projects({ locale, range, projects = [], priority = true }: ProjectsProps) {
+  const sortedProjects = [...projects].sort((a, b) => {
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
@@ -26,7 +27,7 @@ export function Projects({ range, projects = [], priority = true }: ProjectsProp
         <ProjectCard
           priority={priority && index < 2}
           key={post.slug}
-          href={`/trabajos/${post.slug}`}
+          href={entryPath("trabajos", post, locale)}
           images={post.metadata.images}
           title={post.metadata.title}
           description={post.metadata.summary}

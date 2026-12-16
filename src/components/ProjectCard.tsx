@@ -9,6 +9,7 @@ import {
   SmartLink,
   Text,
 } from "@/once-ui/components";
+import { useI18n } from "@/i18n/client";
 
 interface ProjectCardProps {
   href: string;
@@ -31,6 +32,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   avatars,
   link,
 }) => {
+  const { ui } = useI18n();
   return (
     <Column fillWidth gap="m">
       <Carousel
@@ -38,7 +40,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         priority={priority}
         images={images.map((image) => ({
           src: image,
-          alt: `Captura de ${title}`,
+          alt: ui.project.galleryAlt(title),
         }))}
       />
       <Flex
@@ -71,7 +73,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   style={{ margin: "0", width: "fit-content" }}
                   href={href}
                 >
-                  <Text variant="body-default-s">Ver detalles del proyecto</Text>
+                  <Text variant="body-default-s">{ui.project.seeDetails}</Text>
                 </SmartLink>
               )}
               {link && (
@@ -80,7 +82,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   style={{ margin: "0", width: "fit-content" }}
                   href={link}
                 >
-                  <Text variant="body-default-s">{link.includes("github.com") ? "Ver código en GitHub" : "Ver sitio online"}</Text>
+                  <Text variant="body-default-s">{link.includes("github.com") ? ui.project.seeCode : ui.project.seeSite}</Text>
                 </SmartLink>
               )}
             </Flex>

@@ -1,0 +1,44 @@
+---
+slug: como-usar-ia-para-programar-sem-perder-o-criterio
+title: Como usar a IA para programar sem perder o critério próprio
+summary: >-
+  Os assistentes de IA mudaram a forma de escrever código, mas também trouxeram
+  um risco novo: aceitar soluções sem entendê-las por completo. Como evitar
+  isso.
+---
+
+![](/images/blog/ia-para-programar/ia-para-programar-1.webp)
+
+Escrever código hoje é, para boa parte dos desenvolvedores, uma tarefa feita em conjunto com uma IA: autocompletar inteligente, funções completas geradas a partir de uma descrição, sugestões de refatoração, ajuda para depurar erros.
+
+## A produtividade é real, e está medida
+
+Um experimento controlado do [GitHub, publicado no próprio blog de pesquisa da empresa](https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/), constatou que os desenvolvedores com acesso ao Copilot concluíram uma tarefa de programação 55,8% mais rápido do que um grupo de controle sem a ferramenta. Outro estudo de seis semanas, realizado no ANZ Bank, um dos grandes bancos da Austrália, mediu uma melhora de 42% na velocidade das tarefas, com o maior benefício entre os desenvolvedores juniores (52%) e um ganho um pouco menor, embora igualmente significativo, entre os mais experientes (40%). Em uma pesquisa com mais de 2.000 desenvolvedores citada pelo GitHub, 88% disseram se sentir mais produtivos e 77% relataram gastar menos tempo procurando informações.
+
+Mas nem todo mundo concorda sobre a dimensão do benefício: outros trabalhos de pesquisa mais recentes relativizam esses números e alertam que o impacto real pode ser menor do que sugerem os estudos patrocinados pelas próprias empresas que vendem a ferramenta. Independentemente de qual seja o percentual exato, a tendência é clara: a produtividade que ganha quem usa bem esses assistentes é real e considerável.
+
+## O problema que veio com essa velocidade
+
+Junto com esse ganho apareceu um risco novo, mais sutil que os anteriores: aceitar código gerado sem entender por completo por que ele funciona, ou se de fato resolve o problema da forma correta. O código que uma IA gera costuma estar bem formatado, com nomes de variáveis caprichados e uma estrutura que, à primeira vista, parece profissional. Essa fluidez visual cria uma falsa sensação de confiança: se parece bem escrito, parece correto. Mas a qualidade da apresentação não garante que a lógica seja adequada para o caso específico, nem que contemple os limites que importam naquele contexto em particular.
+
+## A solução: três perguntas antes de aceitar uma sugestão
+
+Eu entendo por que essa solução funciona? Se a resposta for não, vale a pena pedir para a própria IA explicar a lógica antes de incorporá-la ao projeto, não para desconfiar de tudo de forma sistemática, mas para não acabar com um código que ninguém da equipe entende por completo. Ela contempla os casos extremos do meu contexto específico? Uma IA costuma resolver o caso geral descrito no prompt, mas não conhece as convenções internas, as restrições do banco de dados nem as regras de negócio próprias do projeto, então isso sempre precisa ser revisado com critério próprio. É a solução mais simples para este problema? Às vezes o código funciona, mas de um jeito mais complicado do que o necessário, e simplificar continua sendo uma tarefa que exige critério humano, independentemente do que a ferramenta sugira.
+
+## Onde rende mais, e onde convém ter mais cautela
+
+Em tarefas repetitivas e bem definidas —boilerplate, testes unitários básicos, conversão entre formatos— é onde mais tempo se economiza, algo consistente com os 61% de código gerado que os desenvolvedores que trabalham com Java relatam, segundo números de adoção do Copilot. Também serve muito bem para explicar código alheio ou legado que ninguém da equipe atual escreveu, para propor abordagens alternativas quando você está travado e para detectar erros óbvios em uma primeira passada, antes de um code review humano mais a fundo.
+
+A lógica de negócio crítica —cálculos financeiros, validações de segurança, tratamento de dados sensíveis— tolera muito menos margem de erro. As decisões de arquitetura exigem um contexto técnico e de negócio que a IA não tem, por mais que se explique em um prompt pontual. E tudo o que envolve segurança —autenticação, permissões, tratamento de dados de usuários— precisa de uma revisão humana rigorosa, porque ali um erro tem consequências bem mais sérias do que um bug funcional comum.
+
+## O risco de perder a base
+
+Existe um debate cada vez mais presente no setor sobre se depender demais da IA para programar acaba enfraquecendo a capacidade de resolver problemas do zero, sem assistência. A forma mais saudável de usar essas ferramentas parece ser tratá-las como um acelerador de tarefas conhecidas, e não como um substituto do pensamento próprio diante de problemas novos ou complexos.
+
+Em uma PME, onde a tecnologia costuma render mais não é no chat, e sim nos processos: um [sistema de gestão sob medida](/servicios/sistemas-a-medida) organiza dados e automatiza tarefas, com IA apenas onde realmente agrega.
+
+## Resumindo
+
+Os números —seja 55%, 42% ou alguma cifra intermediária, dependendo do estudo que se olhe— confirmam que a IA para programar acelera o trabalho de forma mensurável quando é bem usada. Mas usá-la bem implica continuar revisando, entendendo e questionando cada sugestão com o mesmo critério que se aplicaria ao código de outro desenvolvedor humano. A responsabilidade pelo que vai parar em produção continua sendo de quem aceita, e não da ferramenta que sugeriu.
+
+<ShareIcons />

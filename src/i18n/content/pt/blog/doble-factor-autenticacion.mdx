@@ -1,0 +1,53 @@
+---
+slug: doble-fator-de-autenticacao-por-que-ativar
+title: 'Verificação em duas etapas: por que ativar em tudo o que você puder'
+seoTitle: 'Verificação em duas etapas: por que ativar já'
+summary: >-
+  Uma senha vazada já não basta para entrar na sua conta se você tiver a
+  verificação em duas etapas ativada. Como funciona, qual método vale mais a
+  pena e onde ativar primeiro.
+---
+
+![](/images/blog/doble-factor-autenticacion/doble-factor-autenticacion-1.webp)
+
+Todo ano vazam bilhões de combinações de usuário e senha, espalhadas em bancos de dados de todo tipo de serviço. O problema não termina aí: muita gente reutiliza a mesma senha em várias contas, então um único vazamento pode acabar abrindo portas que nem têm a ver com o serviço hackeado originalmente.
+
+Para esse cenário existe a verificação em duas etapas, ou 2FA (também chamada de autenticação de dois fatores). A ideia é simples: mesmo que alguém consiga a sua senha, não consegue entrar sem esse segundo passo.
+
+## O problema: uma senha sozinha já não basta
+
+Durante anos, a senha foi a única barreira entre uma conta e qualquer pessoa que quisesse entrar nela. O problema é que as senhas vazam, são reutilizadas e são adivinhadas com uma facilidade que a maioria dos usuários subestima. Bancos de dados inteiros de credenciais circulam em fóruns e mercados da dark web, e os ataques automatizados testam essas combinações em milhares de serviços diferentes em questão de minutos, uma técnica conhecida como *credential stuffing*.
+
+A Microsoft investigou o quanto é eficaz adicionar um segundo fator diante desse cenário, analisando padrões de atividade suspeita em contas do Azure Active Directory. A conclusão foi contundente: [el doble factor de autenticación bloquea más del 99,2% de los intentos de compromiso de cuentas](https://www.microsoft.com/en-us/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/), ou seja, a verificação em duas etapas bloqueia mais de 99,2% das tentativas de comprometimento de contas, mesmo nos casos em que a senha já havia vazado. A Microsoft levou essa evidência tão a sério que acabou tornando o 2FA obrigatório para todos os logins no Azure.
+
+## Como funciona, sem rodeios
+
+Além de algo que você sabe (a senha), o sistema pede algo que você tem — o celular, um app, uma chave física — ou algo que você é, como uma impressão digital ou o reconhecimento facial. Quando você faz login a partir de um dispositivo novo, esse segundo fator aparece antes de deixar você passar. Sem ele, não há acesso, nem mesmo com a senha correta.
+
+## Nem todos os métodos protegem igual
+
+O SMS é o mais conhecido e também o mais fraco. Existem ataques de "SIM swapping" em que alguém consegue portar o seu número para outro chip e passa a receber os seus códigos no seu lugar: serve, mas é apenas o piso mínimo. O próprio estudo da Microsoft constatou que os apps autenticadores dedicados, como o Microsoft Authenticator, superam o SMS em eficácia, embora ambos os métodos já representem uma melhora enorme em relação a não usar nenhum segundo fator.
+
+Os apps autenticadores — Google Authenticator, Authy, Microsoft Authenticator — são um salto real de segurança, porque geram códigos temporários sem depender da rede móvel e não custam nada. As notificações push são ainda mais cômodas, mas pedem um pouco de atenção: aprovar um login sem olhar direito pode acabar deixando passar um acesso que não foi seu. E no outro extremo estão as chaves físicas de segurança, como a YubiKey, que exigem ter o objeto em mãos e por isso são praticamente invioláveis à distância.
+
+Para a maioria das pessoas, um app autenticador é o melhor equilíbrio entre segurança e praticidade.
+
+## Por onde começar
+
+Não é preciso ativar em todo lugar no mesmo dia. Vale começar pelo e-mail principal, que funciona como chave-mestra para recuperar o resto das contas: quem acessa o seu e-mail consegue redefinir quase qualquer outra senha. Em seguida vêm as redes sociais e o WhatsApp, pela quantidade de dados pessoais e contatos que concentram, e o home banking (o internet banking do seu banco), onde o 2FA costuma vir ativado de fábrica, mas vale conferir qual método você está usando de fato.
+
+Os gerenciadores de senhas merecem um cuidado extra: se você perder o acesso a eles, perde o acesso a tudo o que guardam lá dentro. E por último ficam as contas de trabalho, principalmente o e-mail corporativo e qualquer ferramenta com dados da empresa.
+
+## O detalhe que quase ninguém guarda: os códigos de backup
+
+Ao ativar o 2FA, quase todos os serviços entregam uma série de códigos de backup para usar caso o segundo fator deixe de estar disponível, seja porque o celular quebrou, foi perdido ou o que for. Guardá-los em um lugar seguro — e não em uma nota sem proteção dentro do próprio celular — é o que evita que você fique de fora da sua própria conta justamente no dia em que mais precisa dela.
+
+## Vale todo esse esforço?
+
+Ativar o 2FA em cada serviço leva tempo, e é verdade que nem todos merecem a mesma prioridade. O razoável é começar pelo e-mail, pelas redes sociais e pelas contas financeiras, e ir somando o resto aos poucos.
+
+Resumindo: a evidência é clara e vem de uma das empresas com mais visibilidade sobre ataques reais a contas de usuários. Uma senha sozinha já não basta como barreira, os vazamentos em massa fazem parte da paisagem habitual da internet, e o 2FA continua sendo, com dados que o respaldam, a forma mais simples de reduzir drasticamente o risco de uma conta sua acabar nas mãos de outra pessoa.
+
+Se você tem uma PME, a mesma lógica vale para as suas ferramentas internas: nos [sistemas de gestão sob medida](/servicios/sistemas-a-medida) que eu desenvolvo, cada usuário entra com a própria conta, função e permissões, de modo que ninguém acessa mais informação do que precisa.
+
+<ShareIcons />

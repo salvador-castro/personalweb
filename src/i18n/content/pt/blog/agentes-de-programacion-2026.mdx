@@ -1,0 +1,69 @@
+---
+slug: do-autocompletar-ao-agente-programar-com-ia-2026
+title: 'Do autocompletar ao agente: como mudou em 2026 a forma de programar com IA'
+summary: >-
+  O que é um agente de programação e como ele se diferencia do autocompletar,
+  quais ferramentas os desenvolvedores usam em 2026 segundo a pesquisa da
+  JetBrains, como trabalhar com um agente sem perder o controle do código e o
+  que isso significa para quem está começando.
+---
+
+![](/images/blog/agentes-de-programacion-2026/agentes-de-programacion-2026-1.webp)
+
+No início de 2025, programar com IA era, para a maioria, aceitar sugestões de autocompletar ou colar código em um chat. No fim de 2026 o cenário é outro: você descreve uma tarefa para um agente, o agente lê o projeto, edita vários arquivos, roda os testes, vê que algo falha, corrige e mostra o resultado para você revisar. Segundo a pesquisa da JetBrains de 2026, 90% dos desenvolvedores profissionais usam agentes de programação pelo menos uma vez por semana no trabalho, e 68% todos os dias ([JetBrains](https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/)). É a maior mudança na forma de trabalhar da profissão em muito tempo.
+
+## O que é um agente de programação?
+
+Um agente de programação é uma ferramenta de IA que não apenas sugere código, mas executa tarefas de vários passos de forma autônoma: lê os arquivos do projeto, decide o que mudar, edita, roda comandos (testes, linters, o build), interpreta os resultados e tenta de novo até terminar. A diferença em relação ao autocompletar é que o agente trabalha sobre a tarefa completa, não sobre a linha que você está escrevendo. Exemplos em 2026 são Claude Code, Codex, Cursor em modo agente e GitHub Copilot com seu agente.
+
+## De sugerir a executar
+
+| | Autocompletar (2022-2024) | Chat (2023-2025) | Agente (2025-2026) |
+|---|---|---|---|
+| O que faz | Sugere a linha ou o bloco seguinte | Responde perguntas e gera trechos | Executa tarefas completas de vários passos |
+| Contexto | O arquivo aberto | O que você cola | O projeto inteiro, mais os resultados dos comandos |
+| Quem executa | Você | Você (copia e cola) | O agente, com as suas permissões |
+| Seu papel | Escrever e aceitar | Perguntar e adaptar | Definir a tarefa, supervisionar e revisar |
+
+## O que se usa em 2026
+
+A pesquisa da JetBrains, feita entre maio e julho de 2026, mostra um mercado que se moveu muito rápido ([JetBrains](https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/), [GIGAZINE](https://gigazine.net/gsc_news/en/20260824-ai-coding-agent-adoption-trends/)):
+
+| Ferramenta | Uso no trabalho | Tendência |
+|---|---|---|
+| Claude Code | 39% | Subiu de 18% em janeiro |
+| GitHub Copilot | 21% | Caiu de 29% um ano antes |
+| Codex | 16% | Subiu de 3% |
+| Cursor | 12% | Caiu de 18% |
+
+As pesquisas são autodeclaradas e cada uma mede de um jeito, então os números exatos variam conforme a fonte. O que coincide é a direção: os agentes que trabalham pelo terminal ou sobre o projeto inteiro cresceram mais do que os que vivem dentro do editor. E os desenvolvedores entrevistados estimaram que cerca de metade do código que escreveram no último mês foi gerado por um agente, embora seja uma autoestimativa, não uma medição.
+
+## Como trabalhar com um agente sem perder o controle
+
+Um agente bem usado se parece com trabalhar com alguém muito rápido e muito literal, que não conhece o seu projeto tanto quanto você. O que funciona melhor:
+
+1. **Escreva a tarefa como um bom ticket.** O que precisa ser feito, por quê, quais arquivos estão envolvidos, o que não deve ser tocado e como saber que está concluído. Quanto mais claro o pedido, menos idas e vindas.
+2. **Tarefas pequenas.** "Adicione validação ao formulário de cadastro e testes" funciona muito melhor que "melhore o módulo de usuários".
+3. **Tenha testes.** Um agente com testes consegue conferir o próprio trabalho. Sem testes, só pode adivinhar se funcionou. É a mesma ideia que vimos na [matéria sobre código legado](/blog/ia-codigo-heredado-legacy).
+4. **Revise o diff como você revisaria o de um colega.** Linha por linha, se perguntando se você entende e se teria feito assim. Se não entende, não aceite; peça que ele explique ou simplifique.
+5. **Cuide das permissões.** O agente roda comandos com o seu usuário. Revise o que ele pode fazer sem perguntar, não dê acesso a credenciais de produção e desconfie se ele quiser instalar pacotes que você não conhece. Os [instaladores falsos de ferramentas de IA](/blog/hackeo-binance-2026) já foram a porta de entrada de um hackeamento enorme.
+6. **Commits frequentes.** Se o agente sair do rumo, voltar atrás tem que custar um comando.
+7. **Atenção ao que ele lê.** Um agente que lê issues, páginas web ou arquivos de terceiros pode receber instruções escondidas nesse conteúdo (o que se conhece como *prompt injection*). Não o deixe agir sem supervisão sobre conteúdo externo em um ambiente com acesso a coisas sensíveis.
+
+## O que muda (e o que não muda) para quem está começando
+
+Se um agente escreve boa parte do código, o que faz um júnior? A resposta que vejo nas equipes é que o trabalho se desloca para o que o agente não faz bem: entender o problema, definir a tarefa, revisar com critério e assumir a responsabilidade pelo resultado. Isso exige justamente saber programar, porque não dá para revisar o que não se entende.
+
+Meu conselho para quem está aprendendo: use agentes, porque é o que você vai usar no trabalho, mas nos seus projetos de prática escreva à mão as partes que você quer aprender, e peça ao agente que explique e revise, não só que faça. É o equilíbrio de que falamos na [matéria sobre programar com IA sem perder o critério](/blog/ia-para-programar). E meça, como propus na [matéria sobre produtividade](/blog/medir-si-la-ia-ahorra-tiempo), em quais tarefas ela realmente economiza tempo para você.
+
+## Resumindo
+
+Em 2026, programar com IA deixou de ser aceitar sugestões e passou a ser delegar tarefas completas a agentes que leem o projeto, editam, rodam testes e corrigem. Segundo a JetBrains, 90% dos desenvolvedores profissionais os usam toda semana, e ferramentas como Claude Code e Codex cresceram muito rápido. Para trabalhar bem com um agente: tarefas pequenas e claras, testes, revisão do diff linha por linha, permissões restritas e commits frequentes. O agente escreve mais rápido; entender o problema e assumir a responsabilidade pelo resultado continua sendo trabalho humano.
+
+## Fontes
+
+- **JetBrains** — [AI Coding Agents: Adoption Trends](https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/). Resultados da pesquisa Developer Ecosystem 2026.
+- **GIGAZINE** — [90% of professional developers use AI coding agents at least once a week](https://gigazine.net/gsc_news/en/20260824-ai-coding-agent-adoption-trends/).
+- **The Pragmatic Engineer** — [AI Tooling for Software Engineers in 2026](https://newsletter.pragmaticengineer.com/p/ai-tooling-2026).
+
+<ShareIcons />

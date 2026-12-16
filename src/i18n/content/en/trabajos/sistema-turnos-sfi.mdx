@@ -1,0 +1,62 @@
+---
+slug: booking-system-salud-femenina-integral
+title: "Booking system — Salud Femenina Integral"
+summary: "Online appointment system for Salud Femenina Integral: bookings, role-based permissions (RBAC) and automatic WhatsApp and email reminders with cron jobs."
+industry: "Healthcare / medical center"
+location: "Argentina"
+---
+
+## Overview
+
+A complete system to book, schedule and manage medical appointments and calendars, built for **Salud Femenina Integral - Daniel Cesaris** (a women's health practice). The app centrally manages the practice's locations, services, practitioners, schedules and automatic notification flows, all on a modern, agile architecture.
+
+The system is currently in production and available at [turnos.saludfemeninaintegral.com.ar](https://turnos.saludfemeninaintegral.com.ar/).
+
+![Appointments dashboard](/images/projects/turnos-sfi/demo2-SacoTurno.webp)
+
+![Managing schedules and practitioners](/images/projects/turnos-sfi/demo3-SacoTurno.webp)
+
+![Practice settings](/images/projects/turnos-sfi/demo4-SacoTurno.webp)
+
+## Key features
+
+### Role-based access control (RBAC)
+
+- **Superadmin:** General practice settings (booking limit per user, standard appointment length, general opening hours) and management of administrators.
+- **Admin:** Management of locations and services, assignment of practitioners to schedules and centralized appointment management.
+- **Patient / user:** An intuitive interface to find services and practitioners, book appointments, reschedule existing ones and check their booking history.
+
+### Schedule management
+
+- Standard hours per practitioner and location.
+- Ability to block specific days or change appointment length and time windows for particular dates (`schedule_config`).
+
+### Notification engine (email + WhatsApp)
+
+- Instant confirmations sent automatically on booking.
+- Automatic reminders sent by scheduled jobs (24 hours and 2 hours before each appointment).
+- Automatic cancellation notices, with wording adapted to whether the patient or the clinic cancels.
+
+### Security
+
+- Automatic sign-out after a long period of inactivity to protect the privacy of medical data.
+- Row Level Security (RLS) policies in PostgreSQL that ensure every user and doctor can only access their own data.
+
+## Technologies used
+
+- ⚛️ **Main framework:** Next.js 16 (App Router) with React 19 and TypeScript.
+- 🗄️ **Database and auth:** Supabase (PostgreSQL, Row Level Security) with server-side session handling via `@supabase/ssr`.
+- ⚡ **State management:** TanStack React Query v5 for cache optimization and real-time data sync.
+- 📋 **Forms and validation:** React Hook Form with strict Zod validation schemas.
+- 🎨 **Styles:** Tailwind CSS v4, accessible components based on `@base-ui/react`, and Lucide React.
+- ✉️ **Email:** Resend for transactional emails.
+- 💬 **Messaging:** Meta's WhatsApp Business Cloud API to send automated WhatsApp templates.
+- ⏰ **Scheduled jobs:** Vercel Crons to trigger reminders periodically.
+
+## Result
+
+A robust, secure and efficient system that fully digitizes the patient care flow at Salud Femenina Integral. Automatic WhatsApp and email reminders have drastically reduced no-shows, improving practitioners' productivity and patient satisfaction.
+
+## Links
+
+🔗 **Website:** [https://turnos.saludfemeninaintegral.com.ar/](https://turnos.saludfemeninaintegral.com.ar/)

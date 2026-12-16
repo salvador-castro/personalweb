@@ -1,0 +1,78 @@
+---
+slug: hack-binance-2026
+title: "Hack da Binance: como uma entrevista de emprego falsa terminou no maior roubo cripto da história"
+seoTitle: "Hack da Binance 2026: a entrevista falsa por trás do roubo"
+summary: "O hack da Binance de 29 de outubro de 2026 começou com uma entrevista de emprego falsa. O que aconteceu, o que a Coreia do Norte tem a ver e o que fazer se você tem cripto."
+---
+
+![](/images/blog/hackeo-binance-2026/hackeo-binance-2026-1.webp)
+
+Em 29 de outubro, em cerca de 20 minutos, saíram das carteiras da Binance mais de 6,3 bilhões de dólares em criptomoedas, espalhados por dez blockchains diferentes. É o maior roubo cripto da história: quatro vezes o da Bybit em fevereiro de 2025, que até então detinha o recorde. O mais interessante, sobretudo para quem trabalha com desenvolvimento, não é o valor: é como começou. Não foi uma falha na criptografia nem um bug exótico. Foi uma entrevista de emprego falsa e um pacote instalado no computador de um engenheiro.
+
+## O que aconteceu com a Binance?
+
+Em 29 de outubro de 2026 um grupo de atacantes ligado à Coreia do Norte, que o FBI chama de TraderTraitor, conseguiu fazer com que a própria infraestrutura de saques da Binance assinasse e enviasse fundos para endereços controlados por eles. Levaram entre 6,3 e 6,43 bilhões de dólares conforme a fonte. A Binance suspendeu os saques naquela noite, foi reabrindo por etapas a partir de 1º de novembro e garante que cobre as perdas dos usuários com fundos próprios. Até agora não foi informado nenhum vazamento de chaves privadas.
+
+## Cronologia: meses de preparação, 20 minutos de roubo
+
+O que se sabe até hoje, segundo o que a Binance publicou e as análises da [TRM Labs](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history), da [Chainalysis](https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/) e do [CoinDesk](https://www.coindesk.com/business/2026/11/03/binance-s-usd6-3-billion-hack-began-with-a-fake-job-interview-exchange-says):
+
+| Quando | O que aconteceu |
+|---|---|
+| Junho de 2026 | Um engenheiro da equipe que gerencia as carteiras instala um pacote do Homebrew adulterado enquanto procurava uma ferramenta de programação com IA |
+| Setembro de 2026 | Outro engenheiro faz uma "entrevista de emprego" com uma empresa falsa e executa no computador do trabalho um exercício técnico que trazia código malicioso |
+| Pelo menos 36 horas antes do roubo | Os atacantes financiam carteiras via Tornado Cash e testam o código em vários endereços |
+| 29 de outubro, a partir das 20:05 UTC | A maior parte dos fundos sai em cerca de 20 minutos. Uma única transação leva 167.464 ETH e 63 tokens diferentes, entre eles 1,615 bilhão de USDT |
+| Naquela mesma noite | A Binance suspende os saques |
+| 31 de outubro | O FBI atribui o roubo à Coreia do Norte (TraderTraitor) |
+| A partir de 1º de novembro | Os saques são reabertos por etapas |
+
+Segundo a TRM Labs, a peça técnica-chave foi o EIP-7702, uma função do Ethereum que permite que uma carteira comum delegue seu controle a um contrato. Os atacantes prepararam 50 autorizações assinadas antecipadamente, uma para cada número de transação consecutivo da carteira; quando executaram o ataque, uma dessas assinaturas continuava válida e transformou uma carteira "quente" da Binance num aspirador que mandava tudo para os endereços deles. Como essa carteira usava assinatura distribuída (MPC), não havia uma única chave para revogar, e a Binance teve que montar um procedimento especial para cortar o acesso.
+
+## O dado que mais me interessa: começou com uma entrevista de emprego
+
+O TraderTraitor não é novo. É o mesmo grupo que o FBI responsabilizou pelo roubo de 1,5 bilhão de dólares da Bybit, e seu método preferido é muito documentado: contatar desenvolvedores com ofertas de emprego atraentes, fazê-los passar por um processo seletivo que parece real e, em algum momento, pedir que baixem e executem um "exercício técnico". O repositório parece um projeto comum de Node ou Python, mas alguma dependência ou um script de instalação traz o malware.
+
+O mesmo com o pacote do Homebrew: alguém procura uma ferramenta de IA para programar, encontra um instalador que parece oficial e o executa com permissões numa máquina que tem acesso a sistemas críticos. Nenhum dos dois casos exige que o engenheiro seja descuidado; exige que ele faça o que todos nós fazemos todos os dias.
+
+Para quem trabalha com desenvolvimento, isso deixa três regras concretas:
+
+1. **Um exercício técnico de entrevista nunca é executado na máquina do trabalho.** Se pedirem, use uma máquina virtual, um contêiner ou um ambiente descartável na nuvem. E desconfie de qualquer processo que peça para executar código antes de você falar com uma pessoa real da empresa.
+2. **Antes de um `npm install` ou `pip install` de um repo alheio, leia os scripts.** Os `postinstall` do `package.json` e os `setup.py` são o lugar favorito para esconder código.
+3. **As ferramentas de IA são a nova isca.** Há muitíssimos instaladores falsos de assistentes de código, extensões e CLIs. Baixe-os só do site ou do repositório oficial, e verifique quem publica o pacote. Na [matéria sobre extensões de navegador](/blog/extensiones-navegador) há mais sobre esse tipo de armadilha.
+
+## Minhas criptomoedas estão seguras se eu uso a Binance a partir da Argentina?
+
+A Binance diz que os saldos dos usuários estão garantidos e que repôs a maior parte dos fundos roubados com dinheiro próprio, embora os números não batam: algumas fontes falam em 90% e a empresa em 98% dos tokens afetados. Segundo o [Infobae](https://www.infobae.com/economia/2026/11/01/hackeo-en-binance-tres-claves-que-deben-tener-en-cuenta-los-usuarios-argentinos-de-la-plataforma-cripto/), os saques foram reabertos por etapas e não há prazo público para que tudo volte ao normal. Exchanges locais como Lemon e Bitso informaram que não viram movimentações anormais entre seus usuários ([iProUP](https://www.iproup.com/economia-digital/72766-hackeo-binance-por-6300-millones-usuario-argentino-no-panico)).
+
+Uma nuance que vale ter em mente: a promessa de cobrir as perdas é uma decisão da empresa, não uma garantia legal como a de um depósito bancário. E além do hack em si, nestes dias aparecem os golpes que pegam carona na notícia.
+
+**O que convém fazer:**
+
+- Confira o estado da sua conta e os avisos **só** pelo app oficial ou digitando o endereço do site. Guarde capturas de tela dos seus saldos e das datas.
+- Ignore qualquer mensagem, e-mail ou perfil de "suporte" que ofereça recuperar fundos, "proteger" sua conta ou acelerar um saque em troca de uma transferência ou dos seus dados. É a mesma lógica do [phishing](/blog/phishing-email-como-detectar) de sempre.
+- Ative a [autenticação de dois fatores](/blog/doble-factor-autenticacion) com um app ou uma chave física, não por SMS, e se a exchange permitir, uma lista de permissões de endereços de saque.
+- Não deixe numa exchange mais do que você precisa para operar. O que é poupança de longo prazo fica melhor numa carteira própria cujas chaves só você tem, com a frase de recuperação guardada fora da internet.
+- Diversifique: ter tudo numa só plataforma é o mesmo erro que [depender de um só provedor de nuvem](/blog/caida-de-la-nube).
+
+## Não foi um caso isolado
+
+Na mesma semana, o Mercado Bitcoin, a maior exchange do Brasil, perdeu mais de 46 milhões de dólares, e a BitMart confirmou outro ataque que os pesquisadores atribuem ao mesmo grupo ([La Nación](https://www.lanacion.com.ar/tecnologia/el-exchange-cripto-mercado-bitcoin-confirma-el-hackeo-y-robo-de-al-menos-us46-millones-en-brasil-nid02112026/), [CriptoNoticias](https://www.criptonoticias.com/sucesos/fundador-bitmart-hackeo-cierre-exchange/)). Segundo a DefiLlama, entre janeiro e outubro de 2026 houve 325 hacks no mundo cripto, contra 120 no mesmo período de 2025. Os ataques não buscam quebrar a criptografia: miram as pessoas que operam os sistemas.
+
+Se você tem uma pequena empresa, a mesma lógica vale para suas ferramentas internas: nos [sistemas de gestão sob medida](/servicios/sistemas-a-medida) que desenvolvo, cada usuário entra com sua própria conta, papel e permissões, então ninguém acessa mais informação do que precisa.
+
+## Resumindo
+
+O hack da Binance levou mais de 6,3 bilhões de dólares em cerca de 20 minutos, mas foi preparado durante meses e começou pelo elo mais humano: um engenheiro que instalou um pacote adulterado e outro que executou o exercício de uma entrevista de emprego falsa. Se você tem cripto numa exchange, confira tudo pelos canais oficiais, desconfie de quem oferecer "recuperar" fundos e não deixe ali sua poupança de longo prazo. E se você trabalha com desenvolvimento, a lição é ainda mais direta: o código de uma entrevista ou de um repo desconhecido roda num ambiente isolado, nunca na máquina que tem acesso à produção.
+
+## Fontes
+
+- **TRM Labs** — [North Korea Steals USD 6.36 Billion From Binance in the Largest Hack in History](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history). Análise técnica do ataque e do uso do EIP-7702.
+- **Chainalysis** — [Binance Hack: Tracing the $6.4 Billion Theft to North Korea](https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/). Rastreamento dos fundos e atribuição.
+- **CoinDesk** — [North Korea-linked hackers infiltrated Binance for months before $6.3 billion hack](https://www.coindesk.com/business/2026/11/03/binance-s-usd6-3-billion-hack-began-with-a-fake-job-interview-exchange-says). Como começou o acesso: o pacote adulterado e a entrevista falsa.
+- **CNBC** — [Binance's $6.3 billion hack: What we know and what comes next](https://www.cnbc.com/2026/10/30/billions-in-crypto-frozen-in-binance-hack-heres-what-happens-next-.html).
+- **Infobae** — [Hackeo en Binance: tres claves que deben tener en cuenta los usuarios argentinos](https://www.infobae.com/economia/2026/11/01/hackeo-en-binance-tres-claves-que-deben-tener-en-cuenta-los-usuarios-argentinos-de-la-plataforma-cripto/).
+- **iProUP** — [Hackeo a Binance: Lemon y Bitso revelaron qué hicieron sus usuarios argentinos](https://www.iproup.com/economia-digital/72766-hackeo-binance-por-6300-millones-usuario-argentino-no-panico).
+- **La Nación** — [Mercado Bitcoin confirma el hackeo y robo de al menos US$46 millones](https://www.lanacion.com.ar/tecnologia/el-exchange-cripto-mercado-bitcoin-confirma-el-hackeo-y-robo-de-al-menos-us46-millones-en-brasil-nid02112026/).
+
+<ShareIcons />

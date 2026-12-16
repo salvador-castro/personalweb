@@ -334,7 +334,7 @@ export function getServicePage(slug: string): ServicePage | undefined {
 
 export const servicePath = (slug: ServiceSlug) => `/servicios/${slug}`;
 
-export const invoiceNote =
+export const invoiceNote: string =
   "Sí. Siempre emito Factura C por todos los trabajos.";
 
 const allPricesSentence = pricing.items

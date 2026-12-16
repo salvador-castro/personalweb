@@ -1,0 +1,70 @@
+---
+slug: change-reserved-storage-windows-free-up-5-gb
+title: >-
+  How to change reserved storage in Windows to free up more than 5 GB of hard
+  drive space
+seoTitle: 'Reserved Storage in Windows: Free Up More Than 5 GB'
+summary: >-
+  How to turn off Windows reserved storage to free up more than 5 GB of disk
+  space: step by step, reversible, and with no immediate risks.
+---
+
+# How to change reserved storage in Windows to free up more than 5 GB of hard drive space
+
+Running out of hard drive space is a common problem for Windows users, especially on computers with limited storage. Besides the traditional fixes, the system includes a little-known feature that can help you recover several gigabytes quickly and reversibly: reserved storage.
+
+This feature, available since Windows 10, can be turned off with a few simple commands, which makes it a useful option if you urgently need extra space.
+
+Reserved storage is a portion of the disk that the system sets aside to make sure updates download and install correctly. This reserve, known as Reserved Storage, was designed to prevent errors during the process, strengthening the stability and security of your computer.
+
+![](/images/blog/espacioWindows/espacioWindows2.webp)
+
+However, its impact on available capacity is considerable. It can take up between 4 and 10 GB, on top of the 20 GB or more that Windows uses for its own files. On devices with small drives, this reserve can become a serious limitation.
+
+Turning off reserved storage lets you recover around 5 GB, which you can use to install apps, save files, or complete specific tasks. That said, the space can fill up quickly, and if update problems show up in the future, you can always turn the feature back on.
+
+Before you do it, keep in mind that turning it off does not affect the overall operation of the system as long as you keep enough free space. The process is reversible and carries no immediate risks, although I recommend applying it only when you really need to.
+
+---
+
+## How to turn off reserved storage to gain space
+
+![](/images/blog/espacioWindows/espacioWindows3.webp)
+
+To turn off reserved storage, you need to use the Command Prompt (CMD) with administrator permissions.
+
+1. Search for "CMD" in the Start menu.
+2. Right-click "Command Prompt" and choose "Run as administrator".
+   - Alternative: press Windows + R, type `cmd`, and press CTRL + SHIFT + ENTER.
+
+Once the console is open, you can use these commands:
+
+**To check the status of reserved storage:**
+
+```bash
+DISM /Online /Get-ReservedStorageState
+```
+
+**To turn on reserved storage:**
+
+```bash
+DISM /Online /Set-ReservedStorageState /State:Enabled
+```
+
+**To turn off reserved storage:**
+
+```bash
+DISM /Online /Set-ReservedStorageState /State:Disabled
+```
+
+The first command tells you whether the feature is active. The other two let you enable or disable it as needed. The changes take effect immediately and don't require restarting your computer.
+
+![](/images/blog/espacioWindows/espacioWindows4.webp)
+
+Besides this method, Windows offers other tools for freeing up space: deleting temporary files, uninstalling apps you don't use, turning on automatic Storage Sense, or using external drives.
+
+Being able to turn reserved storage on or off as needed gives you flexibility, letting you recover space in a matter of minutes without compromising how the system works.
+
+In a business, a good part of that time goes into spreadsheets and repetitive messages; a [custom management system](/servicios/sistemas-a-medida) brings orders, customers, and tasks together in one place.
+
+<ShareIcons />

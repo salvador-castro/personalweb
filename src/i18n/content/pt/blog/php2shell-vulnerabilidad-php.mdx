@@ -1,0 +1,79 @@
+---
+slug: php2shell-vulnerabilidade-php
+title: "php2shell: a vulnerabilidade do PHP e como atualizar"
+summary: "php2shell: duas falhas críticas do PHP permitem executar código remoto e já estão sendo exploradas. Quem é afetado e por que atualizar para o PHP 8.5.12 ou 8.4.27."
+---
+
+![](/images/blog/php2shell-vulnerabilidad-php/php2shell-vulnerabilidad-php-1.webp)
+
+Na manhã de terça-feira, 20 de outubro, apareceu um post no Hacker News anunciando que duas vulnerabilidades críticas do PHP estavam prestes a se tornar públicas. Ele foi derrubado rápido, mas as capturas já circulavam, junto com uma imagem de uma ferramenta de exploração chamada **PHP2Shell**. No mesmo dia, a equipe do PHP [confirmou no seu site](https://www.php.net/archive/2026.php#2026-10-20-1) que publicaria uma atualização de segurança crítica na quarta-feira, 21, às 14h UTC (11h na Argentina). Hoje saiu o [aviso oficial](https://www.php.net/archive/2026.php#2026-10-21-5), com um título que não deixa margem a dúvidas: "Critical remote code execution vulnerabilities, update now". Nesse momento já havia atacantes testando sites no mundo todo.
+
+Não é uma falha do WordPress, do Laravel nem de um plugin específico: está no núcleo da linguagem. Isso significa que qualquer servidor web que execute PHP está potencialmente exposto, independentemente de qual framework ou CMS rode por cima.
+
+## O que se sabe das duas falhas
+
+Segundo o [aviso oficial do PHP](https://www.php.net/archive/2026.php#2026-10-21-5), as duas falhas permitem **executar código remotamente sem autenticação**:
+
+- **CVE-2026-109618, "RCE via OOM corruption"** ([GHSA-w8hw-w9fx-j79w](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w)): quando o PHP fica sem memória (*out-of-memory*), o tratamento desse erro pode interromper o processo enquanto os dados internos da requisição estão inicializados pela metade. Depois, a limpeza da requisição trata esses dados inválidos como se fossem válidos.
+- **CVE-2026-109619, "RCE via stale global state"** ([GHSA-6wmf-4rv5-p3rp](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp)): um estado interno de uma requisição pode sobreviver depois que a memória que o sustentava foi liberada, e uma requisição posterior atendida pelo mesmo processo pode usá-lo antes que seja reiniciado.
+
+O PHP classificou as duas com **9,2 de 10 no CVSS v4.0**, a categoria crítica (alguns relatos iniciais falavam em 10, mas a pontuação oficial é 9,2).
+
+O detalhe mais incômodo é esclarecido pela própria equipe do PHP: o risco é maior com `mod_php`, onde já há um exploit demonstrado em que uma requisição sem autenticação dispara o ataque **antes que qualquer linha de código da aplicação seja executada**. Por isso não importa quão bem escrito esteja seu sistema: a falha é disparada antes de chegar a ele.
+
+## Quem é afetado
+
+O aviso oficial diz que são afetadas **todas as instalações de PHP que atendem requisições web**, incluindo PHP-FPM, Apache com `mod_php`, php-cgi, FrankenPHP e LiteSpeed. E o problema vem de longe: a [Sansec](https://sansec.io/research/php2shell) fala de todas as versões desde o **PHP 5.4**, e o [NCSC do Reino Unido](https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php), de "PHP 5 em diante". Isso inclui praticamente todo WordPress, WooCommerce, Drupal, Magento, Joomla e qualquer aplicação Laravel ou PHP sob medida exposta à internet.
+
+As versões corrigidas são:
+
+- **PHP 8.5** → 8.5.12
+- **PHP 8.4** → 8.4.27
+- **PHP 8.3** → 8.3.36
+- **PHP 8.2** → 8.2.35
+
+O problema mais sério é dos servidores antigos. O PHP já não dá suporte à versão 8.1 nem às anteriores, então **não há novas versões oficiais para elas**. A equipe publicou o código do patch adaptado para 7.4, 8.0 e 8.1, mas aplicá-lo implica compilar o PHP à mão ou depender de que sua distribuição ou provedor o faça. E, na prática, muita hospedagem compartilhada, sistemas internos e sites "que ninguém mexe há anos" continuam rodando justamente essas versões.
+
+## Já há ataques em andamento
+
+Aqui as fontes não coincidem totalmente, e vale dizer isso. A [watchTowr](https://watchtowr.com/intelligence/php-cve-2026-109618-faq/), que conseguiu reproduzir uma das falhas em laboratório, ainda não tinha registrado exploração real no momento da sua última atualização, e a [Huntress](https://www.huntress.com/blog/php2shell-leaked-critical-php-vulnerabilities) também não a tinha visto em 20 de outubro. Mas na manhã do dia 21, a Cloudflare informou que já via ataques iniciais contra sites PHP e implantou regras de firewall para todos os seus planos, incluindo o gratuito. A Patchstack, por sua vez, recebeu relatos de tentativas de exploração ativa de vários provedores de hospedagem.
+
+A Sansec estimou que os ataques em massa começariam **15 minutos depois de publicado o patch**, porque comparar o código antes e depois da correção dá a qualquer atacante o mapa exato de onde está a falha. Vários sites importantes da Holanda, entre eles o do Parlamento e o do próprio NCSC holandês, foram desconectados preventivamente em 21 de outubro.
+
+## O que fazer hoje, em ordem
+
+A própria equipe do PHP diz sem rodeios: "não há mitigações completas, atualizar é a única opção segura". Todo o resto serve para ganhar tempo:
+
+1. **Fazer um inventário.** Identificar cada instalação de PHP que você tem: produção, staging, contêineres, o painel de hospedagem, aquele sistema interno antigo e o software de terceiros que traz PHP embutido.
+2. **Atualizar para a versão corrigida do seu ramo** (8.5.12, 8.4.27, 8.3.36 ou 8.2.35). As distribuições Linux e os provedores com suporte estendido receberam os patches antecipadamente, então vale conferir se seu sistema ou sua hospedagem já têm o pacote atualizado.
+3. **Se não puder atualizar já, coloque o site atrás de um WAF ou CDN** (como a Cloudflare) e restrinja o servidor de origem para que só aceite tráfego desse provedor.
+4. **Como medida temporária, aplique as mitigações do aviso oficial** no `php.ini`, no pool do FPM ou na configuração do Apache (`ini_set()` e `.user.ini` não servem), e reinicie todos os workers:
+   ```ini
+   ; CVE-2026-109619
+   session.upload_progress.enabled = 0
+   ; CVE-2026-109618
+   memory_limit = -1
+   post_max_size = 8M   ; 32M se o site precisar enviar arquivos
+   ```
+   No PHP 8.5 também se recomenda `fatal_error_backtraces = 0`. O PHP esclarece que essas medidas **reduzem a exposição a certos caminhos de ataque, mas não deixam a instalação segura**, e que esconder erros com `display_errors` ou `@` não ajuda.
+5. **Em casos extremos, bloquear as requisições multipart** a partir do nginx ou do Apache, sabendo que isso quebra qualquer envio de arquivos e alguns formulários de checkout.
+6. **Se você ficou exposto, verifique se já entraram.** A Huntress recomenda procurar processos de `php-fpm`, `php-cgi`, `httpd` ou `apache2` que lancem `sh`, `bash`, `curl`, `wget` ou `powershell`, que é a marca típica de um webshell.
+7. **Se o servidor roda PHP 8.1 ou anterior**, o plano não é esperar uma versão oficial que não vai chegar: é migrar para um ramo com suporte ou, no mínimo, isolá-lo atrás de um WAF até fazer isso.
+
+Se seu site é feito em PHP e ninguém o atualiza há anos, convém revisá-lo quanto antes; se for preciso refazê-lo, é assim que trabalho os [sites para pequenas empresas](/servicios/paginas-web), com manutenção depois da entrega.
+
+## Resumindo
+
+O php2shell combina as três coisas que transformam uma vulnerabilidade num problema sério: está no núcleo de uma linguagem que roda numa parte enorme da web, permite executar código sem autenticação e vazou antes de existir o patch. Para quem administra sites em PHP, a prioridade desta semana não é outra senão atualizar. E para quem ainda tem servidores com versões sem suporte, é a confirmação mais clara de que "se está funcionando, não mexe" deixa de ser uma estratégia no dia em que aparece uma falha que ninguém vai corrigir por você.
+
+## Fontes
+
+- **PHP (aviso oficial)** — [Security advisory: Critical remote code execution vulnerabilities, update now](https://www.php.net/archive/2026.php#2026-10-21-5). Descrição das duas falhas, versões corrigidas, SAPIs afetados e mitigações oficiais.
+- **PHP no GitHub** — [Avisos de segurança do php-src](https://github.com/php/php-src/security/advisories) (GHSA-w8hw-w9fx-j79w e GHSA-6wmf-4rv5-p3rp).
+- **NCSC (Reino Unido)** — [Critical security issue affecting PHP](https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php). Alcance das versões afetadas e recomendações do governo britânico.
+- **Sansec** — [Critical PHP RCE: CVE-2026-109618 and CVE-2026-109619](https://sansec.io/research/php2shell). Cronologia do vazamento, versões afetadas e mitigações para nginx, Apache e PHP-FPM.
+- **Patchstack** — [Major security alert: PHP vulnerable to critical RCE, attacks ongoing](https://patchstack.com/articles/php-major-vulnerability-alert-10-2026/). Pontuação CVSS oficial, relatos de exploração ativa e medidas temporárias.
+- **watchTowr** — [PHP Remote Code Execution FAQ: CVE-2026-109618](https://watchtowr.com/intelligence/php-cve-2026-109618-faq/). Perguntas frequentes e situação da exploração.
+- **Huntress** — [Rapid Response: php2shell, Leaked Critical PHP Vulnerabilities](https://www.huntress.com/blog/php2shell-leaked-critical-php-vulnerabilities). Como vazou e o que procurar para detectar um comprometimento.
+
+<ShareIcons />

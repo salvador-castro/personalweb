@@ -1,0 +1,64 @@
+---
+slug: vibe-coding-divida-tecnica
+title: "Vibe coding: quando programar 'no olho' com IA está ok e quando te deixa uma bomba de dívida técnica"
+summary: "O que é vibe coding, o que dizem os estudos da Veracode e da GitClear sobre a segurança e a qualidade do código gerado por IA, em quais projetos faz sentido e um checklist mínimo antes de mandar para produção código que não foi você que escreveu."
+---
+
+![](/images/blog/vibe-coding-deuda-tecnica/vibe-coding-deuda-tecnica-1.webp)
+
+Em fevereiro de 2025, Andrej Karpathy, cofundador da OpenAI e ex-diretor de IA da Tesla, descreveu em um post uma forma de programar em que você "se entrega às vibes" e "esquece que o código existe": você pede coisas à IA, aceita tudo o que ela propõe sem ler as mudanças e, se algo falha, cola o erro para que ela conserte. Ele chamou isso de **vibe coding** e apresentou como algo divertido para projetos de fim de semana. Um ano e meio depois, o termo é usado para tudo, de protótipos a produtos que lidam com dados de clientes. E aí começa o problema.
+
+## O que é vibe coding?
+
+Vibe coding é programar descrevendo para uma IA o que você quer em linguagem natural e aceitando o código que ela gera sem revisá-lo em detalhe, guiando-se por se "funciona" em vez de por se está bem feito. É muito útil para protótipos, ferramentas pessoais e para aprender, porque permite construir algo funcional em minutos. É arriscado em software que vai para produção, lida com dados ou vai ser mantido por outras pessoas: os estudos mostram que uma parte importante do código gerado tem falhas de segurança e que a IA tende a duplicar código em vez de reutilizá-lo.
+
+## O que dizem os dados
+
+**Segurança.** No seu relatório de 2025 sobre a segurança do código gerado por IA, a Veracode testou mais de 100 modelos em 80 tarefas de programação em Java, Python, C# e JavaScript: 45% das amostras não passaram nos testes de segurança baseados no OWASP Top 10, com Java como o pior caso. Segundo uma análise da [Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-codegen-vulnerability-debt-20260406-csa/), essa taxa não melhorou de forma significativa nos testes repetidos até o início de 2026, e as falhas mais comuns e críticas são erros de autorização em APIs e lógica de negócio quebrada: justamente o que não se vê quando você testa "se funciona".
+
+**Manutenibilidade.** A [GitClear](https://www.gitclear.com/ai_assistant_code_quality_2025_research) analisou 211 milhões de linhas de código modificadas entre 2020 e 2024. Descobriu que a proporção de código "movido" (um indicador de refatoração) caiu de cerca de 25% para menos de 10%, enquanto o código copiado e colado subiu, e 2024 foi o primeiro ano em que o copiado superou o refatorado. No seu [relatório de 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap), as chamadas de funções entre arquivos (um indicador de reutilização) caíram 35% desde 2023. A explicação que propõem é simples: aceitar um bloco novo é um tab; procurar e reutilizar uma função que já existe exige um contexto que a IA muitas vezes não tem.
+
+Há ressalvas: a GitClear vende ferramentas de medição, e seus dados mostram tendências, não provam que cada linha duplicada foi escrita por uma IA. Mas o padrão coincide com o que mostra [o relatório DORA sobre mais velocidade e mais instabilidade](/blog/medir-si-la-ia-ahorra-tiempo).
+
+## Quando está ok e quando não
+
+| Vibe coding está ok para... | Vibe coding é arriscado para... |
+|---|---|
+| Protótipos para validar uma ideia | Software em produção com usuários reais |
+| Scripts pessoais e automações descartáveis | Qualquer coisa que lide com dados pessoais, pagamentos ou autenticação |
+| Aprender uma tecnologia nova vendo exemplos | Código que outras pessoas vão manter |
+| Demos internas e provas de conceito | APIs expostas à internet |
+| Ferramentas que só você usa, na sua máquina | Projetos de clientes, em que a responsabilidade é sua |
+
+Quem marca a linha não é a ferramenta, e sim as consequências: se o código falhar ou for atacado, quem é afetado? Se a resposta for "ninguém além de mim", vá em frente. Se for "usuários, um cliente ou a minha equipe", o código precisa da mesma revisão que qualquer outro, não importa quem o escreveu.
+
+## O problema de fundo: código que ninguém entende
+
+A dívida técnica clássica é código que alguém escreveu com pressa e entende, mesmo sabendo que está errado. A dívida do vibe coding é diferente: é código que **ninguém** nunca entendeu. Quando aparece um bug às 3 da manhã ou é preciso adicionar uma funcionalidade seis meses depois, não há a quem perguntar por que está feito assim. E pedir à IA que conserte sem entender costuma acrescentar mais camadas por cima.
+
+Para quem está começando há um risco extra: se a IA escreve tudo, a pessoa pula justamente a parte que forma critério. Na [matéria sobre programar com IA sem perder o critério próprio](/blog/ia-para-programar) há mais sobre esse equilíbrio, e nas [entrevistas técnicas](/blog/primera-entrevista-tecnica) logo se nota quem entende o próprio código e quem não.
+
+## Checklist mínimo antes de mandar código gerado para produção
+
+1. **Você leu tudo e conseguiria explicar?** Se você não consegue explicar uma parte, ela não está pronta.
+2. **Autorização:** cada endpoint verifica se o usuário tem permissão sobre **aquele** recurso, e não só se está logado?
+3. **Entradas:** os dados que vêm do usuário são validados? As consultas ao banco usam parâmetros e não concatenação de strings?
+4. **Segredos:** há chaves, tokens ou senhas escritas no código? As IAs às vezes os colocam "de exemplo".
+5. **Dependências:** os pacotes que ela adicionou existem, são os oficiais e são mantidos? As IAs podem inventar nomes de pacotes, e há atacantes que registram esses nomes inventados.
+6. **Duplicação:** já existia no projeto uma função que fazia isso?
+7. **Testes:** há pelo menos um teste dos casos importantes, incluindo um caso de erro?
+8. **Revisão humana:** alguém mais revisou? Um pull request revisado continua sendo a melhor ferramenta de qualidade que existe.
+
+## Resumindo
+
+O vibe coding, programar aceitando o que a IA gera sem revisar, é uma ferramenta excelente para protótipos, scripts pessoais e aprender, mas não para software em produção. Segundo a Veracode, 45% do código gerado não passa em testes básicos de segurança, e a GitClear mostra mais código duplicado e menos reutilização desde que os assistentes se popularizaram. A regra prática: quanto mais graves as consequências de uma falha, mais você precisa entender o que está publicando. A IA pode escrever o código; a responsabilidade continua sendo sua.
+
+## Fontes
+
+- **Cloud Security Alliance** — [Vibe Coding Security Debt: AI-Generated Vulnerabilities at Scale](https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-codegen-vulnerability-debt-20260406-csa/). Resumo dos resultados da Veracode e de outros estudos.
+- **GitClear** — [AI Copilot Code Quality: 2025 Data Suggests 4x Growth in Code Clones](https://www.gitclear.com/ai_assistant_code_quality_2025_research).
+- **GitClear** — [The Maintainability Gap: 2026 AI Code Quality Research](https://www.gitclear.com/the_ai_code_quality_maintainability_gap).
+- **arXiv** — [Vibe Coding in Practice: Flow, Technical Debt, and Guidelines for Sustainable Use](https://arxiv.org/pdf/2512.11922).
+- **LeadDev** — [How AI generated code compounds technical debt](https://leaddev.com/technical-direction/how-ai-generated-code-accelerates-technical-debt).
+
+<ShareIcons />

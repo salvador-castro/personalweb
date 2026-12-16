@@ -1,0 +1,39 @@
+---
+slug: ai-hallucinations-why-they-happen-and-how-to-spot-them
+title: 'AI Hallucinations: Why They Happen and How to Spot Them Early'
+seoTitle: 'AI Hallucinations: Why They Happen and How to Spot Them'
+summary: >-
+  Generative AI models sometimes invent data, quotes or facts with complete
+  confidence. Understanding why it happens helps you use them without making
+  costly mistakes.
+---
+
+![](/images/blog/alucinaciones-ia/alucinaciones-ia-1.webp)
+
+An "hallucination" is the moment when a generative AI model makes up information and presents it as a verified fact: a quote that never existed, a statistic out of thin air, a legal article that isn't in any code, a link that leads to a page that doesn't exist.
+
+## The problem, through a real case
+
+What stands out isn't that AI gets things wrong (any source can), but how confident it sounds while doing so. And there is one case that has become the go-to reference for this risk: in 2023, New York lawyer Steven Schwartz filed a brief in federal court for the case *Mata v. Avianca* that cited half a dozen court rulings. The problem was that those rulings didn't exist: ChatGPT had invented them, and Schwartz included them without checking them against any real source, beyond asking the same AI whether the cases were real. Judge P. Kevin Castel of the Southern District of New York ended up sanctioning Schwartz and his firm with a USD 5,000 fine, and the case is now taught in law schools as an example of what can go wrong when you trust an answer without checking it.
+
+That episode isn't a rare exception: it's the direct consequence of how the technology works. Language models don't "know" facts the way a database stores records. They were trained to predict the most likely next word, based on patterns learned from enormous amounts of text. When they have solid information on a topic, that prediction matches real facts. But when the topic is very specific, rare in their training data, or simply nonexistent (like a court ruling that was never issued), the model still produces an answer with the same fluency as always, because its task is still to complete the text coherently, not to admit that it doesn't know.
+
+## Where they show up most often
+
+Quotes and bibliographic references are a classic, as the Schwartz case showed: author names, paper titles, court rulings or page numbers that sound real and don't exist. The same goes for numerical data presented with suspicious precision ("34.7% of cases") that is actually an invented approximation, or for legal articles cited with total confidence that don't correspond to any real regulation. They also appear in poorly documented historical dates and events, and in code: functions or parameters of a library that simply don't exist in the real version of the software.
+
+## The solution: how to catch them before they cause you trouble
+
+It pays to be suspicious of excessive precision: when an answer throws out very specific data on an uncommon topic, it's worth verifying it against another source before using it, which is exactly what Schwartz didn't do. Asking directly "where did you get that?" also helps, because it sometimes exposes how fragile the answer is and the model ends up correcting itself. For any information going into a report, a publication or, as in this case, a legal brief, a quick search in a reliable, independent source is a step you should never skip. And when the topic calls for it, using models with web search access helps quite a bit: they look up current information instead of answering only with what they memorized during training.
+
+## It's not going to disappear entirely
+
+Hallucinations have improved with each new generation of models, but it isn't realistic to expect them to be eliminated completely: they are a consequence of how the technology works, not a simple bug to fix in the next version. The more specific, technical or uncommon the topic you ask about, the more room for error you should assume.
+
+In a small or medium-sized business, technology usually pays off most not in the chat but in processes: a [custom management system](/servicios/sistemas-a-medida) organizes data and automates tasks, with AI only where it really adds value.
+
+## In short
+
+The Mata v. Avianca case left a concrete lesson with real professional consequences: generative AI is an extraordinary tool for writing, summarizing, programming and organizing ideas, but it is not a primary source of truth. Any data point that will have real consequences (a number in a report, an academic citation, a legal reference) deserves the same thirty seconds of checking you would give any unconfirmed source. That simple habit makes the difference between taking advantage of the tool and ending up, like Schwartz, explaining to a judge why you trusted something you never verified.
+
+<ShareIcons />

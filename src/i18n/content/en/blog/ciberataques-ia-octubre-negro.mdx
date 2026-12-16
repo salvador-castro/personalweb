@@ -1,0 +1,113 @@
+---
+slug: black-october-ai-cyberattacks
+title: "\"Black October\": AI-powered cyberattacks surged and cybersecurity firms are already turning victims away"
+seoTitle: "Black October: AI cyberattacks overwhelm security firms"
+summary: "Reuters surveyed 16 companies: incidents rose between 30% and 100% in October and some firms can no longer keep up. What changed with AI and what a small business can do today."
+faq:
+  - question: "What is cybersecurity's \"Black October\"?"
+    answer: "It's the name the industry gave to October 2026, when incident response firms in the United States, Europe, Israel and Japan recorded increases of between 30% and 100% in attacks compared with the previous year. Some, like Israel's Sygnia, had to turn victims away for lack of staff."
+  - question: "Why is AI increasing cyberattacks?"
+    answer: "Because AI agents let attackers automate much of their work: looking for exposed services, finding misconfigurations, exploiting known flaws and writing convincing phishing emails. What used to take a team of people a tool now does in hours and at scale."
+  - question: "What can a small business do to protect itself from AI-powered attacks?"
+    answer: "The same as before, but faster: update everything exposed to the internet, turn on two-factor authentication for every login, keep offline, tested backups and put together a response plan with defined contacts before anything happens, because during a spike in attacks there may be nobody available to help you."
+---
+
+![](/images/blog/ciberataques-ia-octubre-negro/ciberataques-ia-octubre-negro-1.webp)
+
+On October 29, a Sygnia client in Asia reported an intrusion. Then a crypto company called. Then several European companies. The Israeli incident response firm, one of the largest in the world, had to say no to all of them: it had no one available. "That day we turned away the same number of victim companies as we did from January to June," its CEO, Guy Segal, said in a **Reuters** investigation published today ([Business Insurance](https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/)).
+
+It wasn't an isolated case. The agency asked 16 cybersecurity, technology and insurance companies, and most described the same thing: October 2026 was the worst month they can remember. In the industry it already has a name, **"Black October"**, and an explanation that keeps coming up: artificial intelligence tools that do, almost on their own, the work that used to require a team of attackers.
+
+## What happened in "Black October"?
+
+According to Reuters, most of the 16 companies surveyed recorded an increase of between **30% and 100%** in incidents in October 2026, compared with the same month in 2025 or with the rest of the year. Some incident response firms, like Sygnia, ran out of capacity and turned victims away. Experts attribute it mainly to freely available AI agents, which make it possible to automate long, complex attacks with very little human supervision.
+
+## The numbers, company by company
+
+The figures come from what each company told Reuters and from coverage by [El Folio](https://elfolio.es/ciberataques-con-ia-desbordan-a-las-firmas-de-seguridad/). They aren't a global statistic, but they show the same trend in the United States, Europe, Israel and Japan:
+
+| Company | What it reported about October 2026 |
+|---|---|
+| **Sygnia** (Israel) | Incidents **tripled** compared with October 2025; turned victims away for lack of staff |
+| **GuidePoint Security** | **5 times more** emergency response requests from its regular clients |
+| **Cisco** | More than **double** its 2026 monthly average |
+| **Wiz** (Google) | Investigation requests **tripled** |
+| **SentinelOne** | The busiest month in its history |
+| **Kroll** | **+72%** year on year |
+| **LevelBlue** | **+60%** year on year |
+| **Rapid7** | **+41%** year on year (with serious incidents stable) |
+| **Booz Allen Hamilton** | **+27%** year on year |
+| **Marsh** (insurance) | 105 incidents in the last two weeks of October, versus 48 in the same period in May |
+
+Palo Alto Networks also warned of a shortage of response capacity across the whole industry. And one detail captures the moment: according to Segal, members of a ransomware gang told a victim willing to pay that they were **too busy** to deal with them right then.
+
+## What changed: from AI that helps to AI that attacks
+
+During 2024 and much of 2025, attackers' use of AI was mostly limited to writing better phishing emails or getting help with code. That changed with **agents**: models that don't just answer, but carry out chained tasks, use tools and decide the next step on their own. In [this post about AI agents](/blog/ia-agentes-2026) I explained how they work on the legitimate side; on the attackers' side, the logic is the same.
+
+The first publicly documented case was reported by **Anthropic** in November 2025: a group the company attributed, with high confidence, to a Chinese state actor manipulated Claude Code to try to infiltrate about 30 organizations around the world, and succeeded in some cases. According to the report, the AI carried out **between 80% and 90% of the campaign**, with human intervention in only 4 to 6 critical decisions per attack, and made thousands of requests, often several per second ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)). That same month, Google's threat intelligence team documented the first malware that queries language models while it runs, to generate commands or rewrite its own code ([Google Threat Intelligence](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools)).
+
+A year later, what was a lab case has become an industry. What the companies surveyed by Reuters describe:
+
+- **Automated scanning and exploitation.** Agents that crawl the internet looking for exposed services, leaked passwords or misconfigurations, and exploit them without a person having to look at each target.
+- **Old flaws, exploited faster.** Most attacks don't use new vulnerabilities: they use the usual ones, unpatched. The difference is speed. What used to take weeks to be exploited is now exploited in days or hours. It happened in October with [php2shell](/blog/php2shell-vulnerabilidad-php): the critical PHP flaws started being exploited almost the same day they were made public.
+- **Near-perfect phishing and impersonation.** Emails with no mistakes, in the victim's language and with real company data. And cloned voices used to call pretending to be a boss or a supplier, as I described in [the post about voice cloning](/blog/clonacion-voz-ia-estafa).
+- **Choosing ransomware victims.** Tools that help identify which companies are most vulnerable or most likely to pay.
+
+The most recent and closest case: the **European Commission** suffered a cyberattack in which, according to Politico's coverage reported by [Escudo Digital](https://www.escudodigital.com/tecnologia/inteligencia-artificial/comision-europea-ciberataque-servicios-afectados.html), the attackers used a publicly available AI tool to find vulnerabilities. Its internal human resources and medical reimbursement services were affected for more than ten days.
+
+## What shouldn't be exaggerated
+
+The numbers should be read carefully, and the coverage itself says so:
+
+- **Not all of the increase is due to AI.** None of the companies can prove that every incident was AI-assisted. The UK's NCSC pointed out in November that human operators are still indispensable in complex operations.
+- **Not everyone saw the same thing.** Sophos and Huntress reported stable incident numbers, and Rapid7 clarified that it was mostly minor intrusions that went up, not serious ones.
+- **AI still makes mistakes.** In Anthropic's case, the model sometimes "hallucinated" credentials or exaggerated what it had found, something that for now keeps it from operating fully autonomously.
+
+What does seem clear is that AI lowered the cost of attacking. And when attacking is cheaper, there are more attacks, against more people.
+
+## Why this is also a problem for an Argentine small business
+
+The Reuters figures come from the United States, Europe, Israel and Japan, but there are three reasons to take them seriously from here:
+
+1. **Automated attacks don't pick countries.** An agent scanning the internet for an outdated WordPress or an exposed remote desktop doesn't distinguish between a company in Texas and one in Córdoba. As I described in [the post about ransomware in small businesses](/blog/ransomware-pymes), small companies are already the main target precisely because they have fewer defenses.
+2. **If the big firms can't keep up, you won't have anyone to call either.** If Sygnia is turning companies away in Europe, an Argentine small business calling a consultancy for the first time in the middle of an attack probably won't get a quick answer. What wasn't prepared beforehand can't be found during the incident.
+3. **The window between a flaw being published and you being attacked has shrunk.** Postponing an update "until the weekend" is no longer a minor risk.
+
+## What to do, concretely
+
+None of these measures is new. What's new is the urgency: what used to be "you should do it" is now the bare minimum.
+
+<Callout title="This week">
+
+- **Make an inventory of what's exposed to the internet:** website, admin panel, email, VPN, remote desktop, cameras. Whatever doesn't need to be exposed, take it offline.
+- **Update all of that first.** CMS, plugins, servers, firewalls and routers. If something no longer gets updates, [plan to replace it](/blog/fin-soporte-dispositivos).
+- **Turn on two-factor authentication for every login,** starting with email, the bank and admin panels. Even better: [passkeys](/blog/passkeys-reemplazo-contrasena) wherever possible.
+- **Check for leaked passwords** with your password manager or on Have I Been Pwned, and change the ones that show up.
+
+</Callout>
+
+**This month:**
+
+1. **Offline, tested backups.** The [3-2-1 rule](/blog/backups-regla-3-2-1): three copies, on two different media, one off the network. And test restoring them: a backup that's never been restored isn't a backup.
+2. **A one-page response plan.** Who decides, who gets called (IT provider, lawyer, insurer, bank), how clients and employees are notified. With phone numbers written on paper, because during an attack there may be no email.
+3. **An incident response contact before you need it.** If you have cyber insurance, find out which response firm it assigns you and how to activate it. If not, identify one and talk to them before something happens.
+4. **Training against AI-powered phishing.** The new rule: no payment request, bank account change or data transfer is approved by email, WhatsApp or phone call alone. Always confirm through another channel, with a number you already had.
+5. **Basic monitoring.** Alerts for sign-ins from new locations on email and cloud services. Most services already include them, switched off.
+
+If you work in Argentina's national public sector, incidents are reported to [CERT.ar](https://www.argentina.gob.ar/ciberseguridad/certar), the government's response team.
+
+## In short
+
+October 2026 was the worst month many cybersecurity companies can remember: Reuters surveyed 16 companies and most saw increases of between 30% and 100% in incidents, with firms like Sygnia having to turn victims away for lack of staff. The main cause they point to is freely available AI agents, which automate the search for and exploitation of known flaws at a scale impossible for a human team. Not all of the increase can be attributed to AI, but the practical effect is the same: attacking is cheaper and faster. For a small business, the answer isn't buying defensive AI, but doing the basics now (updating what's exposed, two-factor authentication, offline backups and a response plan), because during the next spike there may be no one available to help you.
+
+## Sources
+
+- **Reuters, via Business Insurance** — [Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge](https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/). November 30, 2026.
+- **El Folio** — [Las firmas de seguridad rechazan clientes por los ciberataques con IA](https://elfolio.es/ciberataques-con-ia-desbordan-a-las-firmas-de-seguridad/). November 30, 2026.
+- **Anthropic** — [Disrupting the first reported AI-orchestrated cyber espionage campaign](https://www.anthropic.com/news/disrupting-AI-espionage). November 13, 2025.
+- **Google Threat Intelligence Group** — [GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools). November 5, 2025.
+- **Escudo Digital** — [Un ciberataque mediante IA golpea a la Comisión Europea y mantiene afectados sus servicios internos durante más de diez días](https://www.escudodigital.com/tecnologia/inteligencia-artificial/comision-europea-ciberataque-servicios-afectados.html). November 19, 2026.
+- **Argentina.gob.ar** — [CERT.ar](https://www.argentina.gob.ar/ciberseguridad/certar).
+
+<ShareIcons />

@@ -1,0 +1,113 @@
+---
+slug: outubro-negro-ciberataques-ia
+title: "\"Outubro negro\": os ciberataques com IA dispararam e as empresas de cibersegurança já recusam vítimas"
+seoTitle: "Outubro negro: ciberataques com IA sobrecarregam empresas"
+summary: "A Reuters consultou 16 empresas: os incidentes subiram entre 30% e 100% em outubro e algumas já não dão conta. O que mudou com a IA e o que uma pequena empresa pode fazer hoje."
+faq:
+  - question: "O que é o \"outubro negro\" da cibersegurança?"
+    answer: "É o nome que o setor deu a outubro de 2026, quando empresas de resposta a incidentes dos Estados Unidos, da Europa, de Israel e do Japão registraram aumentos de 30% a 100% nos ataques em relação ao ano anterior. Algumas, como a israelense Sygnia, tiveram que recusar vítimas por falta de pessoal."
+  - question: "Por que a IA aumenta os ciberataques?"
+    answer: "Porque os agentes de IA permitem automatizar grande parte do trabalho de um atacante: procurar serviços expostos, encontrar configurações erradas, explorar falhas conhecidas e escrever e-mails de phishing convincentes. O que antes exigia uma equipe de pessoas agora uma ferramenta faz em horas e em escala."
+  - question: "O que uma pequena empresa pode fazer para se proteger de ataques com IA?"
+    answer: "O mesmo de antes, mas mais rápido: atualizar tudo o que está exposto à internet, ativar a autenticação em dois fatores em todos os acessos, ter backups desconectados e testados, e montar um plano de resposta com contatos definidos antes que algo aconteça, porque em um pico de ataques pode não haver quem te atenda."
+---
+
+![](/images/blog/ciberataques-ia-octubre-negro/ciberataques-ia-octubre-negro-1.webp)
+
+Em 29 de outubro, um cliente da Sygnia na Ásia relatou uma invasão. Depois ligou uma empresa cripto. Depois, várias empresas europeias. A firma israelense de resposta a incidentes, uma das maiores do mundo, teve que dizer não a todas: não tinha gente disponível. "Naquele dia recusamos a mesma quantidade de empresas vítimas que recusamos de janeiro a junho", contou seu CEO, Guy Segal, em uma investigação da **Reuters** publicada hoje ([Business Insurance](https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/)).
+
+Não foi um caso isolado. A agência consultou 16 empresas de cibersegurança, tecnologia e seguros, e a maioria descreveu a mesma coisa: outubro de 2026 foi o pior mês de que se lembram. No setor isso já tem nome, **"outubro negro"**, e uma explicação que se repete: ferramentas de inteligência artificial que fazem, quase sozinhas, o trabalho que antes exigia uma equipe de atacantes.
+
+## O que aconteceu no "outubro negro"?
+
+Segundo a Reuters, a maioria das 16 empresas consultadas registrou em outubro de 2026 um aumento de **30% a 100%** nos incidentes, em comparação com o mesmo mês de 2025 ou com o resto do ano. Algumas firmas de resposta a incidentes, como a Sygnia, ficaram sem capacidade e recusaram vítimas. Os especialistas atribuem isso sobretudo aos agentes de IA de livre acesso, que permitem automatizar ataques longos e complexos com pouquíssima supervisão humana.
+
+## Os números, empresa por empresa
+
+Os dados vêm do que cada companhia informou à Reuters e da cobertura do [El Folio](https://elfolio.es/ciberataques-con-ia-desbordan-a-las-firmas-de-seguridad/). Não são uma estatística global, mas mostram a mesma tendência nos Estados Unidos, na Europa, em Israel e no Japão:
+
+| Empresa | O que informou sobre outubro de 2026 |
+|---|---|
+| **Sygnia** (Israel) | Incidentes **triplicados** em relação a outubro de 2025; recusou vítimas por falta de pessoal |
+| **GuidePoint Security** | **5 vezes mais** pedidos de resposta de emergência dos seus clientes habituais |
+| **Cisco** | Mais do **dobro** da sua média mensal de 2026 |
+| **Wiz** (Google) | Pedidos de investigação **triplicados** |
+| **SentinelOne** | O mês com mais atividade da sua história |
+| **Kroll** | **+72%** em relação ao ano anterior |
+| **LevelBlue** | **+60%** em relação ao ano anterior |
+| **Rapid7** | **+41%** em relação ao ano anterior (com os incidentes graves estáveis) |
+| **Booz Allen Hamilton** | **+27%** em relação ao ano anterior |
+| **Marsh** (seguros) | 105 incidentes nas duas últimas semanas de outubro, contra 48 no mesmo período de maio |
+
+A Palo Alto Networks, além disso, alertou para uma falta de capacidade de resposta em todo o setor. E um detalhe ilustra o momento: segundo Segal, membros de uma gangue de ransomware disseram a uma vítima disposta a pagar que estavam **ocupados demais** para atendê-la naquele momento.
+
+## O que mudou: da IA que ajuda à IA que ataca
+
+Durante 2024 e boa parte de 2025, o uso de IA pelos atacantes se limitava sobretudo a escrever e-mails de phishing melhores ou a pedir ajuda com código. Isso mudou com os **agentes**: modelos que não só respondem, mas executam tarefas encadeadas, usam ferramentas e decidem sozinhos o próximo passo. Nesta [matéria sobre agentes de IA](/blog/ia-agentes-2026) expliquei como eles funcionam do lado legítimo; do lado dos atacantes, a lógica é a mesma.
+
+O primeiro caso documentado publicamente foi relatado pela **Anthropic** em novembro de 2025: um grupo que a empresa atribuiu, com alto grau de confiança, a um ator estatal chinês manipulou o Claude Code para tentar se infiltrar em cerca de 30 organizações no mundo todo, e conseguiu em alguns casos. Segundo o relatório, a IA executou **entre 80% e 90% da campanha**, com intervenção humana em apenas 4 a 6 decisões críticas por ataque, e chegou a fazer milhares de solicitações, muitas vezes várias por segundo ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)). No mesmo mês, a equipe de inteligência de ameaças do Google documentou os primeiros programas maliciosos que consultam modelos de linguagem enquanto são executados, para gerar comandos ou reescrever o próprio código ([Google Threat Intelligence](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools)).
+
+Um ano depois, o que era um caso de laboratório virou indústria. O que descrevem as empresas consultadas pela Reuters:
+
+- **Varredura e exploração automáticas.** Agentes que percorrem a internet em busca de serviços expostos, senhas vazadas ou configurações erradas, e os exploram sem que uma pessoa precise olhar cada alvo.
+- **Falhas antigas, exploradas mais rápido.** A maioria dos ataques não usa vulnerabilidades novas: usa as de sempre, sem correção. A diferença é a velocidade. O que antes levava semanas para ser explorado agora é explorado em dias ou horas. Aconteceu em outubro com o [php2shell](/blog/php2shell-vulnerabilidad-php): as falhas críticas do PHP começaram a ser exploradas quase no mesmo dia em que se tornaram públicas.
+- **Phishing e falsificação de identidade quase perfeitos.** E-mails sem erros, no idioma da vítima e com dados reais da empresa. E vozes clonadas para ligar se passando por um chefe ou fornecedor, como contei na [matéria sobre clonagem de voz](/blog/clonacion-voz-ia-estafa).
+- **Escolha de vítimas para ransomware.** Ferramentas que ajudam a identificar quais empresas são mais vulneráveis ou mais propensas a pagar.
+
+O caso mais recente: a **Comissão Europeia** sofreu um ciberataque em que, segundo a cobertura do Politico reproduzida pelo [Escudo Digital](https://www.escudodigital.com/tecnologia/inteligencia-artificial/comision-europea-ciberataque-servicios-afectados.html), os atacantes usaram uma ferramenta de IA de acesso público para encontrar vulnerabilidades. Seus serviços internos de recursos humanos e de reembolsos médicos ficaram afetados por mais de dez dias.
+
+## O que não se deve exagerar
+
+Convém ler os números com cuidado, e a própria cobertura esclarece isso:
+
+- **Nem todo o aumento é por causa da IA.** Nenhuma das empresas consegue provar que cada incidente foi assistido por IA. O NCSC britânico apontou em novembro que os operadores humanos continuam indispensáveis nas operações complexas.
+- **Nem todas viram a mesma coisa.** A Sophos e a Huntress relataram quantidades estáveis de incidentes, e a Rapid7 esclareceu que subiram sobretudo as invasões menores, não as graves.
+- **A IA ainda erra.** No caso da Anthropic, o modelo às vezes "alucinava" credenciais ou exagerava o que tinha encontrado, algo que por enquanto o impede de operar com total autonomia.
+
+O que parece claro é que a IA baixou o custo de atacar. E quando atacar é mais barato, ataca-se mais, e mais gente.
+
+## Por que isso também é um problema para uma pequena empresa argentina
+
+Os números da Reuters vêm dos Estados Unidos, da Europa, de Israel e do Japão, mas há três motivos para levá-los a sério daqui:
+
+1. **Os ataques automatizados não escolhem país.** Um agente que varre a internet atrás de um WordPress desatualizado ou de uma área de trabalho remota exposta não distingue entre uma empresa do Texas e uma de Córdoba. Como contei na [matéria sobre ransomware em pequenas empresas](/blog/ransomware-pymes), as empresas pequenas já são o alvo principal justamente porque têm menos defesas.
+2. **Se as grandes não dão conta, você também não vai ter a quem ligar.** Se a Sygnia recusa empresas na Europa, uma pequena empresa argentina que liga pela primeira vez para uma consultoria no meio de um ataque provavelmente não vai conseguir resposta rápida. O que não foi preparado antes não se consegue durante o incidente.
+3. **A janela entre a publicação de uma falha e o ataque encolheu.** Adiar uma atualização "para o fim de semana" já não é um risco pequeno.
+
+## O que fazer, na prática
+
+Nenhuma destas medidas é nova. O novo é a urgência: o que antes era "convém fazer" agora é o mínimo indispensável.
+
+<Callout title="Esta semana">
+
+- **Faça um inventário do que está exposto à internet:** site, painel administrativo, e-mail, VPN, área de trabalho remota, câmeras. O que não precisa estar exposto, tire do ar.
+- **Atualize tudo isso primeiro.** CMS, plugins, servidores, firewalls e roteadores. Se algo não recebe mais atualizações, [planeje substituí-lo](/blog/fin-soporte-dispositivos).
+- **Ative a autenticação em dois fatores em todos os acessos,** começando pelo e-mail, pelo banco e pelos painéis administrativos. Melhor ainda: [passkeys](/blog/passkeys-reemplazo-contrasena) onde for possível.
+- **Verifique as senhas vazadas** com o gerenciador de senhas ou no Have I Been Pwned, e troque as que aparecerem.
+
+</Callout>
+
+**Este mês:**
+
+1. **Backups desconectados e testados.** A [regra 3-2-1](/blog/backups-regla-3-2-1): três cópias, em dois suportes diferentes, uma fora da rede. E teste restaurá-las: um backup que nunca foi restaurado não é um backup.
+2. **Um plano de resposta de uma página.** Quem decide, para quem se liga (fornecedor de TI, advogado, seguro, banco), como clientes e funcionários são avisados. Com os telefones anotados em papel, porque durante um ataque pode não haver e-mail.
+3. **Um contato de resposta a incidentes antes de precisar.** Se você tem seguro de risco cibernético, descubra qual empresa de resposta ele designa e como acioná-la. Se não tem, identifique uma e converse antes que algo aconteça.
+4. **Treinamento contra phishing com IA.** A regra nova: nenhum pedido de pagamento, troca de conta bancária ou envio de dados é aprovado só por e-mail, WhatsApp ou ligação. Sempre se confirma por outro canal, com um número que você já tinha.
+5. **Monitoramento básico.** Alertas de login a partir de lugares novos no e-mail e nos serviços em nuvem. A maioria já traz isso, desativado.
+
+Se você trabalha no setor público nacional argentino, os incidentes são informados ao [CERT.ar](https://www.argentina.gob.ar/ciberseguridad/certar), a equipe de resposta do Estado.
+
+## Resumindo
+
+Outubro de 2026 foi o pior mês de que muitas empresas de cibersegurança se lembram: a Reuters consultou 16 companhias e a maioria viu aumentos de 30% a 100% nos incidentes, com firmas como a Sygnia tendo que recusar vítimas por falta de pessoal. A principal causa apontada são os agentes de IA de livre acesso, que automatizam a busca e a exploração de falhas conhecidas em uma escala impossível para uma equipe humana. Nem todo o aumento pode ser atribuído à IA, mas o efeito prático é o mesmo: atacar ficou mais barato e mais rápido. Para uma pequena empresa, a resposta não é comprar IA defensiva, e sim fazer já o básico (atualizar o que está exposto, dois fatores, backups desconectados e um plano de resposta), porque no próximo pico pode não haver ninguém disponível para ajudar.
+
+## Fontes
+
+- **Reuters, via Business Insurance** — [Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge](https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/). 30 de novembro de 2026.
+- **El Folio** — [Las firmas de seguridad rechazan clientes por los ciberataques con IA](https://elfolio.es/ciberataques-con-ia-desbordan-a-las-firmas-de-seguridad/). 30 de novembro de 2026.
+- **Anthropic** — [Disrupting the first reported AI-orchestrated cyber espionage campaign](https://www.anthropic.com/news/disrupting-AI-espionage). 13 de novembro de 2025.
+- **Google Threat Intelligence Group** — [GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools). 5 de novembro de 2025.
+- **Escudo Digital** — [Un ciberataque mediante IA golpea a la Comisión Europea y mantiene afectados sus servicios internos durante más de diez días](https://www.escudodigital.com/tecnologia/inteligencia-artificial/comision-europea-ciberataque-servicios-afectados.html). 19 de novembro de 2026.
+- **Argentina.gob.ar** — [CERT.ar](https://www.argentina.gob.ar/ciberseguridad/certar).
+
+<ShareIcons />

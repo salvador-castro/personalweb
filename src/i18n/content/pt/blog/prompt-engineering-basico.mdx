@@ -1,0 +1,53 @@
+---
+slug: prompt-engineering-basico-como-pedir-melhor-a-ia
+title: 'Prompt engineering básico: como pedir as coisas melhor para a IA'
+seoTitle: 'Prompt engineering básico: como pedir melhor à IA'
+summary: >-
+  A diferença entre uma resposta genérica e uma útil está em como você pede.
+  Técnicas simples de prompt engineering para escrever prompts melhores, com
+  exemplos.
+---
+
+![](/images/blog/prompt-engineering-basico/prompt-engineering-basico-1.webp)
+
+"Perguntei e ele me deu qualquer coisa" é uma reclamação comum com os modelos de IA generativa. Mas quase sempre o problema não está no modelo, e sim em como o pedido foi formulado.
+
+## O problema: o modelo não adivinha o que você tem na cabeça
+
+Quando você pede a uma IA algo como "escreva um texto sobre marketing", o modelo precisa adivinhar coisas demais: para que serve, para quem é, em que tom, com que extensão. Diante dessa falta de informação, ele responde com o que há de mais genérico, porque é o que tem mais chances de servir "na média" para qualquer um desses usos possíveis.
+
+Não é por acaso que as duas empresas que mais investem no desenvolvimento desses modelos publicam guias completos dedicados exclusivamente a isso. [A Anthropic tem uma documentação oficial de prompt engineering](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) para o Claude, e a OpenAI faz o mesmo para o ChatGPT, ambas centradas no mesmo princípio: a clareza e a especificidade do pedido são, segundo as próprias equipes técnicas delas, o fator que mais impacta a qualidade da resposta, até mais do que trocar de modelo.
+
+## A solução: quatro elementos que mudam qualquer prompt
+
+O primeiro é o papel ou contexto: dizer ao modelo de que perspectiva responder muda tudo. Não é a mesma coisa pedir "me explique o que é a inflação" e pedir que ele explique para uma criança de 10 anos, ou que escreva para outros economistas.
+
+O segundo é a tarefa concreta. Em vez de "me ajude com este texto", convém nomear a ação exata: "corrija a ortografia e a pontuação sem mudar o estilo" é um pedido muito diferente de "reescreva isto para soar mais formal", embora à primeira vista pareçam pedidos parecidos.
+
+O terceiro é o formato de saída. Se você precisa de uma lista, uma tabela, certa extensão ou um tom particular, é preciso dizer isso de forma explícita: o modelo não adivinha o formato que você tem na cabeça.
+
+E o quarto são os exemplos. Tanto o guia da Anthropic quanto o da OpenAI concordam que mostrar um caso concreto do que se espera —uma técnica que na documentação técnica é conhecida como *few-shot prompting*— costuma melhorar a resposta mais do que qualquer descrição abstrata, principalmente quando o que se busca é difícil de pôr em palavras.
+
+## Um antes e um depois
+
+Prompt vago: *"Escreva um post para redes sociais sobre o meu negócio."*
+
+Prompt específico: *"Escreva um post para o Instagram sobre a abertura da minha cafeteria em Palermo. Tom próximo e entusiasmado, no máximo 280 caracteres, com uma chamada para ação no final para que as pessoas venham conhecer o local. Não use emojis."*
+
+A segunda versão dá ao modelo tudo de que ele precisa para produzir algo diretamente utilizável, sem idas e vindas de edição depois.
+
+## Iterar faz parte do processo
+
+Esperar que a primeira tentativa saia perfeita é, talvez, o erro mais comum. Os prompts funcionam melhor como uma conversa: você pede algo, olha o resultado e ajusta. "Faça mais curto", "mude o tom para um mais informal", "tire o segundo parágrafo" são instruções perfeitamente válidas para refinar uma resposta que já está bem encaminhada, em vez de reescrever o pedido original do zero a cada vez.
+
+## Cuidado para não ir ao outro extremo
+
+Assim como os prompts vagos geram respostas genéricas, os prompts sobrecarregados de instruções misturadas ou contraditórias também confundem o modelo. Quando o pedido tem várias partes independentes, quase sempre convém dividi-lo em etapas: pedir uma coisa, revisá-la e só então seguir para a próxima.
+
+Em uma PME (pequena e média empresa), a tecnologia costuma render mais não no chat, mas nos processos: um [sistema de gestão sob medida](/servicios/sistemas-a-medida) organiza dados e automatiza tarefas, com IA só onde ela realmente agrega.
+
+## Resumindo
+
+Saber pedir bem as coisas a uma IA está se tornando uma habilidade tão básica quanto saber pesquisar no Google era há quinze anos, e não é preciso nenhum curso avançado para dominá-la. Papel ou contexto, tarefa concreta, formato de saída e exemplos: esses quatro elementos, respaldados pela documentação oficial das próprias empresas que constroem esses modelos, bastam para passar de uma resposta genérica a uma que realmente sirva.
+
+<ShareIcons />

@@ -1,0 +1,78 @@
+---
+slug: o-que-nao-colar-na-ia-no-trabalho
+title: "O que não colar no ChatGPT no trabalho: o guia para usar IA sem vazar dados da sua empresa"
+seoTitle: "O que não colar no ChatGPT no trabalho para não vazar dados"
+summary: "Que dados nunca colar no ChatGPT, Gemini ou Claude no trabalho, o que diz a lei argentina de dados pessoais e como anonimizar um texto antes de usar a IA."
+---
+
+![](/images/blog/datos-que-no-pegar-en-la-ia/datos-que-no-pegar-en-la-ia-1.webp)
+
+Em março de 2023, poucas semanas depois de a Samsung liberar o ChatGPT na sua divisão de semicondutores, três engenheiros fizeram o que qualquer um faria: um colou o código-fonte de um programa interno para encontrar um erro, outro colou código para otimizá-lo e um terceiro subiu a transcrição de uma reunião para que ele montasse a ata. Em maio, a empresa restringiu o uso de IA generativa nas suas equipes ([Bloomberg](https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak)). Três anos depois, o problema não foi resolvido: se multiplicou.
+
+## Que dados não se deve colar no ChatGPT no trabalho?
+
+Como regra, nunca cole numa IA (sobretudo a partir de uma conta pessoal) senhas, chaves de API, tokens ou arquivos `.env`; dados pessoais de clientes ou colegas (nomes com DNI, o documento de identidade argentino, e-mails, telefones, dados de saúde ou financeiros); código proprietário que não seja público; contratos, informações financeiras não publicadas ou estratégia comercial; nem transcrições de reuniões internas. Se precisar de ajuda com algo assim, anonimize antes ou use a ferramenta de IA que sua empresa contratou e aprovou.
+
+## O tamanho do problema
+
+Segundo o relatório de segurança de IA e SaaS 2025 da LayerX, citado pelo [Escudo Digital](https://www.escudodigital.com/ciberseguridad/empleados-comparten-secretos-empresas-chatgpt.html), 45% dos funcionários de grandes empresas já usam ferramentas de IA generativa, e 77% deles copiam e colam informações nas suas consultas. O dado mais preocupante é outro: 82% desses textos colados saem de **contas pessoais**, não das corporativas. Outra pesquisa, da TELUS Digital, descobriu que 68% de quem usa assistentes como ChatGPT, Copilot ou Gemini no trabalho faz isso a partir da conta pessoal ([El Tiempo](https://www.eltiempo.com/economia/shadow-ai-empleados-usan-inteligencia-artificial-con-datos-sensibles-y-las-empresas-no-siempre-saben-como-3586926)).
+
+Isso se chama "shadow AI": o uso de IA que a área de TI não conhece nem controla. Não é má-fé. É que a ferramenta corporativa não existe, é pior ou exige burocracia, e a pessoal está a um clique.
+
+## Por que a conta pessoal muda tudo
+
+Nem todas as contas de IA tratam seus dados da mesma forma. Nos planos gratuitos e pessoais da maioria dos serviços, o que você escreve pode ser usado para treinar modelos futuros, a menos que você desative, e o histórico fica guardado numa conta que a empresa não pode auditar nem apagar. Nos planos empresariais (ChatGPT Business ou Enterprise, Gemini para Workspace, Claude for Work, Copilot com conta corporativa) o fornecedor se compromete por contrato a não treinar com seus dados, e a empresa controla quem acessa e por quanto tempo tudo fica guardado. A OpenAI explica isso nas suas [perguntas frequentes sobre controles de dados](https://help.openai.com/en/articles/7730893-data-controls-faq).
+
+| | Conta pessoal (grátis ou paga) | Conta empresarial |
+|---|---|---|
+| Treinam com suas conversas? | Podem, a menos que você desative nas configurações | Não, por contrato |
+| Quem controla o histórico? | Você | A empresa (retenção, auditoria, exclusão) |
+| E se você sair da empresa? | As conversas vão com você | Ficam na organização |
+| Cumpre as políticas da empresa? | Quase nunca | É para isso que existe |
+
+Desativar o treinamento na sua conta pessoal ajuda, mas não resolve o problema de fundo: os dados da empresa continuam indo para um lugar que a empresa não controla.
+
+## O que diz a lei na Argentina
+
+Se o que você cola inclui dados pessoais (de clientes, pacientes, funcionários), entra em jogo a Lei 25.326 de Proteção de Dados Pessoais. Seu artigo 12 proíbe, como regra geral, transferir dados para países que não tenham um nível de proteção adequado, salvo exceções, consentimento ou contratos com cláusulas-modelo ([AAIP](https://argentina.gob.ar/aaip/datospersonales/transferencias-internacionales), a autoridade argentina de proteção de dados). Mandar o texto de uma consulta para um modelo hospedado em outro país pode ser exatamente isso: uma transferência internacional. Uma empresa com um contrato corporativo com o fornecedor de IA tem como enquadrar isso; uma pessoa colando a base de clientes na conta gratuita, não.
+
+## Semáforo: o que pode colar e o que não
+
+| Verde: pode | Amarelo: anonimizar antes | Vermelho: nunca |
+|---|---|---|
+| Documentação pública, código open source, erros genéricos | Código próprio com nomes de classes, tabelas ou domínios internos | Senhas, tokens, chaves de API, `.env`, certificados |
+| Textos que já estão publicados (posts, site da empresa) | E-mails ou textos com nomes de clientes ou colegas | Bancos de dados com dados pessoais, DNI, CUIT (identificação fiscal), dados de saúde |
+| Perguntas conceituais ("como funciona um índice no MySQL") | Logs de erro com IPs, caminhos ou IDs de usuários | Contratos, balanços não publicados, estratégia, preços internos |
+| Seu próprio texto para revisar, se não tiver info sensível | Consultas SQL com nomes reais de tabelas e colunas | Transcrições de reuniões internas e dados de incidentes de segurança |
+
+## Como anonimizar em 2 minutos
+
+Na maioria das vezes a IA não precisa dos dados reais para te ajudar. Precisa da estrutura do problema.
+
+1. **Troque nomes por genéricos.** "Juan Pérez, DNI 30.123.456" vira "CLIENTE_1, DOC_1". Se forem vários, numere para não perder a relação entre eles.
+2. **No código, mude o que identifica a empresa:** o nome do domínio, das tabelas, os endpoints internos. `facturacion_acme.clientes_vip` pode ser `db.tabela_a` sem que a resposta mude.
+3. **Apague tudo o que for secreto antes de colar**, mesmo que "seja de desenvolvimento". As chaves de desenvolvimento também vazam, e às vezes são as mesmas da produção.
+4. **Recorte.** Cole a função que falha, não o repositório inteiro.
+5. **Nos logs, mascare IPs, e-mails e IDs.** Um localizar e substituir basta.
+
+E se o que você precisa é justamente trabalhar com os dados reais (analisar uma planilha de clientes, resumir reuniões), esse trabalho vai na ferramenta que a empresa aprovou, ou num [modelo que rode localmente](/blog/ia-local-vs-nube), não na sua conta pessoal.
+
+## Se você é líder de equipe
+
+Proibir não funciona: o uso fica invisível. O que funciona é dar às pessoas uma alternativa aprovada que seja tão cômoda quanto, uma política curta e clara (este semáforo pode ser o ponto de partida) e um canal para perguntar sem medo. Na [matéria sobre automações com IA](/blog/automatizaciones-ia-sin-codigo) há mais ideias para trazer a IA para o trabalho de forma organizada.
+
+Numa pequena empresa, a tecnologia costuma render mais não no chat, mas nos processos: um [sistema de gestão sob medida](/servicios/sistemas-a-medida) organiza dados e automatiza tarefas, com IA só onde realmente agrega.
+
+## Resumindo
+
+O risco de usar IA no trabalho não é a IA: é colar dados da empresa numa conta pessoal que ninguém controla, algo que segundo a LayerX acontece em 82% dos casos. A regra prática é simples: nada de segredos, dados pessoais, código proprietário nem informação interna sem anonimizar, e para trabalho com dados reais, a ferramenta corporativa. Anonimizar leva dois minutos e quase nunca piora a resposta. E se na sua empresa não há uma ferramenta aprovada, esse é o pedido a fazer, não um motivo para usar a sua.
+
+## Fontes
+
+- **Bloomberg** — [Samsung Bans ChatGPT, Google Bard, Other Generative AI Use by Staff After Leak](https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak).
+- **Escudo Digital** — [Ocho de cada diez empleados comparten secretos de sus empresas en prompts de ChatGPT](https://www.escudodigital.com/ciberseguridad/empleados-comparten-secretos-empresas-chatgpt.html). Dados do relatório da LayerX.
+- **El Tiempo** — ['Shadow AI': empleados usan inteligencia artificial con datos sensibles](https://www.eltiempo.com/economia/shadow-ai-empleados-usan-inteligencia-artificial-con-datos-sensibles-y-las-empresas-no-siempre-saben-como-3586926). Pesquisa da TELUS Digital.
+- **OpenAI** — [Data Controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq). Como os dados são usados conforme o tipo de conta.
+- **Agência de Acesso à Informação Pública (AAIP)** — [Transferencias internacionales de datos personales](https://argentina.gob.ar/aaip/datospersonales/transferencias-internacionales).
+
+<ShareIcons />

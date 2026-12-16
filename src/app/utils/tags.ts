@@ -11,7 +11,3 @@ export function tagSlug(tag: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
-
-export function tagPath(tag: string): string {
-  return `/blog/tag/${tagSlug(tag)}`;
-}

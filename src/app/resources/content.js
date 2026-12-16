@@ -1,4 +1,5 @@
 import { fromPrice, minPrice } from './pricing'
+import { LocalLink } from '@/i18n/LocalLink'
 
 const person = {
   firstName: 'Salvador',
@@ -131,9 +132,9 @@ const sobremi = {
         <p>
           Trabajé con barberías y salones de belleza, una carnicería con tienda
           online, un centro médico que gestiona sus turnos online y eventos en
-          Uruguay. Podés ver esos proyectos en <a href='/trabajos'>Trabajos</a>{' '}
-          o conocer qué hago y cuánto cuesta en{' '}
-          <a href='/servicios'>Servicios</a>.
+          Uruguay. Podés ver esos proyectos en{' '}
+          <LocalLink href='/trabajos'>Trabajos</LocalLink> o conocer qué hago y
+          cuánto cuesta en <LocalLink href='/servicios'>Servicios</LocalLink>.
         </p>
         <p>
           En paralelo estudio Ingeniería en Sistemas de Información en la UTN y

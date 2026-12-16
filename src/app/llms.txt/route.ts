@@ -91,6 +91,11 @@ export async function GET() {
     `- [Sitemap](${baseURL}/sitemap.xml)`,
     `- [RSS del blog](${baseURL}/rss.xml)`,
     "",
+    "## Otros idiomas",
+    "",
+    `- [English](${baseURL}/en): sitio en inglés, con las notas traducidas del blog ([RSS](${baseURL}/en/rss.xml))`,
+    `- [Português](${baseURL}/pt): sitio en portugués, con las notas traducidas del blog ([RSS](${baseURL}/pt/rss.xml))`,
+    "",
   ];
 
   return new Response(lines.join("\n"), {

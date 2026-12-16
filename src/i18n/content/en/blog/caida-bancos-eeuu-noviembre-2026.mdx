@@ -1,0 +1,151 @@
+---
+slug: us-banks-outage-november-2026
+title: "US banks went down: Chase, Bank of America, Wells Fargo and Zelle had failures, Chase says it's resolved"
+seoTitle: "US bank outage: Chase, BofA and Wells Fargo"
+summary: "On November 16, Chase, Bank of America, Wells Fargo and Zelle failed because of a software bug, not a cyberattack. What happened, who it affected and what to do."
+---
+
+![](/images/blog/caida-bancos-eeuu-noviembre-2026/caida-bancos-eeuu-noviembre-2026-1.webp)
+
+> **Updated on Tuesday, November 17.** Chase declared the problem resolved: on Monday around 20:30 (Argentina time) it said transactions "are now posting normally", and on Tuesday morning Downdetector already showed service back to normal at the banks and Zelle. We've also added what Bank of America and PNC said, that regulators contacted the banks during the outage, and a tip for anyone who was charged fees because of the failure.
+
+Less than a week after [the Outlook and Microsoft 365 outage](/blog/caida-microsoft-outlook-noviembre-2026), this Monday, November 16, it was the US banking system's turn. Thousands of customers of **JPMorgan Chase**, **Bank of America**, **Wells Fargo**, **U.S. Bank**, **Capital One** and **Truist**, among others, reported that they couldn't log into the app, see their balances, make transfers or send money via **Zelle**, the most widely used instant payment network in that country.
+
+The hardest hit was Chase, the largest bank in the United States, with about 94 million customers and 5,000 branches. It acknowledged a "software bug" in its systems, clarified that it wasn't a cyberattack and said the other banks were only affected when they had transactions with it.
+
+> **Note:** this post is based on what the banks and Zelle told the US press. Chase gave a brief explanation of the cause, but didn't publish a detailed report or say how many customers were affected.
+
+## What happened, hour by hour
+
+Times are converted to Argentina time (UTC-3) based on what was published by [NBC News](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673), [CBS News](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/), the [AP](https://www.wsmv.com/2026/11/16/chase-wells-fargo-bank-america-us-bank-hit-by-nationwide-outage-users-say/) news agency and [Fox Business](https://www.foxbusiness.com/markets/financial-stocks-slide-online-banking-outages-reported-several-large-us-banks). No outlet gave an exact start time.
+
+| Time (Argentina) | What happened |
+|---|---|
+| Monday 16, ~13:30 | The first error reports appear, according to [CNBC](https://www.cnbc.com/2026/11/16/jpmorgan-chase-technical-issue.html). In Dallas, a Chase customer couldn't deposit a check at a branch: the teller told him "the system was down" (CBS) |
+| ~15:19 | Downdetector, the site where users report outages, already shows more than **4,000 reports for Chase** (NBC) |
+| ~15:50 | Chase reaches about 4,600 reports, Bank of America more than 1,900, U.S. Bank more than 900 and Wells Fargo 800 (NBC, via Yahoo Finance). AP publishes the first story about the outage at several banks at once |
+| ~15:56 | Chase nears **5,000 reports**, the peak of the day |
+| ~16:06 | Almost **20 banks** appear on Downdetector as down or having problems (AP, via Post and Courier) |
+| Afternoon | Chase confirms a "technical issue" and says it's working to resolve it "as quickly as possible". Wells Fargo posts on its website that online banking "is unavailable at this time". Zelle clarifies that its platform isn't down |
+| Afternoon | Bank stocks and Wall Street hit their lows for the day |
+| ~18:00 | Wall Street closes: the S&P 500 ends down 1.9% |
+| ~18:15 | Chase gives a more precise explanation: "a software bug in proprietary hardware systems". It says it isn't a problem with the banking system and expects to resolve it "before the end of the day" ([NBC](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673)) |
+| Afternoon | Reports on Downdetector start to fall, although they remain high at several banks ([Yahoo Finance](https://finance.yahoo.com/markets/article/jpmorgan-blames-software-bug-for-transaction-delays-after-bank-outage-reports-spike-215626406.html)) |
+| ~20:30 | A Chase spokesperson says "transactions are now posting normally" ([NBC](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673)). JPMorgan declares the problem resolved ([Yahoo Finance](https://finance.yahoo.com/markets/article/bank-outage-reports-spike-jpmorgan-blames-software-bug-for-transaction-delays-223536950.html)) |
+| Tuesday 17, early | Downdetector shows service back to normal at the banks and Zelle ([CBS](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/)) |
+
+## Which banks and services failed
+
+According to the Downdetector reports compiled by AP, CBS and Fox Business, users reported problems with:
+
+- **Banks:** JPMorgan Chase, Bank of America, Wells Fargo, U.S. Bank, Capital One, Citigroup, Truist and PNC.
+- **Payments:** Zelle, especially for transfers to and from Chase. Zelle is operated by Early Warning, a company owned by several of these banks, including Chase, Bank of America, Wells Fargo, U.S. Bank, Capital One, PNC and Truist.
+
+The problems included being unable to log into online banking or the app, delayed transfers and, according to [Newsweek](https://newsweek.com/are-chase-wells-fargo-down-latest-update-on-bank-outages-12722872), difficulties cashing checks, making withdrawals or issuing cashier's checks. NBC confirmed that at Chase the failure affected **both online operations and some branches**. The Chase app showed this message: "Some services are unavailable. We're working on them. Please try again later".
+
+An important detail: a bank showing up on Downdetector doesn't mean it's down. The site collects user reports, and when a big bank fails people start reporting problems with everything they use. That's why it's worth separating what each bank said.
+
+## What each party said
+
+**Chase:** it's the only one that acknowledged the failure and the most affected. A spokesperson said: "Due to a technical issue, some transactions are taking longer than usual to complete, but customers continue to have access to their accounts and funds. We're working to resolve it as quickly as possible" ([CBS](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/)). To customers complaining on X, it replied from [@ChaseSupport](https://x.com/ChaseSupport/status/2122386243115725139) that it was "working to resolve an issue with online banking" and asked them to try again later.
+
+Later, after the market closed, it gave a more concrete explanation: "JPMorganChase experienced a temporary issue related to a software bug in proprietary hardware systems", that is, on servers the bank runs in its own facilities rather than in a third party's cloud. It added that "this is not a systemic issue": "other banks may have been affected by transaction delays only to the extent they were part of a transaction with us". And it concluded: "Customers continue to have access to their accounts and funds. We're working hard to resolve it before the end of today" ([NBC](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673)).
+
+It delivered: around 20:30 (Argentina time), a spokesperson said "transactions are now posting normally". What the bank didn't clarify is how many accounts were affected: according to NBC, that number "was not clear".
+
+**Zelle:** "Zelle is not down. Zelle is working as it should", the company told [NBC](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673), adding that it was "a Chase issue". It explained that users don't have an account with Zelle and Zelle doesn't hold their money, but operates through the banks, and that delays can stem from problems at those institutions.
+
+**U.S. Bank:** said its systems "are not directly affected", but warned that customers sending or receiving Zelle payments with another bank "may experience delays" ([AP](https://www.wsmv.com/2026/11/16/chase-wells-fargo-bank-america-us-bank-hit-by-nationwide-outage-users-say/)). In other words: one big bank's problem spreads to the others through the transfers between them.
+
+**Wells Fargo:** during the afternoon it posted on its site that "online banking is unavailable at this time" and that it was experiencing "technical issues", and reminded customers they could use ATMs, branches and phone support ([NBC](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673), [Yahoo Finance](https://finance.yahoo.com/markets/currencies/articles/thousands-chase-bank-america-wells-191730678.html)). However, it told [Fox Business](https://www.foxbusiness.com/money/banking-users-report-trouble-accessing-online-services-chase-bank-america-wells-fargo-others) that it wasn't affected by what happened. It didn't explain the reason for its notice.
+
+**Capital One:** said it "was not impacted and continues to operate normally" (NBC).
+
+**PNC:** said it was aware of "reports of delays in transactions outside the bank", which "appear to be resolving" ([Yahoo Finance](https://finance.yahoo.com/markets/article/jpmorgan-blames-software-bug-for-transaction-delays-after-bank-outage-reports-spike-215626406.html)), and clarified it had "no direct impact" (NBC).
+
+**Truist:** "Banking services are operating normally. We continue to closely monitor our systems" (Yahoo Finance).
+
+**Bank of America:** declined to comment on Monday (NBC), but on Tuesday told [CBS](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/) that its systems "operated normally throughout the day".
+
+**Citigroup:** declined to comment (NBC).
+
+**Regulators:** according to a source cited by NBC, oversight bodies contacted the big banks "immediately" and "quickly determined that the problem was contained and that service was already being restored". No regulator made public statements.
+
+## Was it a cyberattack?
+
+According to Chase, no. The bank said it was "a technical error, not a cyber issue" ([CBS](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/)), and later specified it was a software bug on its own servers.
+
+Nor is there, for now, anything linking it to last week's Microsoft outage or to the flight suspension ordered on Friday by the FAA, the agency that regulates aviation in the United States, over what officials described as a facilities update that went wrong. NBC clarified that "there is no evidence linking the incidents", and cybersecurity experts consulted by that outlet said there doesn't appear to be a malicious connection between them. Sean Higgins, a finance professor at Northwestern University, attributed it "most likely" to coincidence. Rumors also circulated on social media about a supposed imminent nationwide power outage: there's no evidence linking them to the banks' failure.
+
+## The impact on Wall Street
+
+Bank stocks were already down that day, but fell further with the news of the outage. According to [Fox Business](https://www.foxbusiness.com/markets/financial-stocks-slide-online-banking-outages-reported-several-large-us-banks), in the afternoon JPMorgan Chase was down 2.4%, Bank of America 2.1%, Wells Fargo 2% and Capital One 1.2%. The indexes hit their lows for the day around the time of the outages and closed as follows ([Yahoo Finance](https://finance.yahoo.com/markets/currencies/articles/thousands-chase-bank-america-wells-191730678.html)):
+
+| Index | Close on Monday 16 |
+|---|---|
+| S&P 500 | -1.92% |
+| Nasdaq | -2.49% |
+| Dow Jones | -1.41% |
+
+The Nasdaq's KBW bank index fell 1.6% ([Yahoo Finance](https://finance.yahoo.com/markets/article/bank-outage-reports-spike-jpmorgan-blames-software-bug-for-transaction-delays-223536950.html)). Even so, it's best not to attribute the whole drop to the failure: the market was already in the red for other reasons, mainly the fall in AI-related stocks ahead of Nvidia's earnings.
+
+## Does it affect me if I'm in Argentina?
+
+For most people, not directly. But it can affect you if:
+
+- **You have an account at a US bank**, something increasingly common among freelancers and remote workers who get paid from abroad.
+- **You get paid by US clients or companies**: a payment by transfer or Zelle may be delayed even if your bank is working fine.
+- **You use platforms that move money through US banks** to get paid or withdraw dollars: if their bank is one of those affected, the withdrawal may take longer than usual.
+
+If you're waiting for a payment, it will most likely arrive late, not get lost.
+
+## What to do if it affected you
+
+**1. Don't repeat the transaction.** Chase said transactions "are taking longer than usual", not that they failed. If you send the same transfer two or three times, they may all go through once the system is back to normal. Wait for the bank to confirm the status of the first one.
+
+**2. Check your transactions when service returns.** Make sure there are no duplicate debits or payments left halfway. If you find something odd, file a claim through the bank's official channels.
+
+**3. If you have a payment due, keep a record.** A screenshot of the error or the bank's message helps when asking not to be charged late fees if you couldn't pay on time. And if you've already been charged one because of the outage, the advice from Kayne McGladrey, an IEEE specialist consulted by [CBS](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/), is to ask the bank to reverse it. So far no bank has announced general refunds or compensation.
+
+**4. Be wary of any message "about the outage".** As happened with Microsoft, every big failure brings fake messages: "your account was blocked because of the outage, verify your details here", or calls from supposed bank employees offering to "help you recover a transfer". No bank will ask you for passwords or codes by email, text or phone. If you get something like that, apply what's in [how to spot a phishing email](/blog/phishing-email-como-detectar) and [phone scams](/blog/estafas-telefonicas).
+
+**5. Get your information from official channels.** Your bank's app and website, and its verified social media accounts. Not groups or accounts posing as support.
+
+## A week of outages
+
+In just a few days, Microsoft 365 went down (Thursday the 12th), flights in the United States (Friday the 13th) and now the banks. From what's known so far, they're separate, unrelated incidents, and none was an attack. But they repeat a pattern we already saw with CrowdStrike in 2024 and with AWS and Cloudflare in 2025, which we went over in [the post about why the cloud goes down](/blog/caida-de-la-nube): services millions of people depend on, concentrated in a few systems, and an internal failure that spreads.
+
+In the banks' case it's clear with Zelle: even though the platform was working and other banks were healthy, Chase failing was enough to delay transfers across the whole system. Chase insists it wasn't a "systemic" problem, and technically it's right: the other banks didn't go down. But when the country's biggest bank gets stuck, the delays reach anyone sending money to or requesting money from one of its customers.
+
+If your business depends on its own system, it's worth defining from the start where backups are stored and what happens if a provider goes down; it's one of the first things I raise when building [custom software](/servicios/sistemas-a-medida).
+
+## In short
+
+- On Monday, November 16, thousands of customers of Chase, Bank of America, Wells Fargo, U.S. Bank, Capital One, Truist and other US banks reported failures in online banking, the app and Zelle transfers.
+- Chase, the most affected, attributed it to "a software bug in proprietary hardware systems", which also affected some branches. It said customers didn't lose access to their money, and on Monday night said transactions were posting normally again. By Tuesday morning service was back to normal.
+- According to Chase, it wasn't a cyberattack. There's no evidence of a link to the Microsoft outage or last week's flight suspension.
+- Bank stocks fell between 1% and 2.5% during the afternoon, and the S&P 500 closed down 1.9%, although the market was already falling for other reasons.
+- If it affected you, don't repeat transfers, check your transactions, ask for fees charged because of the outage to be refunded and be wary of any message that uses the outage to ask for your details.
+
+## Sources
+
+**Official:**
+
+- [Chase Support on X: reply to customers about the online banking issue](https://x.com/ChaseSupport/status/2122386243115725139)
+- [JPMorganChase: statement on the software bug and the return to normal, cited by NBC News](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673)
+- [Chase: statement to CBS News about the "technical issue"](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/)
+
+**Media:**
+
+- [NBC News: Chase says transactions back to normal after outage online and at some branches](https://www.nbcnews.com/business/consumer/outages-chase-banking-online-branches-rcna609673)
+- [CBS News: Widespread service outages at major U.S. banks appear to be over](https://www.cbsnews.com/news/banks-online-service-outages-jpmorgan-chase-bank-of-america-wells-fargo/)
+- [AP (via WSMV): Chase, Wells Fargo, Bank of America, US Bank among banks experiencing outages](https://www.wsmv.com/2026/11/16/chase-wells-fargo-bank-america-us-bank-hit-by-nationwide-outage-users-say/)
+- [Fox Business: Financial stocks slide as online banking outages reported at several large US banks](https://www.foxbusiness.com/markets/financial-stocks-slide-online-banking-outages-reported-several-large-us-banks)
+- [Fox Business: Chase online banking outage hits thousands as transactions delayed](https://www.foxbusiness.com/money/banking-users-report-trouble-accessing-online-services-chase-bank-america-wells-fargo-others)
+- [Yahoo Finance (24/7 Wall St.): Thousands of Chase, Bank of America and Wells Fargo customers say they can't move their money](https://finance.yahoo.com/markets/currencies/articles/thousands-chase-bank-america-wells-191730678.html)
+- [CNBC: JPMorgan Chase says temporary software bug is affecting consumer banking](https://www.cnbc.com/2026/11/16/jpmorgan-chase-technical-issue.html)
+- [Yahoo Finance: JPMorgan blames software bug for transaction delays after bank outage reports spike](https://finance.yahoo.com/markets/article/jpmorgan-blames-software-bug-for-transaction-delays-after-bank-outage-reports-spike-215626406.html)
+- [Yahoo Finance: Bank outage reports spike: JPMorgan says issues are resolved, blames internal software bug](https://finance.yahoo.com/markets/article/bank-outage-reports-spike-jpmorgan-blames-software-bug-for-transaction-delays-223536950.html)
+- [ABC7 New York: Bank outages today, live updates](https://abc7ny.com/live-updates/bank-outages-today-live-updates-chase-wells-fargo-america-others-are-reported-down/20045306/)
+- [Post and Courier (via Yahoo): Bank outage hits Chase, Wells Fargo, Zelle customers across SC and the US](https://www.yahoo.com/news/us/articles/bank-outage-hits-chase-wells-192400564.html)
+- [Newsweek: Are Chase, Wells Fargo down? Latest update on bank outages](https://newsweek.com/are-chase-wells-fargo-down-latest-update-on-bank-outages-12722872)

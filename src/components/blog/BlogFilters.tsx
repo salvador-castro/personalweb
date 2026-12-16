@@ -4,50 +4,40 @@ import { ReactNode, useEffect, useMemo, useState } from "react";
 import { Button, Column, Flex, Grid, Input, Text } from "@/once-ui/components";
 import Post from "./Post";
 import styles from "./Posts.module.scss";
+import { useI18n } from "@/i18n/client";
+import type { PostCard } from "@/i18n/content";
 
-export interface FilterablePost {
-  slug: string;
-  metadata: {
-    title: string;
-    publishedAt: string;
-    image?: string;
-    tag?: string;
-  };
-}
+export type FilterablePost = PostCard;
 
 interface BlogFiltersProps {
   posts: FilterablePost[];
   children: ReactNode;
 }
 
-const MONTHS = [
-  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
-];
-
 // Case- and accent-insensitive comparison
 const normalize = (value: string) =>
   value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
-const monthLabel = (yearMonth: string) => {
-  const [year, month] = yearMonth.split("-");
-  return `${MONTHS[Number(month) - 1]} ${year}`;
-};
-
 export function BlogFilters({ posts, children }: BlogFiltersProps) {
+  const { locale, ui } = useI18n();
+  const monthLabel = (yearMonth: string) => {
+    const [year, month] = yearMonth.split("-");
+    return `${ui.filters.months[Number(month) - 1]} ${year}`;
+  };
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("");
   const [month, setMonth] = useState("");
   const [initialized, setInitialized] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const tags = useMemo(
-    () =>
-      [...new Set(posts.map((post) => post.metadata.tag).filter(Boolean))].sort((a, b) =>
-        (a as string).localeCompare(b as string, "es"),
-      ) as string[],
-    [posts],
-  );
+  // The tag filter keeps the Spanish name as its value (shared URLs work in every language)
+  const tags = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const post of posts) {
+      if (post.metadata.tag) names.set(post.metadata.tag, post.tagName ?? post.metadata.tag);
+    }
+    return [...names.entries()].sort((a, b) => a[1].localeCompare(b[1], locale));
+  }, [posts, locale]);
 
   const months = useMemo(
     () =>
@@ -116,39 +106,39 @@ export function BlogFilters({ posts, children }: BlogFiltersProps) {
           aria-controls="blog-filters"
           onClick={toggleFilters}
         >
-          {open ? "Ocultar filtros" : "Filtrar posts"}
+          {open ? ui.filters.hide : ui.filters.show}
         </Button>
       </Flex>
       {open && (
         <Column as="form" id="blog-filters" role="search" fillWidth gap="12" marginBottom="40" onSubmit={(e) => e.preventDefault()}>
           <Input
             id="blog-search"
-            label="Buscar por título"
+            label={ui.filters.search}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           <Flex fillWidth gap="12" mobileDirection="column">
             <select
-              aria-label="Filtrar por tag"
+              aria-label={ui.filters.byTag}
               className={styles.select}
               value={tag}
               onChange={(e) => setTag(e.target.value)}
             >
-              <option value="">Todos los tags</option>
-              {tags.map((t) => (
-                <option key={t} value={t}>
-                  {t}
+              <option value="">{ui.filters.allTags}</option>
+              {tags.map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
                 </option>
               ))}
             </select>
             <select
-              aria-label="Filtrar por fecha"
+              aria-label={ui.filters.byDate}
               className={styles.select}
               value={month}
               onChange={(e) => setMonth(e.target.value)}
             >
-              <option value="">Todas las fechas</option>
+              <option value="">{ui.filters.allDates}</option>
               {months.map((m) => (
                 <option key={m} value={m}>
                   {monthLabel(m)}
@@ -159,9 +149,7 @@ export function BlogFilters({ posts, children }: BlogFiltersProps) {
           {isFiltering && (
             <Flex fillWidth horizontal="space-between" vertical="center" gap="12">
               <Text variant="body-default-s" onBackground="neutral-weak" aria-live="polite">
-                {filteredPosts.length === 1
-                  ? "1 post encontrado"
-                  : `${filteredPosts.length} posts encontrados`}
+                {ui.filters.found(filteredPosts.length)}
               </Text>
               <Button
                 type="button"
@@ -171,7 +159,7 @@ export function BlogFilters({ posts, children }: BlogFiltersProps) {
                 prefixIcon="close"
                 onClick={clearFilters}
               >
-                Limpiar filtros
+                {ui.filters.clear}
               </Button>
             </Flex>
           )}
@@ -189,7 +177,7 @@ export function BlogFilters({ posts, children }: BlogFiltersProps) {
       ) : (
         <Column fillWidth horizontal="center" paddingY="40" marginBottom="40">
           <Text variant="body-default-m" onBackground="neutral-weak">
-            No hay posts que coincidan con esos filtros.
+            {ui.filters.noResults}
           </Text>
         </Column>
       )}

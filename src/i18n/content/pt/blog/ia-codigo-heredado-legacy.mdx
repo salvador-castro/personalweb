@@ -1,0 +1,57 @@
+---
+slug: ia-entender-codigo-legado
+title: "Usar IA para entender código legado: a tarefa em que ela mais rende (e as armadilhas a evitar)"
+summary: "Por que entender e documentar código legado é um dos melhores usos da IA no trabalho de desenvolvimento, o caso do Morgan Stanley com 9 milhões de linhas, um método passo a passo para usá-la em um sistema antigo e os erros que vale evitar antes de mexer em algo em produção."
+---
+
+![](/images/blog/ia-codigo-heredado-legacy/ia-codigo-heredado-legacy-1.webp)
+
+Se você trabalha com desenvolvimento na Argentina, é muito provável que em algum momento caia nas suas mãos um sistema antigo: um PHP sem framework de quinze anos atrás, um backend que ninguém se atreve a tocar, uma stored procedure de 800 linhas sem um único comentário. Em órgãos públicos, bancos e grandes empresas, esse código sustenta boa parte do que funciona todos os dias. E o problema quase nunca é que esteja mal escrito: é que as pessoas que o entendiam já não estão lá. Na [matéria sobre medir se a IA economiza tempo](/blog/medir-si-la-ia-ahorra-tiempo) vimos que a IA não rende igual em todas as tarefas. Entender código legado é uma das que mais rendem.
+
+## A IA serve para trabalhar com código legado?
+
+Sim, sobretudo para **entender** e **documentar**: explicar o que uma função faz, reconstruir o fluxo de um processo, encontrar onde uma tabela é usada ou traduzir código de uma linguagem antiga para uma especificação em linguagem natural. É bem menos confiável para **reescrever** ou **modificar** o sistema sem supervisão, porque pode quebrar comportamentos que não estão documentados em lugar nenhum. A regra prática: use-a para ler rápido, mas verifique tudo o que for importante e não mude nada sem testes que protejam o comportamento atual.
+
+## Por que funciona tão bem para ler
+
+Ler código alheio é lento por motivos que não pesam para a IA: nomes de variáveis enigmáticos, linguagens ou versões que você não usa mais, lógica espalhada em muitos arquivos, convenções que ninguém documentou. Um modelo de linguagem viu quantidades enormes de código de todas as épocas, então reconhece padrões de um PHP 5, um Visual Basic ou um COBOL tão bem quanto os de um projeto moderno.
+
+O caso mais citado é o do Morgan Stanley. Em janeiro de 2025, o banco lançou internamente o DevGen.AI, uma ferramenta construída sobre modelos da OpenAI que converte código antigo (COBOL, Perl e outros) em especificações em inglês que qualquer desenvolvedor pode usar depois para reescrevê-lo em uma linguagem moderna. Segundo o banco, em cinco meses ela processou 9 milhões de linhas e economizou cerca de 280.000 horas de trabalho ([Entrepreneur](https://www.entrepreneur.com/business-news/morgan-stanley-builds-ai-tool-that-fixes-major-coding-issue/492697)). São estimativas da própria empresa, mas o detalhe mais interessante é outro: o banco esclareceu que a ferramenta pode reescrever código, mas que gerar código moderno bem-feito ainda exige supervisão humana. Eles a usam para **entender**, não para substituir.
+
+## Um método passo a passo
+
+Antes de começar: se é código da sua empresa, use a ferramenta de IA que a empresa aprovou, não sua conta pessoal. Tudo o que vimos na [matéria sobre o que não colar no ChatGPT](/blog/datos-que-no-pegar-en-la-ia) vale em dobro para código proprietário.
+
+1. **Peça o mapa antes do detalhe.** Comece pela estrutura de pastas e pelos arquivos de entrada: "O que este projeto faz, quais são seus módulos principais e por onde entra uma requisição?". Um mapa geral errado é detectado rápido; um correto economiza dias.
+2. **Siga um fluxo concreto de ponta a ponta.** Escolha algo real ("quando um usuário gera uma fatura") e peça que ela explique o caminho: quais arquivos, quais funções, quais tabelas.
+3. **Peça explicações de funções específicas**, colando a função e as que ela chama. Pergunte também pelos casos extremos: "o que acontece se este campo vier vazio?".
+4. **Gere documentação e guarde-a.** O que você aprendeu vai para um README ou para a wiki da equipe, revisado por você. É a entrega mais valiosa: quem chegar depois não vai precisar começar do zero.
+5. **Antes de mudar algo, escreva testes de caracterização.** São testes que registram o que o sistema faz **hoje**, mesmo que pareça estranho. A IA é muito boa em gerá-los: "escreva testes que verifiquem o comportamento atual desta função com estes casos". Assim, se uma mudança quebrar algo, você fica sabendo.
+6. **Mude aos poucos.** Uma refatoração pequena, testes passando, commit. Depois outra. Nunca "reescreva todo este módulo".
+
+## As armadilhas
+
+| Armadilha | Por que acontece | Como evitar |
+|---|---|---|
+| A IA "explica" com total segurança algo que não é assim | Preenche lacunas com o que seria lógico, não com o que o código faz (as [alucinações](/blog/alucinaciones-ia) de sempre) | Verifique as afirmações importantes no código ou executando-o |
+| Falta contexto | Ela só vê o que você colou, não a configuração, os dados nem os outros sistemas | Passe os arquivos relacionados e diga explicitamente o que você não está mostrando |
+| "Corrige" o que parece um bug e na verdade é um requisito | Muitos sistemas antigos têm regras de negócio estranhas que alguém pediu anos atrás | Pergunte a quem usa o sistema antes de "consertar" algo que funciona assim há anos |
+| Moderniza demais | Tende a propor reescrever tudo com o framework da moda | Peça mudanças mínimas e explícitas, e rejeite as que você não pediu |
+| Tudo fica no chat | O que você entendeu se perde quando fecha a conversa | Documente no repositório, não no histórico da IA |
+
+## Um bônus para quem está começando
+
+Se você é júnior e caiu em um sistema legado, pode parecer um castigo. Não é. Entender código antigo é uma das habilidades mais valorizadas e menos ensinadas, e com IA dá para percorrer em semanas o que antes levava meses. A documentação que você gerar e os testes de caracterização que escrever são contribuições concretas e visíveis para a equipe, e ótimos exemplos para mencionar na sua [próxima negociação salarial](/blog/sueldos-it-argentina-negociar).
+
+## Resumindo
+
+Entender e documentar código legado é uma das tarefas em que a IA mais rende: ela lê linguagens antigas sem esforço e ajuda a reconstruir fluxos de que ninguém se lembra, como mostrou o Morgan Stanley ao converter milhões de linhas de COBOL e Perl em especificações. Mas para modificar, a regra é outra: verificar o que ela diz, escrever testes de caracterização antes de mexer em qualquer coisa e mudar aos poucos. Use a IA para ler rápido, e o seu critério para decidir o que muda.
+
+## Fontes
+
+- **Entrepreneur** — [Morgan Stanley created an AI tool to fix the most annoying part of coding](https://www.entrepreneur.com/business-news/morgan-stanley-builds-ai-tool-that-fixes-major-coding-issue/492697). O caso do DevGen.AI.
+- **Slashdot** — [Morgan Stanley says its AI tool processed 9 million lines of legacy code and saved 280,000 developer hours](https://developers.slashdot.org/story/25/06/04/1233253/morgan-stanley-says-its-ai-tool-processed-9-million-lines-of-legacy-code-this-year-and-saved-280000-developer-hours).
+- **arXiv** — [Legacy System Modernization with Coding Agents: A Case Study](https://arxiv.org/pdf/2608.28972). Estudo de uma migração real de um ERP com um agente de programação.
+- **arXiv** — [Agentic Method for Deterministic Validation of Legacy Code Migration](https://arxiv.org/pdf/2607.28271).
+
+<ShareIcons />

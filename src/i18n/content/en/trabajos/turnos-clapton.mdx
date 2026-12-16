@@ -1,0 +1,90 @@
+---
+slug: clapton-booking-system
+title: "Turnos Clapton: appointment management system for a premium barbershop"
+seoTitle: "Turnos Clapton: appointment management system for a barbershop"
+summary: "Appointment management system for Clapton Barbershop: roles and permissions, automatic commissions, statistics, email notifications and a digital customer card."
+industry: "Barbershop"
+location: "Villa María, Córdoba, Argentina"
+---
+
+## Overview
+
+**Turnos Clapton** is an internal appointment management system custom-built for [Clapton Barbershop](https://clapton.com.ar/), a premium barbershop with more than a decade in business in Villa María, Córdoba. The system isn't public: it works as a private admin panel for the barbershop's team, centralizing appointments, barbers, services, commissions and customers. In some optional stages it connects to the barbershop's public website — for example, approved reviews are synced and published on the site in real time.
+
+![Appointment calendar view](/images/projects/turnos-clapton/demo2-Clapton.webp)
+
+![Commissions and payments panel](/images/projects/turnos-clapton/demo3-Clapton.webp)
+
+![Digital customer card](/images/projects/turnos-clapton/demo4-Clapton.webp)
+
+![Business settings](/images/projects/turnos-clapton/demo5-Clapton.webp)
+
+## Key features
+
+### Role-based access control (RBAC)
+
+- **Superadmin:** Full control of the system. Can create and delete Admin accounts, reset passwords, delete records permanently, export data to CSV, audit every user's activity and turn the system's optional stages on or off.
+- **Admin:** Full management of appointments, services, customers, barbers, commissions and business settings.
+- **Barber:** Access only to their own assigned appointments.
+- **Customer:** Can see their appointments and personal history. When online booking is on, they can book by choosing a barber, service, date and time.
+
+### Appointment management
+
+- Create, view, confirm, reschedule, cancel and delete appointments (soft delete for Admins; permanent deletion only for the Superadmin).
+- Full appointment history with filters by date, status and barber.
+
+### Business settings
+
+- Shop details (name, address, phone, social media, logo).
+- Services catalog with name, price and estimated duration.
+- Opening hours by day and time slot.
+- Days off: public holidays and one-off exceptions.
+
+### Commissions and payments
+
+- Flexible setup with two modes: **per service** (a percentage or fixed amount by type of service) or **per barber** (an individual percentage or fixed amount). Both can coexist; when they conflict, the per-barber rule wins.
+- Automatic commission calculation for every confirmed appointment.
+- Payments panel for Admins and the Superadmin showing the amount to pay each barber.
+
+### Digital customer card
+
+Every customer has a digital card in their panel, meant to be shown at the till. It includes the customer number, name, national ID (DNI), avatar and (when the points program is on) the balance of accumulated points.
+
+### Email notifications
+
+- Automatic appointment confirmation for the customer.
+- Notice of rescheduling or cancellation.
+- Automatic reminder before the appointment.
+
+## Optional stages
+
+The system includes optional features that the Superadmin can turn on or off at any time from the settings.
+
+### Stage 1 — Online booking by customers
+
+Customers can book from their panel, choosing a barber, service, date and an available time according to the business settings.
+
+### Stage 2 — Reviews
+
+Only customers with confirmed appointments can leave reviews (a 1 to 5 star rating and a short description). They stay pending moderation until an Admin approves them. Approved reviews are synced and published in real time on the [Clapton Barbershop website](https://clapton.com.ar/), which reads the data directly from Supabase.
+
+### Stage 3 — Points program (loyalty)
+
+Customers automatically earn points for every service. The value of the points in pesos is configurable (e.g. 100 points = ARS 100). Points are redeemed at the till: the Admin looks up the customer by ID number, selects the points to deduct and confirms; the balance updates in real time in the customer's panel and on their digital card.
+
+## Technologies used
+
+- ⚛️ **Main framework:** Next.js 16 (App Router) with React 19 and TypeScript.
+- 🗄️ **Database and auth:** Supabase (PostgreSQL, Row Level Security) with server-side session handling via `@supabase/ssr`. OAuth with Google and Microsoft (Azure AD).
+- ⚡ **State management:** TanStack React Query v5 for caching and data sync.
+- 📋 **Forms and validation:** React Hook Form + Zod.
+- 🎨 **Styles:** Tailwind CSS v4 with a dark palette (`#0A0A0A`, `#C9A84C`, `#F5F0E8`) and Bebas Neue + Inter typography.
+- ✉️ **Notifications:** Transactional emails for appointment confirmations and reminders.
+
+## Result
+
+A complete internal management system that digitizes and centralizes all of Clapton Barbershop's operations, from the daily appointment schedule to paying each barber's commissions. The modular architecture with optional stages lets the business turn on features as it needs them — starting with internal management and adding online booking, reviews and loyalty when the time is right.
+
+## Links
+
+🔗 **Website:** [https://clapton.com.ar/](https://clapton.com.ar/)

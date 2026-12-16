@@ -1,0 +1,113 @@
+---
+slug: mora-machado-construtora
+title: "Mora Machado Construcciones: site autogerenciável para uma construtora"
+seoTitle: "Mora Machado: site autogerenciável para uma construtora"
+summary: "Site com painel próprio para uma construtora de Zárate, na Argentina: obras com fotos e vídeos, contato por e-mail e WhatsApp, conteúdo editável e backups diários."
+industry: "Construção"
+location: "Zárate, Buenos Aires, Argentina"
+---
+
+## Visão geral
+
+A [Mora Machado Construcciones](https://moramachadoconstrucciones.com/) é uma construtora familiar de Zárate, na província de Buenos Aires, que faz obras civis, radiers e pisos de concreto, polimento de pisos, construções novas, reformas, espaços esportivos e obras industriais em toda a Argentina.
+
+Eles tinham um site estático antigo: algumas poucas páginas em HTML e 11 fotos, que só podiam ser alteradas mexendo no código. O objetivo do projeto foi substituí-lo por um **site moderno, rápido e fácil de encontrar no Google**, que mostrasse as obras reais e pudesse ser atualizado **sem depender de um programador** a cada mudança.
+
+O site está no ar desde **2 de novembro de 2026**.
+
+![Página inicial do site com a mensagem principal e os botões para pedir orçamento](/images/projects/mora-machado/demo1-MoraMachado.webp)
+
+## O desafio
+
+Na construção, a confiança se conquista mostrando trabalho feito. Por isso o site precisava:
+
+- **Mostrar obras reais, não renders**: fotos e vídeos de cada etapa, da terraplenagem ao acabamento.
+- **Gerar contatos**: qualquer pessoa que entre deve conseguir pedir um orçamento em poucos segundos, por formulário ou pelo WhatsApp.
+- **Ser fácil de manter**: poder adicionar obras e trocar textos ou fotos por um painel, como quem edita um documento.
+- **Carregar rápido no celular**: a maioria das visitas chega pelo telefone, muitas vezes com dados móveis.
+
+## O site público
+
+![Seção de obras realizadas com fotos de trabalhos reais](/images/projects/mora-machado/demo2-MoraMachado.webp)
+
+### Obras realizadas
+
+Cada obra tem sua própria página com título, localização, serviço, categoria, descrição e uma galeria de fotos e vídeos. A lista de obras pode ser filtrada por categoria (obra civil, construção nova, espaço esportivo, industrial, reforma) para que cada visitante encontre trabalhos parecidos com o que precisa.
+
+![Página de detalhe de uma obra: Parque Industrial](/images/projects/mora-machado/demo5-MoraMachado.webp)
+
+### Serviços
+
+Os oito serviços da empresa têm um card na página inicial e uma página própria que explica o que cada um inclui, com as obras relacionadas e um botão direto para entrar em contato.
+
+![Grade de serviços da construtora](/images/projects/mora-machado/demo3-MoraMachado.webp)
+
+### Galeria, processo e sobre nós
+
+A página inicial também conta **como eles trabalham** (levantamento, proposta e execução), o que os diferencia como empresa familiar, e uma galeria com detalhes de andamento e acabamento das obras. A seção "Sobre nós" conta a história da empresa.
+
+![Galeria com fotos de andamento e acabamento de obras](/images/projects/mora-machado/demo4-MoraMachado.webp)
+
+### Contato e solicitações
+
+![Seção de contato com os dados da empresa e o formulário](/images/projects/mora-machado/demo6-MoraMachado.webp)
+
+O formulário pede só o necessário (nome, telefone e um comentário sobre o projeto). Quando alguém o envia:
+
+1. A solicitação fica salva no sistema.
+2. A empresa recebe um **e-mail de aviso** com um botão para **responder pelo WhatsApp** com uma saudação já escrita, ou pode responder o e-mail diretamente.
+3. A pessoa que fez o contato recebe um **e-mail de confirmação**.
+4. Na tela, ela é convidada a continuar a conversa pelo WhatsApp.
+
+Além disso, há um botão flutuante de WhatsApp em todas as páginas e uma barra de aviso no topo ("Agenda aberta para obras em 2027") que pode ser ativada ou alterada pelo painel.
+
+O formulário tem proteções contra spam e bots: um campo invisível que só os robôs preenchem, um limite de envios por pessoa e detecção automática de mensagens suspeitas.
+
+## O painel administrativo
+
+Tudo o que aparece no site — textos, fotos, obras, serviços, dados de contato, horários, redes sociais, logo — vem de um banco de dados e é editado em um **painel privado** (`/admin`), sem mexer no código. Por ali é possível:
+
+- **Criar, editar, ocultar e ordenar obras e serviços**, arrastando-os para mudar a ordem em que aparecem.
+- **Enviar fotos e vídeos**. O sistema os otimiza sozinho: as fotos são convertidas para WebP em vários tamanhos (cada dispositivo baixa o que precisa) e os vídeos gravados no celular são convertidos para um formato que funciona em todos os navegadores.
+- **Ver e gerenciar as solicitações** recebidas, com busca, filtros por status, notas internas e exportação para Excel (CSV).
+- **Editar os textos de cada seção** do site e os dados para o Google (título e descrição de cada página).
+- **Gerenciar usuários** com dois papéis: administrador (acesso total) e editor (só conteúdo).
+- **Pré-visualizar** as mudanças antes de publicá-las.
+
+## Pensado para o Google e para qualquer pessoa
+
+- **SEO**: sitemap automático, dados estruturados para que o Google entenda que se trata de uma construtora, URLs claras para cada obra e serviço, e títulos e descrições editáveis.
+- **Acessibilidade**: o site passa nos testes automáticos de acessibilidade (WCAG A/AA), para que possa ser navegado com teclado ou leitor de tela.
+- **Desempenho**: no Lighthouse (a ferramenta do Google que mede a qualidade de uma página) obtém **100 em acessibilidade, boas práticas e SEO**, e entre **92 e 99 em desempenho no celular**.
+- **Design responsivo**: fica bem no celular, no tablet e no computador.
+
+## Segurança e confiabilidade
+
+- Acesso ao painel com senhas criptografadas e sessões revogáveis (se uma senha é trocada ou um usuário é desativado, suas sessões abertas são encerradas).
+- Cabeçalhos de segurança e conexão criptografada (HTTPS) em todo o site.
+- **Backups automáticos todos os dias**, guardados também fora do servidor (no Google Drive) por 90 dias.
+- **Monitoramento a cada 5 minutos**: se o site cair, chega um alerta.
+- Cada atualização é publicada por um processo automático que, se algo falhar, **volta sozinho para a versão anterior**.
+- Testes automáticos que percorrem o site e o painel como uma pessoa faria, antes de cada publicação.
+
+## Tecnologias utilizadas
+
+Para quem se interessa pelos detalhes técnicos:
+
+- ⚛️ **Framework:** Next.js 16 (App Router, Cache Components) com React 19 e TypeScript.
+- 🗄️ **Banco de dados:** PostgreSQL 16 com Prisma 7 como ORM.
+- 🔐 **Autenticação própria:** senhas com argon2 e sessões com JWT em cookie httpOnly, respaldadas por uma tabela de sessões revogáveis. Controle de acesso por papéis (Admin / Editor).
+- ✅ **Validação:** zod v4, com os mesmos esquemas para os formulários do painel e as ações do servidor.
+- 🎨 **Estilos:** Tailwind CSS v4 com um design system próprio e componentes shadcn/ui no painel.
+- 🖼️ **Mídia:** sharp para gerar variantes WebP (480 / 960 / 1600 / 2400 px) e ffmpeg para converter vídeos para H.264 com pôster automático.
+- ✉️ **E-mails:** Resend + React Email para os avisos de solicitações e confirmações.
+- 🧪 **Testes:** Playwright (desktop, mobile e painel), com verificações de acessibilidade (axe) e SEO, em CI com GitHub Actions.
+- 🖥️ **Infraestrutura:** VPS próprio com Ubuntu 24.04, Nginx, PM2, certificados HTTPS, backups com rclone e monitoramento com UptimeRobot.
+
+## Resultado
+
+A Mora Machado Construcciones passou de um site estático que não podia ser atualizado para uma **plataforma completa e autogerenciável**: mostra suas obras reais, recebe solicitações que chegam direto ao e-mail e ao WhatsApp, aparece corretamente no Google e se mantém sozinha com backups e monitoramento. Adicionar uma obra nova é tão simples quanto enviar as fotos e escrever duas linhas no painel.
+
+## Links
+
+🔗 **Site:** [https://moramachadoconstrucciones.com/](https://moramachadoconstrucciones.com/)

@@ -1,0 +1,65 @@
+---
+slug: ai-browser-agents-what-they-can-do-and-where-they-fail
+title: >-
+  AI Agents in the Browser: How Much Can They Do on Their Own, and Where Do They
+  Still Fail?
+seoTitle: 'AI Browser Agents: What They Do and Where They Fail'
+summary: >-
+  Comet, Gemini in Chrome and Claude for Chrome already browse and shop for you.
+  Here's what they can do on their own, where they fail, and the real risks of
+  handing them control.
+---
+
+![](/images/blog/agentes-ia-navegador/agentes-ia-navegador-1.webp)
+
+In October 2025, OpenAI launched Atlas, its own browser with a built-in AI agent that promised to browse, fill out forms and handle tasks for you. Eleven months later, according to [OpenAI's own Help Center](https://help.openai.com/en/articles/20001371-evolving-atlas-into-chatgpt-for-browser-based-agentic-work), the company announced that Atlas would stop working as a browser on August 9, 2026, and recommended that users export their bookmarks before that date because they aren't transferred automatically. The capability isn't going away: it moved to the ChatGPT desktop app. But a turnaround in under a year sums up where the race to put AI agents inside the browser stands today: it's moving very fast, and nobody, not even the companies building these tools, is entirely sure what the final form will look like.
+
+## What is an "AI browser agent"?
+
+An agent like this is not a chatbot that answers questions about what you see on screen. It's a control layer that sits on top of a conventional browser: it can read the structure of a page, plan a sequence of several steps (click, fill in a field, move on to the next screen) and carry it out on its own, without a person making every click. In practice, that means asking it something like "book the cheapest flight for these dates" or "find and buy this product at the best price" and letting the agent browse, compare and complete the purchase by itself.
+
+## The landscape as of September 2026
+
+The field is defined today by a handful of players, each with a different strategy:
+
+- **Perplexity Comet** is free and has been available on Windows, Mac, Android and iOS since October 2025, with its own built-in search engine.
+- **Google** discontinued its experimental Project Mariner in May 2026 and moved that technology into Gemini Agent and a feature called "Chrome Auto Browse," built into the browser by default (not as an extension) for Google One AI Pro/Ultra subscribers. It was initially available only on desktop in the United States, and has been expanding to Android since late June 2026.
+- **Claude for Chrome**, from Anthropic, is a paid extension that went from 40,000 to over 10 million installs between December 2025 and June 2026, passing the one-million mark in February alone.
+- **ChatGPT Atlas**, as mentioned, no longer exists as a standalone browser; OpenAI absorbed that capability into the ChatGPT app.
+
+## How much can they really do, beyond the demo?
+
+Academic benchmarks that evaluate these agents on real tasks show something consistent: they perform reasonably well on short, well-defined tasks, and noticeably worse on long tasks that require keeping context over many steps, which is much closer to real work. [AgentDojo](https://arxiv.org/abs/2406.13352), an academic evaluation environment presented at NeurIPS 2024 that combines 97 tasks and 629 security test cases in domains such as email, banking, travel and workspaces, found that even the best-performing agent at the time of evaluation correctly solved about 78% of the benign tasks posed, a number that drops even further as soon as adversarial content is introduced along the way.
+
+That gap between "short task" and "long workflow" is, today, the main practical limitation: an agent that books an appointment or fills out a form works reasonably well; one that is asked to manage a multi-day process with several intermediate decisions still makes cumulative mistakes that a human corrects without thinking.
+
+## The real risk: when the page itself gives orders to the agent
+
+The security problem specific to these systems is called prompt injection, and it's already listed as the number one risk for AI applications in the [OWASP Top 10 for LLMs](https://www.sysdig.com/learn-cloud-native/prompt-injection). The mechanism works like this: if an agent reads the content of a web page to decide its next step, an attacker can hide instructions inside that same page (in a comment, in invisible text, in a form field), and the agent may end up interpreting them as a legitimate order, instead of treating them as the passive content that a traditional browser simply displays.
+
+This isn't a theoretical risk. In June 2025, researchers at Aim Security disclosed "EchoLeak" ([CVE-2025-32711](https://sentra.io/blog/copilot-echoleak-prompt-injection), with a severity score of 9.3 out of 10), a "zero-click" flaw in Microsoft 365 Copilot: a single specially crafted email, without the victim doing anything, was enough to make the assistant leak confidential information. In August 2025, another critical flaw was disclosed in GitHub Copilot ([CVE-2025-53773](https://cybersecuritynews.com/github-copilot-rce-vulnerability/), severity 9.6), where instructions hidden in code comments in a public repository got the assistant to modify settings and run code without the user's approval. A academic benchmark built specifically for this scenario, [WASP](https://arxiv.org/pdf/2504.18575), evaluated web agents in realistic end-to-end environments and found that the attack achieved partial success in up to 86% of the cases tested.
+
+## What this means for everyday use
+
+None of this means you should avoid these agents altogether: for limited, low-risk tasks (searching and comparing prices, summarizing several open tabs, filling out a simple form) they already work reasonably well and save real time. The point is to calibrate your trust to what's at stake:
+
+- **Avoid giving them fully autonomous access to bank or payment accounts** without a manual confirmation before the final transaction is executed.
+- **Review the permissions you grant to the extension or browser**, the same way you would for any extension (something that already applies to a traditional browser).
+- **Treat it like someone new on the job**, not like an employee with years of judgment of their own: it can handle a specific, well-defined task, but you should supervise long processes or ones with several chained decisions.
+- **Don't assume a page's content is "read-only"** when an agent is involved: for the agent, that content can turn into instructions.
+
+If your business has repetitive tasks that are done by hand or in spreadsheets today, a [custom system with automations](/servicios/sistemas-a-medida) can handle them without relying on generic tools.
+
+## In short
+
+The shift from conversational assistant to an agent that browses and acts on its own is already underway, and it's moving at a pace that shows the industry itself hasn't yet found its form: an entire browser, launched with a lot of noise, discontinued in under a year. What is solid is the security evidence: prompt injection is currently the number one risk recognized by OWASP for these systems, with real critical vulnerabilities already documented in widely used tools. Using them for small, well-defined tasks already makes sense today. Delegating big decisions to them without supervision doesn't, not yet.
+
+## Sources
+
+- **OpenAI Help Center** — [Evolving Atlas into ChatGPT for browser-based agentic work](https://help.openai.com/en/articles/20001371-evolving-atlas-into-chatgpt-for-browser-based-agentic-work). Official announcement of Atlas being discontinued as a standalone browser, and its cutoff date.
+- **Sysdig** — [The Comprehensive Guide to Prompt Injection Attacks in 2026](https://www.sysdig.com/learn-cloud-native/prompt-injection). Classification of prompt injection as the top risk according to the OWASP Top 10 for LLMs.
+- **Sentra** — [EchoLeak: What the Microsoft Copilot Prompt Injection Vulnerability Means for Your Data](https://sentra.io/blog/copilot-echoleak-prompt-injection). Details of vulnerability CVE-2025-32711 in Microsoft 365 Copilot.
+- **Cybersecurity News** — [GitHub Copilot RCE Vulnerability via Prompt Injection Leads to Full System Compromise](https://cybersecuritynews.com/github-copilot-rce-vulnerability/). Details of vulnerability CVE-2025-53773 in GitHub Copilot.
+- **arXiv** — [WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks](https://arxiv.org/pdf/2504.18575). Academic study measuring the success rate of injection attacks against web agents in realistic environments.
+
+<ShareIcons />

@@ -1,0 +1,50 @@
+---
+slug: when-the-cloud-goes-down-one-provider-can-take-down-half-the-internet
+title: >-
+  When the Cloud Goes Down: Why a Single Provider Can Take Down Half the
+  Internet
+seoTitle: 'When the Cloud Goes Down: Why One Provider Can Take Down the Internet'
+summary: >-
+  A Cloudflare error took down ChatGPT and X, and a DNS failure at AWS affected
+  hundreds of services for 15 hours. Why so few companies hold up the internet.
+---
+
+![](/images/blog/caida-de-la-nube/caida-de-la-nube-1.webp)
+
+On October 20, 2025, a problem in Amazon Web Services' US-EAST-1 region (Northern Virginia) started causing cascading failures across a large part of the internet. According to [AWS's own technical report afterward, summarized by InfoQ](https://www.infoq.com/news/2025/11/aws-dynamodb-outage-postmortem/), the cause was "a latent race condition in the DynamoDB DNS management system that resulted in an incorrect empty DNS record for the service's regional endpoint." That seemingly small error set off a chain of failures in EC2 instance launches, Lambda invocations and Fargate tasks, and the impact for customers lasted up to 15 hours in some cases, with Snapchat, Roblox, Venmo and dozens of other services affected. Less than a month later, on November 18, 2025 at 11:20 UTC, it was Cloudflare's turn: a permissions change in one of its database systems caused an internal file used by its bot management system to unexpectedly double in size, and when it propagated across the whole network, it knocked out access to X (Twitter), ChatGPT and a long list of other sites for a little over two hours, according to [Cloudflare's own technical report](https://blog.cloudflare.com/18-november-2025-outage/).
+
+## Two outages, no attack
+
+One detail worth stressing about both cases: neither was the result of a cyberattack. Cloudflare said so explicitly in its public post mortem: the cause was an internal configuration change that produced an unanticipated chain reaction, not a malicious intrusion. The AWS outage had a similarly internal origin, tied to a domain name resolution problem inside its own infrastructure. In both cases, these were failures of a very large, highly interconnected system, not external attacks: the sheer complexity of running the infrastructure that holds up much of the internet is enough to cause massive disruptions all by itself.
+
+## Why a problem at one company drags down so many others
+
+The underlying reason has to do with how much of the internet's infrastructure now rests on a handful of providers. According to data from [Synergy Research Group](https://commandlinux.com/statistics/aws-vs-azure-vs-gcp-market-share/) for the second quarter of 2026, AWS accounts for 28% of global spending on cloud infrastructure, Microsoft Azure for 20% and Google Cloud for 15%: together, the three make up 63% of the entire global cloud market. On top of that comes an additional layer of concentration that isn't always visible: a good part of internet traffic, even traffic running on different cloud providers, passes at some point through Cloudflare's network, which offers attack protection, DNS resolution and content delivery to millions of sites of all sizes.
+
+The result is that a site or app doesn't need to use the same cloud provider as another service to be hit by the same incident: it's enough for both to depend, at some link in their technical chain, on the same underlying infrastructure provider. That explains why a single failure at one company can feel, to the average user, as if "the whole internet went down," when strictly speaking what failed was a component shared by an enormous portion of the services that user relies on every day.
+
+## The real cost of an outage
+
+These incidents aren't just a passing annoyance for someone who can't check their social media for a while. According to Gartner estimates widely cited in the industry, the average cost of downtime for a company is around 5,600 dollars per minute, or about 336,000 dollars per hour. For businesses that depend directly on their online presence to sell or get paid, an outage of several hours at a shared cloud provider isn't a minor technical inconvenience: it's a measurable loss of revenue, on top of the reputational cost with their own customers.
+
+## What this means for the average user
+
+You don't have to be a company for this to matter. Some practical takeaways from these episodes:
+
+- **An app or site that's "down" doesn't always mean there's a problem with that particular company.** Before assuming something broke on a specific service's end, it's worth checking whether a broader outage is underway, something sites like Downdetector reflect in real time.
+- **Relying on a single channel for something critical has a hidden cost.** If an important task (a payment, a procedure with a deadline) depends on a single online service, it's best not to leave it for the last minute, precisely because that service may be hit by a failure that has nothing to do with its own quality.
+- **The concentration of infrastructure is, in itself, something to keep an eye on.** As more everyday services depend on the same foundation from a handful of providers, the likelihood that a single failure will have a wide-reaching effect isn't going down: if anything, it's going up.
+
+If your business depends on a system of its own, it's a good idea to define from the start where backups are stored and what happens if a provider goes down; it's one of the first things I raise when developing [custom systems](/servicios/sistemas-a-medida).
+
+## In short
+
+Two of the biggest internet outages of the past year and a half weren't attacks: they were internal failures in the infrastructure of two of the companies that hold up a good part of today's web. With AWS, Azure and Google Cloud concentrating 63% of the global cloud infrastructure market, and with Cloudflare operating as a layer shared by millions of additional sites, the relevant question is no longer whether it will happen again, but how prepared the services we use —and we ourselves— are for the moment one of those few providers fails again.
+
+## Sources
+
+- **InfoQ** — [AWS DynamoDB Outage Postmortem](https://www.infoq.com/news/2025/11/aws-dynamodb-outage-postmortem/). Summary of AWS's official technical report on the root cause and scope of the October 2025 outage.
+- **Cloudflare** — [Cloudflare outage on November 18, 2025](https://blog.cloudflare.com/18-november-2025-outage/). The company's own official technical report on the cause, duration and impact of the outage.
+- **Synergy Research Group (via CommandLinux)** — [AWS vs Azure vs GCP Market Share Statistics 2026](https://commandlinux.com/statistics/aws-vs-azure-vs-gcp-market-share/). Market share data for the three main cloud providers as of the second quarter of 2026.
+
+<ShareIcons />
