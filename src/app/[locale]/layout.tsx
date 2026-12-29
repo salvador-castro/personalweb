@@ -49,12 +49,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     ...meta,
     metadataBase: new URL(baseURL),
-    alternates: {
-      ...meta.alternates,
-      types: {
-        "application/rss+xml": `${baseURL}${locale === "es" ? "" : `/${locale}`}/rss.xml`,
-      },
-    },
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
       ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
       : {}),

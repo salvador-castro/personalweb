@@ -42,7 +42,7 @@ export const tagContent: Record<string, TagContent> = {
   sociedad: {
     title: "Tecnologia e sociedade: trabalho em TI, educação e exclusão",
     description:
-      "Como a tecnologia muda o trabalho e a vida na Argentina: salários em TI, primeiro emprego júnior e trainee, freelance, celulares na sala de aula e exclusão digital.",
+      "Como a tecnologia muda o trabalho e a vida na Argentina: salários em TI, primeiro emprego júnior, freelance, celulares na sala de aula e exclusão digital.",
     intro: [
       "Artigos sobre o lado humano da tecnologia: como conseguir o primeiro emprego em TI, o que significam júnior e trainee, quanto se ganha em TI na Argentina e como negociar o salário, e os prós e contras de trabalhar como freelancer.",
       "Também analiso debates públicos com dados: a exclusão digital, os celulares nas escolas, as redes sociais e os menores e a hiperconectividade no trabalho.",

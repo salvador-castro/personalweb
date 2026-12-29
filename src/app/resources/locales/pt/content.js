@@ -76,8 +76,8 @@ const home = {
   // Last content change of the home copy, used as the sitemap lastmod
   updatedAt: '2026-11-18',
   label: 'Início',
-  title: `Desenvolvedor web freelancer em Buenos Aires | ${person.name}`,
-  description: `Sites, lojas virtuais e sistemas sob medida para pequenas e médias empresas da Argentina, do Uruguai e de outros países. Desenvolvimento freelancer a partir de Buenos Aires, landing pages ${fromPrice(
+  title: `Desenvolvedor web em Buenos Aires | ${person.name}`,
+  description: `Sites, lojas virtuais e sistemas sob medida para pequenas empresas da Argentina e do Uruguai. Desenvolvedor freelancer, landing pages ${fromPrice(
     minPrice()
   )}.`,
   headline: <>Desenvolvedor web freelancer em Buenos Aires para pequenas empresas</>,
@@ -105,7 +105,7 @@ const sobremi = {
   updatedAt: '2026-10-23',
   label: 'Sobre mim',
   title: `Sobre mim – ${person.name}, desenvolvedor web freelancer`,
-  description: `Sou ${person.name}, desenvolvedor web freelancer em Buenos Aires. Faço sites, lojas virtuais e sistemas sob medida para pequenas empresas da Argentina, do Uruguai e de outros países.`,
+  description: `Sou ${person.name}, desenvolvedor web freelancer em Buenos Aires. Faço sites, lojas virtuais e sistemas sob medida para pequenas empresas.`,
   tableOfContent: {
     display: true,
     subItems: false
@@ -434,8 +434,8 @@ const trabajos = {
 const servicios = {
   path: '/servicios',
   label: 'Serviços',
-  title: `Desenvolvimento web para pequenas empresas: serviços e preços 2026`,
-  description: `Landing pages, sites institucionais, lojas virtuais, sistemas de agendamento e sistemas sob medida para pequenas empresas da Argentina, do Uruguai e de outros países, ${fromPrice(
+  title: `Desenvolvimento web para empresas: serviços e preços`,
+  description: `Landing pages, sites institucionais, lojas virtuais, agendamento online e sistemas sob medida para pequenas empresas, ${fromPrice(
     minPrice()
   )}.`,
   hero: {

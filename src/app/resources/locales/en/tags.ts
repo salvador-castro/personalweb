@@ -42,7 +42,7 @@ export const tagContent: Record<string, TagContent> = {
   sociedad: {
     title: "Technology and society: tech jobs, education and the divide",
     description:
-      "How technology is changing work and life in Argentina: tech salaries, first junior and trainee jobs, freelancing, phones in the classroom and the digital divide.",
+      "How technology is changing work and life in Argentina: tech salaries, first junior jobs, freelancing, phones in the classroom and the digital divide.",
     intro: [
       "Articles on the human side of technology: how to land your first tech job, what junior and trainee mean, what tech workers earn in Argentina and how to negotiate your salary, and the pros and cons of freelancing.",
       "I also look at public debates with data: the digital divide, phones in schools, social media and minors, and always-on work culture.",

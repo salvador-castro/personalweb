@@ -223,6 +223,7 @@ ${previous}
 Reply with the translated file only, starting with the "---" line of the frontmatter. The frontmatter must have:
 - slug: ${previous ? "the slug of the current translation, unchanged" : `a short URL slug for the translated title, in ${language}: lowercase ASCII words joined by hyphens`}
 - the same fields as the source (${Object.keys(fields).join(", ")}), translated, as valid YAML (quote strings that contain a colon).
+- lengths for search results: "summary" between 120 and 160 characters, and "seoTitle" (or "title", when there is no seoTitle) at most 60. If the translated title is longer than 60 and the source has no seoTitle, add a "seoTitle" that fits, without changing "title".
 Then the translated body.`;
   if (feedback) prompt += `\n\nA previous attempt was rejected for these reasons, fix them:\n${feedback}`;
   return prompt;

@@ -1,6 +1,6 @@
 import { Metadata as NextMetadata } from "next";
 import { joinUrl, ogImagePath } from "@/app/utils/url";
-import { defaultLocale, htmlLang, locales, ogLocale, type Locale } from "@/i18n/config";
+import { defaultLocale, htmlLang, localePrefix, locales, ogLocale, type Locale } from "@/i18n/config";
 
 export interface MetaProps {
   title: string;
@@ -55,6 +55,8 @@ export function generateMetadata({
     alternates: {
       canonical: url,
       ...(hreflang && { languages: hreflang }),
+      // Here and not in the layout: a page's `alternates` replaces the layout's entirely
+      types: { "application/rss+xml": joinUrl(baseURL, `${localePrefix(locale)}/rss.xml`) },
     },
     openGraph: {
       title,

@@ -77,7 +77,7 @@ const home = {
   updatedAt: '2026-11-18',
   label: 'Home',
   title: `Freelance web developer in Buenos Aires | ${person.name}`,
-  description: `Websites, online stores and custom software for small businesses in Argentina, Uruguay and beyond. Freelance development from Buenos Aires, landing pages ${fromPrice(
+  description: `Websites, online stores and custom software for small businesses in Argentina, Uruguay and beyond. Freelance developer, landing pages ${fromPrice(
     minPrice()
   )}.`,
   headline: <>Freelance web developer in Buenos Aires for small businesses</>,
@@ -105,7 +105,7 @@ const sobremi = {
   updatedAt: '2026-10-23',
   label: 'About',
   title: `About me – ${person.name}, freelance web developer`,
-  description: `I'm ${person.name}, a freelance web developer in Buenos Aires. I build websites, online stores and custom software for small businesses in Argentina, Uruguay and other countries.`,
+  description: `I'm ${person.name}, a freelance web developer in Buenos Aires. I build websites, online stores and custom software for small businesses in any country.`,
   tableOfContent: {
     display: true,
     subItems: false
@@ -417,7 +417,7 @@ const blog = {
   label: 'Blog',
   title: `Tech News and Trends`,
   metaTitle: `Tech blog: news and practical guides 2026`,
-  description: `Tech news, launches, trends and verified tools to stay up to date with the digital world, written from Argentina.`
+  description: `Tech news, launches, trends, guides and verified tools to help you stay up to date with the digital world, written from Argentina.`
 }
 
 const trabajos = {
@@ -431,7 +431,7 @@ const trabajos = {
 const servicios = {
   path: '/servicios',
   label: 'Services',
-  title: `Web development for small businesses: services and prices 2026`,
+  title: `Web development for small businesses: services and prices`,
   description: `Landing pages, business websites, online stores, booking systems and custom software for small businesses in Argentina, Uruguay and beyond, ${fromPrice(
     minPrice()
   )}.`,

@@ -78,7 +78,7 @@ export const servicePages: ServicePage[] = [
     serviceType: "Criação e desenvolvimento de sites",
     icon: "globe",
     title: `Sites para pequenas empresas ${fromPrice(minPrice("paginas-web"))}`,
-    description: `Landing pages ${fromPrice(minPrice("paginas-web"))} e sites institucionais sob medida: rápidos, adaptados ao celular e prontos para o Google. Feitos em Buenos Aires para pequenas empresas de qualquer lugar.`,
+    description: `Landing pages ${fromPrice(minPrice("paginas-web"))} e sites institucionais sob medida: rápidos, adaptados ao celular e prontos para o Google.`,
     headline: "Criação de sites para pequenas empresas e profissionais",
     answer: `Crio e desenvolvo sites sob medida para pequenas empresas, comércios e profissionais da Argentina, do Uruguai e de outros países: ${priceSentence("paginas-web")}. Cada site se adapta ao celular, carrega rápido, vem com SEO básico para aparecer no Google e tem contato direto pelo WhatsApp.`,
     audience: [
@@ -170,7 +170,7 @@ export const servicePages: ServicePage[] = [
     name: "Sistemas de agendamento",
     serviceType: "Desenvolvimento de sistemas de agendamento e reservas online",
     icon: "calendar",
-    title: `Sistema de agendamento online sob medida ${fromPrice(minPrice("sistemas-de-turnos"))}`,
+    title: `Sistema de agendamento online ${fromPrice(minPrice("sistemas-de-turnos"))}`,
     description: `Sistemas de agendamento online ${fromPrice(minPrice("sistemas-de-turnos"))} para consultórios, barbearias e profissionais: reservas 24/7, lembretes pelo WhatsApp e painel de gestão.`,
     headline:
       "Sistema de agendamento online para consultórios, salões e profissionais",
@@ -218,7 +218,7 @@ export const servicePages: ServicePage[] = [
     serviceType: "Desenvolvimento de software e sistemas web sob medida",
     icon: "document",
     title: "Sistema de gestão sob medida para pequenas empresas",
-    description: `Sistemas de gestão sob medida ${fromPrice(minPrice("sistemas-a-medida"))}: gestão interna, painéis de administração, SaaS e automações para pequenas empresas da Argentina, do Uruguai e de outros países.`,
+    description: `Sistemas de gestão sob medida ${fromPrice(minPrice("sistemas-a-medida"))}: gestão interna, painéis de administração, SaaS e automações para pequenas empresas.`,
     headline: "Sistemas sob medida e de gestão para pequenas empresas",
     answer: `Desenvolvo sistemas web sob medida ${fromPrice(minPrice("sistemas-a-medida"))} para pequenas empresas da Argentina, do Uruguai e de outros países que precisam organizar sua operação: sistemas de gestão interna, painéis de administração, produtos SaaS e automações que substituem planilhas e tarefas manuais.`,
     audience: [
