@@ -10,15 +10,12 @@ interface TableOfContentsProps {
     display: boolean;
     items: string[];
   }[];
-  sobremi: {
-    tableOfContent: {
-      display: boolean;
-      subItems: boolean;
-    };
-  };
+  /** Only the two flags it reads, not the whole sobremi object (it ends up in the client payload) */
+  display: boolean;
+  subItems: boolean;
 }
 
-const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, sobremi }) => {
+const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, display, subItems }) => {
   const scrollTo = (id: string, offset: number) => {
     const element = document.getElementById(id);
     if (element) {
@@ -32,7 +29,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, sobremi })
     }
   };
 
-  if (!sobremi.tableOfContent.display) return null;
+  if (!display) return null;
 
   return (
     <Column
@@ -61,7 +58,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, sobremi })
               <Flex height="1" minWidth="16" background="neutral-strong"></Flex>
               <Text>{section.title}</Text>
             </Flex>
-            {sobremi.tableOfContent.subItems && (
+            {subItems && (
               <>
                 {section.items.map((item, itemIndex) => (
                   <Flex

@@ -7,18 +7,43 @@ import styles from "./Posts.module.scss";
 import { useI18n } from "@/i18n/client";
 import type { PostCard } from "@/i18n/content";
 
-export type FilterablePost = PostCard;
+/** Only what the filter and a card without thumbnail need: every post ends up in the client payload */
+export interface FilterablePost {
+  href: string;
+  title: string;
+  publishedAt: string;
+  /** Spanish tag name, the filter value (see FilterTag) */
+  tag?: string;
+}
+
+/** Tags are sent once instead of repeating their label and link on every post */
+export interface FilterTag {
+  value: string;
+  label: string;
+  href: string;
+}
 
 interface BlogFiltersProps {
   posts: FilterablePost[];
+  tags: FilterTag[];
   children: ReactNode;
+}
+
+function toCard(post: FilterablePost, tags: Map<string, FilterTag>): PostCard {
+  const tag = post.tag ? tags.get(post.tag) : undefined;
+  return {
+    slug: post.href,
+    href: post.href,
+    metadata: { title: post.title, publishedAt: post.publishedAt, tag: post.tag },
+    ...(tag && { tagName: tag.label, tagHref: tag.href }),
+  };
 }
 
 // Case- and accent-insensitive comparison
 const normalize = (value: string) =>
   value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
-export function BlogFilters({ posts, children }: BlogFiltersProps) {
+export function BlogFilters({ posts, tags: tagList, children }: BlogFiltersProps) {
   const { locale, ui } = useI18n();
   const monthLabel = (yearMonth: string) => {
     const [year, month] = yearMonth.split("-");
@@ -31,17 +56,15 @@ export function BlogFilters({ posts, children }: BlogFiltersProps) {
   const [open, setOpen] = useState(false);
 
   // The tag filter keeps the Spanish name as its value (shared URLs work in every language)
-  const tags = useMemo(() => {
-    const names = new Map<string, string>();
-    for (const post of posts) {
-      if (post.metadata.tag) names.set(post.metadata.tag, post.tagName ?? post.metadata.tag);
-    }
-    return [...names.entries()].sort((a, b) => a[1].localeCompare(b[1], locale));
-  }, [posts, locale]);
+  const tagsByValue = useMemo(() => new Map(tagList.map((t) => [t.value, t])), [tagList]);
+  const tags = useMemo(
+    () => tagList.map((t) => [t.value, t.label] as const).sort((a, b) => a[1].localeCompare(b[1], locale)),
+    [tagList, locale],
+  );
 
   const months = useMemo(
     () =>
-      [...new Set(posts.map((post) => post.metadata.publishedAt.slice(0, 7)))].sort().reverse(),
+      [...new Set(posts.map((post) => post.publishedAt.slice(0, 7)))].sort().reverse(),
     [posts],
   );
 
@@ -73,13 +96,10 @@ export function BlogFilters({ posts, children }: BlogFiltersProps) {
     if (!isFiltering) return [];
     const q = normalize(query);
     return posts
-      .filter((post) => !q || normalize(post.metadata.title).includes(q))
-      .filter((post) => !tag || post.metadata.tag === tag)
-      .filter((post) => !month || post.metadata.publishedAt.startsWith(month))
-      .sort(
-        (a, b) =>
-          new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
-      );
+      .filter((post) => !q || normalize(post.title).includes(q))
+      .filter((post) => !tag || post.tag === tag)
+      .filter((post) => !month || post.publishedAt.startsWith(month))
+      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
   }, [posts, query, tag, month, isFiltering]);
 
   const clearFilters = () => {
@@ -171,7 +191,7 @@ export function BlogFilters({ posts, children }: BlogFiltersProps) {
       ) : filteredPosts.length > 0 ? (
         <Grid columns="2" mobileColumns="1" fillWidth marginBottom="40" gap="12">
           {filteredPosts.map((post) => (
-            <Post key={post.slug} post={post} thumbnail={false} />
+            <Post key={post.href} post={toCard(post, tagsByValue)} thumbnail={false} />
           ))}
         </Grid>
       ) : (

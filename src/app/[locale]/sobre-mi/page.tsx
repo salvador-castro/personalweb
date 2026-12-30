@@ -95,7 +95,11 @@ export default async function SobreMi({ params }: { params: LocaleParams }) {
           gap="32"
           hide="s"
         >
-          <TableOfContents structure={structure} sobremi={sobremi} />
+          <TableOfContents
+            structure={structure}
+            display={sobremi.tableOfContent.display}
+            subItems={sobremi.tableOfContent.subItems}
+          />
         </Column>
       )}
       <Flex fillWidth mobileDirection="column" horizontal="center">
