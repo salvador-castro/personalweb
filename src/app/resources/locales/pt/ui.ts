@@ -1,4 +1,4 @@
-// Generated from ../../ui.ts by `npm run translate` (Portuguese). Edit the Spanish file instead.
+// Generated from ../../ui.ts by `npm run translate` (Brazilian Portuguese). Edit the Spanish file instead.
 // Interface texts used by pages and components (buttons, labels, notices).
 // Spanish is the source: the English and Portuguese versions in ./locales/<locale>/ui.ts are
 // generated from this file by `npm run translate`. Keep the structure; only change the texts.
@@ -69,6 +69,8 @@ export const ui = {
     imageAlt: (title: string, index: number) => `${title} (imagem ${index})`,
     pageTitle: (title: string, page: number) => `${title} – Página ${page}`,
     relatedPosts: "Artigos relacionados",
+    // Shown next to the publication date when updatedAt is later (date already formatted)
+    updatedOn: (date: string) => `Atualizado em ${date}`,
     needWebsiteTitle: "Precisa de um site para o seu negócio?",
     needWebsiteText:
       "Crio e desenvolvo sites rápidos, fáceis de encontrar no Google e pensados para conquistar clientes.",

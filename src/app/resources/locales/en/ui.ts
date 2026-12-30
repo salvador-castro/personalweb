@@ -65,14 +65,16 @@ export const ui = {
   blog: {
     back: "Posts",
     onThisPage: "On this page",
-    coverAlt: (title: string) => `Cover image for the article: ${title}`,
+    coverAlt: (title: string) => `Cover image for the post: ${title}`,
     imageAlt: (title: string, index: number) => `${title} (image ${index})`,
     pageTitle: (title: string, page: number) => `${title} – Page ${page}`,
     relatedPosts: "Related articles",
+    // Shown next to the publication date when updatedAt is later (date already formatted)
+    updatedOn: (date: string) => `Updated on ${date}`,
     needWebsiteTitle: "Need a website for your business?",
     needWebsiteText:
       "I design and build fast websites that are easy to find on Google and made to win customers.",
-    translatedNotice: "This article was translated from Spanish.",
+    translatedNotice: "This post was translated from Spanish.",
     readOriginal: "Read the original version",
     taggedWith: "Posts tagged",
     taggedIn: "in",

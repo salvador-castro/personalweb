@@ -78,6 +78,9 @@ export default async function Blog({ params }: { params: Params }) {
   const postPath = alternates[locale]!;
   const postUrl = `${baseURL}${postPath}`;
   const faq = post.metadata.faq ?? [];
+  // Dates are YYYY-MM-DD strings, so they compare as text
+  const { publishedAt, updatedAt } = post.metadata;
+  const showUpdated = Boolean(publishedAt && updatedAt && updatedAt > publishedAt);
 
   return (
     <Row fillWidth>
@@ -114,7 +117,13 @@ export default async function Blog({ params }: { params: Params }) {
           <Row gap="12" vertical="center">
             {avatars.length > 0 && <AvatarGroup size="s" avatars={avatars} />}
             <Text variant="body-default-s" onBackground="neutral-weak">
-              {post.metadata.publishedAt && formatDate(post.metadata.publishedAt, false, locale)}
+              {publishedAt && <time dateTime={publishedAt}>{formatDate(publishedAt, false, locale)}</time>}
+              {showUpdated && (
+                <>
+                  {" · "}
+                  <time dateTime={updatedAt}>{ui.blog.updatedOn(formatDate(updatedAt!, false, locale))}</time>
+                </>
+              )}
             </Text>
             {post.metadata.tag && (
               <Link href={tagHref(post.metadata.tag, locale)}>

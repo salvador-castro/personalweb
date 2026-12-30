@@ -68,6 +68,8 @@ export const ui = {
     imageAlt: (title: string, index: number) => `${title} (imagen ${index})`,
     pageTitle: (title: string, page: number) => `${title} – Página ${page}`,
     relatedPosts: "Artículos relacionados",
+    // Shown next to the publication date when updatedAt is later (date already formatted)
+    updatedOn: (date: string) => `Actualizado el ${date}`,
     needWebsiteTitle: "¿Necesitás una web para tu negocio?",
     needWebsiteText:
       "Diseño y desarrollo sitios rápidos, fáciles de encontrar en Google y pensados para conseguir clientes.",
