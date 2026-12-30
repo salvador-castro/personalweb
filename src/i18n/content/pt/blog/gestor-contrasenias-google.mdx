@@ -121,6 +121,39 @@ Para manter um bom nível de segurança, revise os alertas de vez em quando e tr
 
 Se você tem uma pequena ou média empresa, a mesma lógica vale para as suas ferramentas internas: nos [sistemas de gestão sob medida](/servicios/sistemas-a-medida) que eu desenvolvo, cada usuário entra com a própria conta, função e permissões, de modo que ninguém acessa mais informações do que precisa.
 
+## Problemas comuns com o gerenciador de senhas do Google
+
+### As senhas salvas não aparecem
+
+Quase sempre é por um destes motivos:
+
+- **Você entrou com outra conta do Google.** O Chrome salva cada senha na conta com a qual você acessou o navegador. Se você tem mais de uma (pessoal e de trabalho, por exemplo), veja no ícone de perfil, no canto superior direito, qual está ativa. No Android, os apps pedem que você escolha em qual conta salvar a senha ([Ayuda de Google](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+- **Você salvou as senhas sem ter feito login no Chrome.** Nesse caso, elas ficam só naquele dispositivo e não aparecem em passwords.google.com nem nos seus outros aparelhos. O Google permite passá-las para a sua conta a qualquer momento ([Ayuda de Chrome](https://support.google.com/chrome/answer/95606?hl=es-419)).
+- **Você usa uma senha longa para criptografar os dados do Chrome.** Com essa opção ativada, não é possível consultar suas senhas em passwords.google.com: você só consegue vê-las pelo Chrome ([Ayuda de Chrome](https://support.google.com/chrome/answer/165139?hl=es-419)).
+- **Você importou senhas e está faltando um site.** Às vezes, o nome do site ou do app não é migrado para a entrada correta. Procure pelo nome do site no campo de busca de passwords.google.com ([Ayuda de Chrome](https://support.google.com/chrome/answer/7665664?hl=es-419)).
+- **Você respondeu "Nunca" para esse site.** O Chrome não volta a oferecer para salvar essa senha. Você pode conferir isso em **Configurações > Sites e apps recusados**, dentro do gerenciador ([Ayuda de Google](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+- **É uma conta do trabalho ou da escola.** O administrador pode controlar a opção de salvar senhas por você ([Ayuda de Google](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+
+{/* CAPTURA: ícono de perfil de Chrome con la cuenta activa, arriba a la derecha */}
+
+Para passar para a sua conta as senhas que você tem em um arquivo .csv (por exemplo, exportadas de outro gerenciador), abra o gerenciador, acesse **Configurações > Importar senhas > Selecionar arquivo** e escolha o arquivo. É possível importar até 3.000 por vez. Quando terminar, apague o .csv: qualquer pessoa que use o dispositivo poderia abri-lo ([Ayuda de Chrome](https://support.google.com/chrome/answer/13068232?hl=es-419)).
+
+{/* CAPTURA: pantalla de Configuración del gestor con la opción "Importar contraseñas" */}
+
+### O endereço chrome://password-manager não abre
+
+- **Esse é um endereço do Chrome.** Se você usa outro navegador, acesse [passwords.google.com](https://passwords.google.com), que mostra as senhas salvas na sua conta do Google ([Ayuda de Chrome](https://support.google.com/chrome/answer/95606?hl=es-419)).
+- **Entre pelo menu.** No Chrome para computador: **Mais (⋮) > Senhas e preenchimento automático > Gerenciador de senhas do Google**. Na ajuda do Google em espanhol, ele pode aparecer como "Administrador de contraseñas de Google".
+- **O endereço antigo não funciona mais.** No Chrome 159, `chrome://settings/passwords` abre as configurações gerais em vez do gerenciador. Use `chrome://password-manager`.
+
+{/* CAPTURA: menú de tres puntos de Chrome con "Contraseñas y autocompletar" desplegado */}
+
+### O Chrome não oferece para salvar uma senha
+
+Confira nas **Configurações** do gerenciador se está ativada a opção **Oferecer para salvar senhas e chaves de acesso**, que já vem ativada por padrão. Se a mensagem não aparecer, você pode salvar a senha manualmente: depois de digitar o usuário e a senha no site, toque no ícone de senha à direita da barra de endereços e escolha **Salvar** ([Ayuda de Chrome](https://support.google.com/chrome/answer/7665664?hl=es-419)).
+
+{/* CAPTURA: ícono de contraseña a la derecha de la barra de direcciones con el botón "Guardar" */}
+
 ## Resumindo
 
 O gerenciador de senhas do Google está em passwords.google.com, no Chrome (Senhas e preenchimento automático) e nas configurações do Android, e no iPhone é usado pelo app do Chrome. Dali você pode ver cada senha com o ícone do olho, exportá-las para um .csv para trocar de gerenciador e verificar quais estão vazadas ou repetidas. É gratuito, já vem com a sua conta do Google e, usado com senhas únicas e verificação em duas etapas, resolve a maior parte da segurança das suas contas.

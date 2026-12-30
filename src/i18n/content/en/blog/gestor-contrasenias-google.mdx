@@ -120,6 +120,39 @@ To maintain a good level of security, review the alerts every so often and chang
 
 If you run a small business, the same logic applies to your internal tools: in the [custom management systems](/servicios/sistemas-a-medida) I develop, each user logs in with their own account, role and permissions, so nobody accesses more information than they need.
 
+## Common problems with Google Password Manager
+
+### My saved passwords don't show up
+
+It's almost always one of these causes:
+
+- **You signed in with a different Google account.** Chrome saves each password to the account you used to sign in to the browser. If you have more than one (personal and work, for example), check the profile icon at the top right to see which one is active. On Android, apps ask you to choose which account to save it to ([Google Help](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+- **You saved them without being signed in to Chrome.** In that case they stay only on that device and don't appear at passwords.google.com or on your other devices. Google lets you move them to your account at any time ([Chrome Help](https://support.google.com/chrome/answer/95606?hl=es-419)).
+- **You use a passphrase to encrypt your Chrome data.** With that option turned on, you can't check your passwords at passwords.google.com: you can only see them from Chrome ([Chrome Help](https://support.google.com/chrome/answer/165139?hl=es-419)).
+- **You imported passwords and a site is missing.** Sometimes the name of the site or app isn't carried over to the right entry. Look for it by the site name using the search box at passwords.google.com ([Chrome Help](https://support.google.com/chrome/answer/7665664?hl=es-419)).
+- **You chose "Never" for that site.** Chrome won't offer to save that password again. You can check this under **Settings > Declined sites and apps**, inside the manager ([Google Help](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+- **It's a work or school account.** The administrator may control the password-saving option for you ([Google Help](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+
+{/* CAPTURA: ícono de perfil de Chrome con la cuenta activa, arriba a la derecha */}
+
+To move the passwords you have in a .csv file (for example, exported from another manager) to your account, open the manager, go to **Settings > Import passwords > Select file** and choose the file. You can import up to 3,000 at a time. When you're done, delete the .csv: anyone who uses the device could open it ([Chrome Help](https://support.google.com/chrome/answer/13068232?hl=es-419)).
+
+{/* CAPTURA: pantalla de Configuración del gestor con la opción "Importar contraseñas" */}
+
+### chrome://password-manager won't open
+
+- **It's a Chrome address.** If you use another browser, go to [passwords.google.com](https://passwords.google.com), which shows the passwords saved in your Google account ([Chrome Help](https://support.google.com/chrome/answer/95606?hl=es-419)).
+- **Go through the menu.** In Chrome on a computer: **More (⋮) > Passwords and autofill > Google Password Manager**. In Google's Spanish-language help pages it may be listed as "Administrador de contraseñas de Google".
+- **The old address no longer works.** In Chrome 159, `chrome://settings/passwords` opens the general settings instead of the password manager. Use `chrome://password-manager`.
+
+{/* CAPTURA: menú de tres puntos de Chrome con "Contraseñas y autocompletar" desplegado */}
+
+### Chrome doesn't offer to save a password
+
+Check in the manager's **Settings** that the **Offer to save passwords and passkeys** option is turned on, as it is by default. If the prompt doesn't appear, you can save it manually: after typing your username and password on the site, tap the password icon on the right side of the address bar and choose **Save** ([Chrome Help](https://support.google.com/chrome/answer/7665664?hl=es-419)).
+
+{/* CAPTURA: ícono de contraseña a la derecha de la barra de direcciones con el botón "Guardar" */}
+
 ## In short
 
 Google Password Manager is at passwords.google.com, in Chrome (Passwords and autofill) and in Android's settings, and on iPhone you use it from the Chrome app. From there you can view each password with the eye icon, export them to a .csv to switch managers and check which ones are leaked or reused. It's free, it comes with your Google account and, used with unique passwords and two-factor authentication, it covers most of the security of your accounts.

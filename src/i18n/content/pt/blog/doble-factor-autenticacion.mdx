@@ -17,7 +17,7 @@ Para esse cenário existe a verificação em duas etapas, ou 2FA (também chamad
 
 Durante anos, a senha foi a única barreira entre uma conta e qualquer pessoa que quisesse entrar nela. O problema é que as senhas vazam, são reutilizadas e são adivinhadas com uma facilidade que a maioria dos usuários subestima. Bancos de dados inteiros de credenciais circulam em fóruns e mercados da dark web, e os ataques automatizados testam essas combinações em milhares de serviços diferentes em questão de minutos, uma técnica conhecida como *credential stuffing*.
 
-A Microsoft investigou o quanto é eficaz adicionar um segundo fator diante desse cenário, analisando padrões de atividade suspeita em contas do Azure Active Directory. A conclusão foi contundente: [el doble factor de autenticación bloquea más del 99,2% de los intentos de compromiso de cuentas](https://www.microsoft.com/en-us/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/), ou seja, a verificação em duas etapas bloqueia mais de 99,2% das tentativas de comprometimento de contas, mesmo nos casos em que a senha já havia vazado. A Microsoft levou essa evidência tão a sério que acabou tornando o 2FA obrigatório para todos os logins no Azure.
+A Microsoft investigou o quanto é eficaz adicionar um segundo fator diante desse cenário, analisando padrões de atividade suspeita em contas do Azure Active Directory. A conclusão foi contundente: [a verificação em duas etapas bloqueia mais de 99,2% das tentativas de comprometimento de contas](https://www.microsoft.com/en-us/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/), mesmo nos casos em que a senha já havia vazado. A Microsoft levou essa evidência tão a sério que acabou tornando o 2FA obrigatório para todos os logins no Azure.
 
 ## Como funciona, sem rodeios
 
@@ -35,7 +35,7 @@ Para a maioria das pessoas, um app autenticador é o melhor equilíbrio entre se
 
 Não é preciso ativar em todo lugar no mesmo dia. Vale começar pelo e-mail principal, que funciona como chave-mestra para recuperar o resto das contas: quem acessa o seu e-mail consegue redefinir quase qualquer outra senha. Em seguida vêm as redes sociais e o WhatsApp, pela quantidade de dados pessoais e contatos que concentram, e o home banking (o internet banking do seu banco), onde o 2FA costuma vir ativado de fábrica, mas vale conferir qual método você está usando de fato.
 
-Os gerenciadores de senhas merecem um cuidado extra: se você perder o acesso a eles, perde o acesso a tudo o que guardam lá dentro. E por último ficam as contas de trabalho, principalmente o e-mail corporativo e qualquer ferramenta com dados da empresa.
+Os gerenciadores de senhas merecem um cuidado extra: se você perder o acesso a eles, perde o acesso a tudo o que guardam lá dentro. Se você usa o do Google, [aqui explicamos onde ele fica e como conferi-lo](/blog/gestor-contrasenias-google). E por último ficam as contas de trabalho, principalmente o e-mail corporativo e qualquer ferramenta com dados da empresa.
 
 ## O detalhe que quase ninguém guarda: os códigos de backup
 

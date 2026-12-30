@@ -1,7 +1,7 @@
 ---
 title: "Gestor de contraseñas de Google: dónde está y cómo verlas"
 publishedAt: "2025-11-22"
-updatedAt: "2026-11-18"
+updatedAt: "2026-12-30"
 summary: "El gestor de contraseñas de Google está en passwords.google.com y en Chrome. Paso a paso en PC, Android y iPhone para ver, exportar y revisar tus claves."
 image: "/images/blog/gestorContraseniaGoogle/gestorContraseniaGoogle1.webp"
 tag: "Ciberseguridad"
@@ -105,6 +105,39 @@ El sistema también avisa automáticamente cuando detecta que una contraseña po
 Para mantener un buen nivel de seguridad, revisá las alertas cada tanto y cambiá primero las contraseñas de las cuentas importantes: correo, banco, billeteras virtuales y redes sociales. Para sumar otra capa de protección, activá el [doble factor de autenticación](/blog/doble-factor-autenticacion) y, donde se pueda, pasate a las [passkeys](/blog/passkeys-reemplazo-contrasena), que directamente reemplazan a la contraseña.
 
 Si tenés una PyME, la misma lógica aplica a tus herramientas internas: en los [sistemas de gestión a medida](/servicios/sistemas-a-medida) que desarrollo, cada usuario entra con su propia cuenta, rol y permisos, así que nadie accede a más información de la que necesita.
+
+## Problemas frecuentes con el gestor de contraseñas de Google
+
+### No me aparecen las contraseñas guardadas
+
+Casi siempre es una de estas causas:
+
+- **Entraste con otra cuenta de Google.** Chrome guarda cada contraseña en la cuenta con la que accediste al navegador. Si tenés más de una (personal y de trabajo, por ejemplo), fijate en el ícono de perfil, arriba a la derecha, cuál está activa. En Android, las apps te piden elegir en qué cuenta guardarla ([Ayuda de Google](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+- **Las guardaste sin haber iniciado sesión en Chrome.** En ese caso quedan solo en ese dispositivo y no aparecen en passwords.google.com ni en tus otros equipos. Google permite pasarlas a tu cuenta en cualquier momento ([Ayuda de Chrome](https://support.google.com/chrome/answer/95606?hl=es-419)).
+- **Usás una frase de contraseña para encriptar los datos de Chrome.** Con esa opción activada, no podés revisar tus contraseñas en passwords.google.com: solo las ves desde Chrome ([Ayuda de Chrome](https://support.google.com/chrome/answer/165139?hl=es-419)).
+- **Importaste contraseñas y falta un sitio.** A veces el nombre del sitio o de la app no se migra a la entrada correcta. Buscalo con el buscador de passwords.google.com por el nombre del sitio ([Ayuda de Chrome](https://support.google.com/chrome/answer/7665664?hl=es-419)).
+- **Le dijiste "Nunca" a ese sitio.** Chrome no vuelve a ofrecerte guardar esa contraseña. Lo podés revisar en **Configuración > Apps y sitios rechazados**, dentro del gestor ([Ayuda de Google](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+- **Es una cuenta de trabajo o de la escuela.** El administrador puede manejar la opción de guardar contraseñas por vos ([Ayuda de Google](https://support.google.com/accounts/answer/6197437?hl=es-419)).
+
+{/* CAPTURA: ícono de perfil de Chrome con la cuenta activa, arriba a la derecha */}
+
+Para pasar a tu cuenta las contraseñas que tenés en un archivo .csv (por ejemplo, exportadas de otro gestor), abrí el gestor, entrá a **Configuración > Importar contraseñas > Seleccionar archivo** y elegí el archivo. Se importan hasta 3.000 por vez. Cuando termines, borrá el .csv: cualquiera que use el dispositivo podría abrirlo ([Ayuda de Chrome](https://support.google.com/chrome/answer/13068232?hl=es-419)).
+
+{/* CAPTURA: pantalla de Configuración del gestor con la opción "Importar contraseñas" */}
+
+### No abre chrome://password-manager
+
+- **Es una dirección de Chrome.** Si usás otro navegador, entrá a [passwords.google.com](https://passwords.google.com), que muestra las contraseñas guardadas en tu cuenta de Google ([Ayuda de Chrome](https://support.google.com/chrome/answer/95606?hl=es-419)).
+- **Entrá por el menú.** En Chrome para computadora: **Más (⋮) > Contraseñas y autocompletar > Gestor de contraseñas de Google**. En la ayuda de Google en español puede figurar como "Administrador de contraseñas de Google".
+- **La dirección vieja ya no sirve.** En Chrome 159, `chrome://settings/passwords` abre la configuración general en lugar del gestor. Usá `chrome://password-manager`.
+
+{/* CAPTURA: menú de tres puntos de Chrome con "Contraseñas y autocompletar" desplegado */}
+
+### Chrome no ofrece guardar una contraseña
+
+Revisá en **Configuración** del gestor que esté activada la opción **Ofrecer guardar contraseñas y llaves de acceso**, que viene activada de forma predeterminada. Si no aparece el mensaje, podés guardarla a mano: después de escribir el usuario y la contraseña en el sitio, tocá el ícono de contraseña a la derecha de la barra de direcciones y elegí **Guardar** ([Ayuda de Chrome](https://support.google.com/chrome/answer/7665664?hl=es-419)).
+
+{/* CAPTURA: ícono de contraseña a la derecha de la barra de direcciones con el botón "Guardar" */}
 
 ## En resumen
 
