@@ -2,9 +2,14 @@
 // SEO audit of a running instance of the site.
 // Usage: node scripts/seo-audit.mjs [baseUrl]   (default http://localhost:3000)
 // Checks every page in the sitemap plus tag and pagination pages:
-//   single <h1>, title <= 60, description 120-160, absolute www canonical,
-//   absolute og:image that answers 200, BreadcrumbList on posts, services and projects.
-// Exits with code 1 when any page fails, so it can run in CI.
+//   status 200, single <h1>, title <= 60, description 120-160, absolute www canonical,
+//   absolute og:image that answers 200 with X-Robots-Tag: noindex, BreadcrumbList on posts,
+//   services and projects, heading ids neither empty nor repeated.
+// Sitemap pages also must not be noindex, must have their own URL as canonical, reciprocal
+// hreflang and a title and description no other sitemap page uses.
+// /og must answer noindex and never 5xx for awkward titles (empty, 500 chars, dashes, double encoding).
+// Warns (without failing) about posts linked from fewer than MIN_INCOMING other posts of their language.
+// Exits with code 1 when any check fails, so it can run in CI.
 
 const CANONICAL_ORIGIN = 'https://www.salvacastro.com.ar'
 const base = (process.argv[2] || 'http://localhost:3000').replace(/\/+$/, '')
@@ -12,7 +17,11 @@ const base = (process.argv[2] || 'http://localhost:3000').replace(/\/+$/, '')
 const TITLE_MAX = 60
 const DESC_MIN = 120
 const DESC_MAX = 160
-const NEEDS_BREADCRUMB = /^\/(blog\/(?!tag\/|page\/)[^/]+|servicios\/[^/]+|trabajos\/[^/]+)$/
+const MIN_INCOMING = 3
+const LOCALE_PREFIX = /^\/(en|pt)(?=\/|$)/
+// Blog posts in every language: /blog/<slug>, /en/blog/<slug>, /pt/blog/<slug>
+const POST = /^(?:\/(?:en|pt))?\/blog\/(?!tag\/|page\/)[^/]+$/
+const NEEDS_BREADCRUMB = /^(?:\/(?:en|pt))?\/(blog\/(?!tag\/|page\/)[^/]+|servicios\/[^/]+|services\/[^/]+|servicos\/[^/]+|trabajos\/[^/]+|work\/[^/]+|trabalhos\/[^/]+)$/
 
 const decodeEntities = (text) =>
   text
@@ -32,9 +41,16 @@ const meta = (html, attr, name) => {
 /** Maps a production URL to the instance under test. */
 const local = (url) => url.replace(CANONICAL_ORIGIN, base)
 
+/** Path of an absolute or relative URL, without trailing slash (except the home page) */
+const pathOf = (url) => {
+  const { pathname } = new URL(url, CANONICAL_ORIGIN)
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+}
+const localeOf = (path) => path.match(LOCALE_PREFIX)?.[1] ?? 'es'
+
 async function sitemapPaths () {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text()
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => pathOf(m[1]))
 }
 
 async function discoveredPaths () {
@@ -45,21 +61,51 @@ async function discoveredPaths () {
   return [...tags, ...pages]
 }
 
+const isNoindex = (value) => /noindex/i.test(value || '')
+
 const ogStatusCache = new Map()
 async function ogStatus (url) {
   if (!ogStatusCache.has(url)) {
     ogStatusCache.set(
       url,
-      fetch(local(url)).then((res) => `${res.status} ${res.headers.get('content-type') || ''}`).catch((e) => `ERR ${e.message}`)
+      fetch(local(url))
+        .then(async (res) => {
+          await res.arrayBuffer()
+          // Only the generated images must stay out of the index; static covers are fine
+          const generated = new URL(url).pathname === '/og'
+          const robots = !generated || isNoindex(res.headers.get('x-robots-tag')) ? '' : ' (no X-Robots-Tag: noindex)'
+          return `${res.status} ${res.headers.get('content-type') || ''}${robots}`
+        })
+        .catch((e) => `ERR ${e.message}`)
     )
   }
   return ogStatusCache.get(url)
 }
 
-async function audit (path) {
+/** Ids of the <h1>-<h6> elements in document order ('' for an empty id attribute) */
+function headingIds (html) {
+  return [...html.matchAll(/<h[1-6]\b([^>]*)>/gi)]
+    .map((m) => m[1].match(/\bid="([^"]*)"/i))
+    .filter(Boolean)
+    .map((m) => m[1])
+}
+
+/** Internal paths this page links to (attribute hrefs only, not the RSC payload) */
+function linkedPaths (html) {
+  const out = new Set()
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+    const value = decodeEntities(href)
+    if (!value.startsWith('/') && !value.startsWith(CANONICAL_ORIGIN)) continue
+    if (value.startsWith('//')) continue
+    out.add(pathOf(value))
+  }
+  return out
+}
+
+async function audit (path, inSitemap) {
   const problems = []
   const res = await fetch(`${base}${path}`, { redirect: 'manual' })
-  if (res.status !== 200) return { path, problems: [`status ${res.status}`] }
+  if (res.status !== 200) return { path, inSitemap, problems: [`status ${res.status}`] }
   const html = await res.text()
 
   const h1s = html.match(/<h1[\s>]/gi) || []
@@ -75,10 +121,15 @@ async function audit (path) {
     problems.push(`description ${description.length} (want ${DESC_MIN}-${DESC_MAX}): "${description}"`)
   }
 
+  const noindex = isNoindex(meta(html, 'name', 'robots')) || isNoindex(res.headers.get('x-robots-tag'))
+  if (inSitemap && noindex) problems.push('noindex but listed in the sitemap')
+
   const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/i)?.[1]
   if (!canonical) problems.push('no canonical')
   else if (!canonical.startsWith(`${CANONICAL_ORIGIN}/`) && canonical !== CANONICAL_ORIGIN) {
     problems.push(`canonical not absolute www: ${canonical}`)
+  } else if (inSitemap && pathOf(canonical) !== path) {
+    problems.push(`canonical points elsewhere: ${canonical}`)
   }
 
   const ogImage = meta(html, 'property', 'og:image')
@@ -87,22 +138,119 @@ async function audit (path) {
     problems.push(`og:image malformed: ${ogImage}`)
   } else {
     const status = await ogStatus(ogImage)
-    if (!status.startsWith('200 image/')) problems.push(`og:image ${status}: ${ogImage}`)
+    if (!/^200 image\/\S+$/.test(status)) problems.push(`og:image ${status}: ${ogImage}`)
   }
 
   if (NEEDS_BREADCRUMB.test(path) && !html.includes('"BreadcrumbList"')) problems.push('no BreadcrumbList')
 
-  return { path, problems }
+  const ids = headingIds(html)
+  const empty = ids.filter((id) => !id.trim()).length
+  if (empty) problems.push(`${empty} heading(s) with an empty id`)
+  const seen = new Set()
+  const repeated = new Set(ids.filter((id) => id && (seen.has(id) || !seen.add(id))))
+  if (repeated.size) problems.push(`repeated heading ids: ${[...repeated].join(', ')}`)
+
+  // hreflang alternates, whatever the attribute order
+  const alternates = new Map()
+  for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+    if (!/\brel="alternate"/i.test(tag)) continue
+    const lang = tag.match(/\bhreflang="([^"]+)"/i)?.[1]
+    const href = tag.match(/\bhref="([^"]+)"/i)?.[1]
+    if (lang && href) alternates.set(lang.toLowerCase(), pathOf(decodeEntities(href)))
+  }
+
+  return { path, inSitemap, noindex, problems, title, description, alternates, links: linkedPaths(html) }
 }
 
-const paths = [...new Set([...(await sitemapPaths()), ...(await discoveredPaths())])]
+/** /og must never fail for odd titles and must keep generated images out of the index */
+async function auditOg () {
+  const titles = {
+    'empty title': '',
+    '500 characters': 'a'.repeat(500),
+    'en dash': encodeURIComponent('Precios 2026 – Argentina'),
+    'double encoded': encodeURIComponent(encodeURIComponent('¿Cuánto cuesta? – Guía')),
+    'malformed escape': '%E0%A4%A'
+  }
+  const results = []
+  for (const [label, value] of Object.entries(titles)) {
+    const problems = []
+    const url = `${base}/og?title=${value}`
+    try {
+      const res = await fetch(url)
+      await res.arrayBuffer()
+      if (res.status >= 500) problems.push(`status ${res.status}`)
+      if (!isNoindex(res.headers.get('x-robots-tag'))) problems.push('no X-Robots-Tag: noindex')
+    } catch (e) {
+      problems.push(`ERR ${e.message}`)
+    }
+    results.push({ path: `/og (${label})`, problems })
+  }
+  return results
+}
+
+const sitemap = await sitemapPaths()
+const sitemapSet = new Set(sitemap)
+const paths = [...new Set([...sitemap, ...(await discoveredPaths())])]
 const results = []
-for (const path of paths) results.push(await audit(path))
+for (const path of paths) results.push(await audit(path, sitemapSet.has(path)))
+const byPath = new Map(results.map((r) => [r.path, r]))
+
+// hreflang: every alternate must exist and point back to this page
+for (const page of results) {
+  if (!page.inSitemap || !page.alternates) continue
+  for (const [lang, target] of page.alternates) {
+    if (target === page.path) continue
+    const other = byPath.get(target)
+    if (!other || !other.alternates) {
+      page.problems.push(`hreflang ${lang} -> ${target} is not an audited page`)
+    } else if (![...other.alternates.values()].includes(page.path)) {
+      page.problems.push(`hreflang ${lang} -> ${target} does not link back`)
+    }
+  }
+}
+
+// Titles and descriptions must be unique among the indexable sitemap pages
+for (const field of ['title', 'description']) {
+  const owners = new Map()
+  for (const page of results) {
+    if (!page.inSitemap || page.noindex || !page[field]) continue
+    owners.set(page[field], [...(owners.get(page[field]) || []), page.path])
+  }
+  for (const [value, pages] of owners) {
+    if (pages.length < 2) continue
+    for (const path of pages) {
+      byPath.get(path).problems.push(`duplicate ${field} (also ${pages.filter((p) => p !== path).join(', ')}): "${value}"`)
+    }
+  }
+}
+
+results.push(...(await auditOg()))
 
 const failing = results.filter((r) => r.problems.length > 0)
 for (const { path, problems } of failing) {
   console.log(`✗ ${path}`)
   for (const problem of problems) console.log(`    ${problem}`)
 }
-console.log(`\n${results.length - failing.length}/${results.length} pages pass`)
+
+// Incoming links between posts of the same language (a warning: small tags may not reach it)
+const posts = results.filter((r) => r.links && POST.test(r.path) && !r.noindex)
+const incoming = new Map(posts.map((p) => [p.path, new Set()]))
+for (const source of posts) {
+  for (const target of source.links) {
+    if (target !== source.path && incoming.has(target) && localeOf(target) === localeOf(source.path)) {
+      incoming.get(target).add(source.path)
+    }
+  }
+}
+const weak = [...incoming].filter(([, sources]) => sources.size < MIN_INCOMING)
+if (weak.length) {
+  console.log(`\n⚠ ${weak.length} post(s) linked from fewer than ${MIN_INCOMING} posts of their language:`)
+  for (const [path, sources] of weak) console.log(`    ${sources.size}  ${path}`)
+}
+if (incoming.size) {
+  const counts = [...incoming.values()].map((s) => s.size)
+  console.log(`\nIncoming links between posts: min ${Math.min(...counts)}, ${posts.length} posts`)
+}
+
+console.log(`\n${results.length - failing.length}/${results.length} checks pass`)
 process.exit(failing.length > 0 ? 1 : 0)
