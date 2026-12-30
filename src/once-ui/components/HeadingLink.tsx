@@ -7,12 +7,14 @@ import styles from "./HeadingLink.module.scss";
 
 interface HeadingLinkProps {
   id: string;
+  /** Previous id of the heading, for old links (see ScrollToHash) */
+  legacyId?: string;
   as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
   children: React.ReactNode;
   style?: React.CSSProperties;
 }
 
-export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, as, children, style }) => {
+export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, legacyId, as, children, style }) => {
   const { addToast } = useToast();
 
   const copyURL = (id: string): void => {
@@ -52,7 +54,7 @@ export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, as, children, styl
       vertical="center"
       gap="8"
     >
-      <Heading className={styles.text} id={id} variant={variant} as={as}>
+      <Heading className={styles.text} id={id} data-legacy-id={legacyId} variant={variant} as={as}>
         {children}
       </Heading>
       <IconButton

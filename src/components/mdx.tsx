@@ -114,13 +114,37 @@ function createImage ({
   )
 }
 
-function slugify (str: string): string {
+/** Ids before accents were folded ("¿Qué es?" gave "qu-es"): kept as data-legacy-id for old shared links */
+function legacySlugify (str: string): string {
   return str
     .toLowerCase()
     .replace(/\s+/g, '-') // Replace spaces with -
     .replace(/&/g, '-and-') // Replace & with 'and'
     .replace(/[^\w\-]+/g, '') // Remove all non-word characters except for -
     .replace(/\-\-+/g, '-') // Replace multiple - with single -
+}
+
+/** Heading id: accents folded to plain letters ("¿Qué es?" gives "que-es") */
+function slugify (str: string): string {
+  return legacySlugify(str.normalize('NFD').replace(/\p{M}/gu, ''))
+}
+
+type HeadingIds = (text: string) => { id: string, legacyId?: string }
+
+/**
+ * Unique heading ids for one document: repeated headings get -2, -3...
+ * Created on every render, so the count is never shared between pages or requests.
+ */
+function createHeadingIds (): HeadingIds {
+  const used = new Set<string>()
+  return (text) => {
+    const base = slugify(text) || 'seccion'
+    let id = base
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`
+    used.add(id)
+    const legacy = legacySlugify(text)
+    return { id, legacyId: legacy && legacy !== id ? legacy : undefined }
+  }
 }
 
 // Extraer texto plano desde children (puede ser string, array, elementos, etc.)
@@ -139,10 +163,9 @@ function getTextFromChildren (children: ReactNode): string {
     .trim()
 }
 
-function createHeading (as: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') {
+function createHeading (as: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6', headingIds: HeadingIds) {
   const CustomHeading = ({ children, ...props }: TextProps<typeof as>) => {
-    const text = getTextFromChildren(children)
-    const slug = slugify(text || '')
+    const { id, legacyId } = headingIds(getTextFromChildren(children) || '')
 
     return (
       <HeadingLink
@@ -151,7 +174,8 @@ function createHeading (as: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') {
           marginBottom: 'var(--static-space-12)'
         }}
         as={as}
-        id={slug}
+        id={id}
+        legacyId={legacyId}
         {...props}
       >
         {children}
@@ -241,13 +265,6 @@ function createCodeBlock (props: any) {
 
 const components = {
   p: createParagraph as any,
-  // The page title is the only h1: '#' inside a post renders as h2
-  h1: createHeading('h2') as any,
-  h2: createHeading('h2') as any,
-  h3: createHeading('h3') as any,
-  h4: createHeading('h4') as any,
-  h5: createHeading('h5') as any,
-  h6: createHeading('h6') as any,
   img: createImage as any,
   a: CustomLink as any,
   code: createInlineCode as any,
@@ -290,6 +307,17 @@ export function CustomMDX ({ imageAlt, prioritizeFirstImage = true, locale = def
   // Body images render in document order on the server: the first one is the hero (LCP), loaded
   // eagerly with priority; the rest stay lazy (next/image default)
   let imageIndex = 0
+  // Heading ids are deduplicated per document, so the generator lives in this render
+  const headingIds = createHeadingIds()
+  const headings = {
+    // The page title is the only h1: '#' inside a post renders as h2
+    h1: createHeading('h2', headingIds) as any,
+    h2: createHeading('h2', headingIds) as any,
+    h3: createHeading('h3', headingIds) as any,
+    h4: createHeading('h4', headingIds) as any,
+    h5: createHeading('h5', headingIds) as any,
+    h6: createHeading('h6', headingIds) as any
+  }
   const img = ({ alt, ...imageProps }: SmartImageProps & { src: string }) => {
     const index = imageIndex++
     const descriptiveAlt =
@@ -311,6 +339,7 @@ export function CustomMDX ({ imageAlt, prioritizeFirstImage = true, locale = def
       }}
       components={{
         ...components,
+        ...headings,
         ...(props.components || {}),
         img: img as any,
         a: ((linkProps: CustomLinkProps) => <CustomLink {...linkProps} locale={locale} />) as any
