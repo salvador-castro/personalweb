@@ -176,7 +176,9 @@ function pngResponse (body: Buffer, cacheControl: string) {
     status: 200,
     headers: {
       'Content-Type': 'image/png',
-      'Cache-Control': cacheControl
+      'Cache-Control': cacheControl,
+      // Generated share images should not show up in search results
+      'X-Robots-Tag': 'noindex'
     }
   })
 }
