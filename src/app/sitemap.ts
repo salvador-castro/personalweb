@@ -56,7 +56,8 @@ function withAlternates(
 // Every lastmod comes from content dates, never from the build date
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { servicePages, servicePath, servicePagesUpdatedAt, pricing, sobremi, home } = getResources(defaultLocale);
-  const allBlogPosts = getEntries("blog", defaultLocale);
+  // Posts marked noindex stay out of the sitemap in every language
+  const allBlogPosts = getEntries("blog", defaultLocale).filter((post) => !post.metadata.noindex);
   const allProjects = getEntries("trabajos", defaultLocale);
 
   // Translations share the Spanish dates: the content is the same

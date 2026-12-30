@@ -40,22 +40,26 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, post, alternates } = await resolvePost(params);
   const { person, sobremi } = getResources(locale);
 
-  return Meta.generate({
-    title: metaTitle(post.metadata),
-    description: post.metadata.summary,
-    baseURL: baseURL,
-    image: postImageUrl(post.metadata),
-    path: alternates[locale],
-    type: "article",
-    publishedTime: post.metadata.publishedAt,
-    modifiedTime: postLastModified(post),
-    author: {
-      name: person.name,
-      url: `${baseURL}${localizeHref(sobremi.path, locale)}`,
-    },
-    locale,
-    languages: alternates,
-  });
+  return {
+    ...Meta.generate({
+      title: metaTitle(post.metadata),
+      description: post.metadata.summary,
+      baseURL: baseURL,
+      image: postImageUrl(post.metadata),
+      path: alternates[locale],
+      type: "article",
+      publishedTime: post.metadata.publishedAt,
+      modifiedTime: postLastModified(post),
+      author: {
+        name: person.name,
+        url: `${baseURL}${localizeHref(sobremi.path, locale)}`,
+      },
+      locale,
+      languages: alternates,
+    }),
+    // Posts marked noindex (thin or dated news): out of the index, but their links are followed
+    ...(post.metadata.noindex && { robots: { index: false, follow: true } }),
+  };
 }
 
 function postImageUrl(metadata: { image?: string; title: string }) {

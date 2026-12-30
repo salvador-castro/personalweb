@@ -30,6 +30,9 @@ type Metadata = {
   stack?: string[];
   // Blog only: visible FAQ section + FAQPage structured data
   faq?: { question: string; answer: string }[];
+  // Blog only: `noindex: true` serves noindex, follow and leaves the post out of the sitemap
+  // and of "related posts" in every language (translations inherit it from the Spanish file)
+  noindex?: boolean;
 };
 
 import { notFound } from 'next/navigation';
@@ -112,6 +115,7 @@ function readMDXFile(filePath: string) {
     faq: Array.isArray(data.faq)
       ? data.faq.filter((item: any) => item?.question && item?.answer)
       : [],
+    noindex: data.noindex === true,
   };
 
   return { metadata, content };

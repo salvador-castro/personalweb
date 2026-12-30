@@ -47,9 +47,12 @@ export function selectRelated (current: Pick<Entry, 'sourceSlug' | 'metadata'>, 
   return picked
 }
 
+/** Posts marked noindex are never suggested */
+const indexable = (posts: Entry[]) => posts.filter((post) => !post.metadata.noindex)
+
 function getRelatedPosts (current: Entry, locale: Locale) {
-  const localized = new Map(getEntries('blog', locale).map((post) => [post.sourceSlug, post]))
-  const related = selectRelated(current, getEntries('blog', defaultLocale))
+  const localized = new Map(indexable(getEntries('blog', locale)).map((post) => [post.sourceSlug, post]))
+  const related = selectRelated(current, indexable(getEntries('blog', defaultLocale)))
     .flatMap((slug) => localized.get(slug) ?? [])
   // A post without a translation in this locale is replaced by the newest one that has one
   if (related.length < RELATED_COUNT) {

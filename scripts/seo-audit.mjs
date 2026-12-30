@@ -8,9 +8,17 @@
 // Sitemap pages also must not be noindex, must have their own URL as canonical, reciprocal
 // hreflang and a title and description no other sitemap page uses.
 // /og must answer noindex and never 5xx for awkward titles (empty, 500 chars, dashes, double encoding).
+// Posts with `noindex: true` in their Spanish frontmatter must, in every language, answer noindex, follow
+// and stay out of the sitemap; they are exempt from the incoming-link warning.
 // Warns (without failing) about posts linked from fewer than MIN_INCOMING other posts of their language.
 // Exits with code 1 when any check fails, so it can run in CI.
 
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import matter from 'gray-matter'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CANONICAL_ORIGIN = 'https://www.salvacastro.com.ar'
 const base = (process.argv[2] || 'http://localhost:3000').replace(/\/+$/, '')
 
@@ -62,6 +70,23 @@ async function discoveredPaths () {
 }
 
 const isNoindex = (value) => /noindex/i.test(value || '')
+
+/** Paths, in every language, of the posts marked `noindex: true` in their Spanish file */
+function noindexPostPaths () {
+  const dir = path.join(ROOT, 'src', 'app', 'blog', 'posts')
+  const out = []
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.mdx'))) {
+    if (matter(fs.readFileSync(path.join(dir, file), 'utf-8')).data.noindex !== true) continue
+    const slug = file.replace(/\.mdx$/, '')
+    out.push(`/blog/${slug}`)
+    for (const locale of ['en', 'pt']) {
+      const translation = path.join(ROOT, 'src', 'i18n', 'content', locale, 'blog', file)
+      if (!fs.existsSync(translation)) continue
+      out.push(`/${locale}/blog/${matter(fs.readFileSync(translation, 'utf-8')).data.slug || slug}`)
+    }
+  }
+  return out
+}
 
 const ogStatusCache = new Map()
 async function ogStatus (url) {
@@ -121,7 +146,9 @@ async function audit (path, inSitemap) {
     problems.push(`description ${description.length} (want ${DESC_MIN}-${DESC_MAX}): "${description}"`)
   }
 
-  const noindex = isNoindex(meta(html, 'name', 'robots')) || isNoindex(res.headers.get('x-robots-tag'))
+  const robots = meta(html, 'name', 'robots')
+  const noindex = isNoindex(robots) || isNoindex(res.headers.get('x-robots-tag'))
+  const nofollow = /nofollow/i.test(robots || '')
   if (inSitemap && noindex) problems.push('noindex but listed in the sitemap')
 
   const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/i)?.[1]
@@ -159,7 +186,7 @@ async function audit (path, inSitemap) {
     if (lang && href) alternates.set(lang.toLowerCase(), pathOf(decodeEntities(href)))
   }
 
-  return { path, inSitemap, noindex, problems, title, description, alternates, links: linkedPaths(html) }
+  return { path, inSitemap, noindex, nofollow, problems, title, description, alternates, links: linkedPaths(html) }
 }
 
 /** /og must never fail for odd titles and must keep generated images out of the index */
@@ -193,6 +220,15 @@ const sitemapSet = new Set(sitemap)
 const paths = [...new Set([...sitemap, ...(await discoveredPaths())])]
 const results = []
 for (const path of paths) results.push(await audit(path, sitemapSet.has(path)))
+
+// Posts marked noindex: noindex, follow in every language and never in the sitemap
+for (const path of noindexPostPaths()) {
+  const page = results.find((r) => r.path === path) ?? (await audit(path, false))
+  if (!results.includes(page)) results.push(page)
+  if (sitemapSet.has(path)) page.problems.push('marked noindex but listed in the sitemap')
+  if (!page.noindex) page.problems.push('marked noindex but served without noindex')
+  if (page.nofollow) page.problems.push('marked noindex but served with nofollow')
+}
 const byPath = new Map(results.map((r) => [r.path, r]))
 
 // hreflang: every alternate must exist and point back to this page
